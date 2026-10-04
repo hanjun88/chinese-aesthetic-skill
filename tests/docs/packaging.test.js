@@ -1,7 +1,7 @@
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -75,6 +75,67 @@ test('without SKILL_COMMIT a non-git copy refuses to emit a sheet instead of inv
   const r = spawnSync(process.execPath, ['scripts/emit-sheet.mjs', '--period', 'SONG', '--material', 'STONE', '--lighting', 'DIM'], { cwd: out, encoding: 'utf8', env });
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /SKILL_COMMIT/);
+});
+
+// A pack installed under an unrelated consumer repository (<consumer>/.claude/skills/<name>, node_modules) sits inside ANOTHER git
+// work tree. It must report the SKILL_COMMIT it was given, never the consumer's HEAD or dirty flag (review finding PR6-R7-01).
+const scratch = [];
+after(() => { for (const d of scratch) rmSync(d, { recursive: true, force: true }); });
+
+function copyTree(src, dst) {
+  mkdirSync(dst, { recursive: true });
+  for (const name of readdirSync(src)) {
+    const from = join(src, name);
+    if (statSync(from).isDirectory()) copyTree(from, join(dst, name));
+    else copyFileSync(from, join(dst, name));
+  }
+}
+
+/** A consumer repository with one commit and a copy of the pack installed under .claude/skills/cas (untracked: the consumer is dirty). */
+function consumerWithPack() {
+  const consumer = mkdtempSync(join(tmpdir(), 'cas-consumer-'));
+  scratch.push(consumer);
+  const env = {
+    ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_') && k !== 'SKILL_COMMIT')),
+    GIT_CEILING_DIRECTORIES: dirname(consumer),
+  };
+  const git = (...args) => {
+    const r = spawnSync('git', ['-c', 'user.name=cas-test', '-c', 'user.email=cas-test@example.invalid', '-c', 'commit.gpgsign=false', ...args], { cwd: consumer, env, encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    return r.stdout.trim();
+  };
+  git('init', '-q');
+  writeFileSync(join(consumer, 'app.txt'), 'consumer\n');
+  git('add', '-A');
+  git('commit', '-q', '-m', 'consumer commit');
+  const nested = join(consumer, '.claude', 'skills', 'cas');
+  copyTree(out, nested);
+  return { consumerHead: git('rev-parse', 'HEAD'), nested, env };
+}
+const EMIT = ['scripts/emit-sheet.mjs', '--period', 'SONG', '--material', 'STONE', '--lighting', 'DIM', '--scene-type', 'OBJECT_STUDY'];
+
+test('a pack nested under an unrelated consumer repository emits SKILL_COMMIT, never the consumer\'s HEAD, and the same bytes as a pack outside any repository', () => {
+  const sha = 'a'.repeat(40);
+  const { consumerHead, nested, env } = consumerWithPack();
+  const inside = spawnSync(process.execPath, EMIT, { cwd: nested, encoding: 'utf8', env: { ...env, SKILL_COMMIT: sha } });
+  assert.equal(inside.status, 0, inside.stderr);
+  const sheet = JSON.parse(inside.stdout);
+  assert.equal(sheet.source_ref.commit, sha);
+  assert.notEqual(sheet.source_ref.commit, consumerHead);
+  assert.equal(sheet.source_ref.dirty, false);
+  assert.equal(sheet.binding.status, 'UNBOUND');
+  const outside = spawnSync(process.execPath, EMIT, { cwd: out, encoding: 'utf8', env: { ...env, SKILL_COMMIT: sha, GIT_CEILING_DIRECTORIES: dirname(out) } });
+  assert.equal(outside.status, 0, outside.stderr);
+  assert.equal(inside.stdout, outside.stdout);
+});
+
+test('without SKILL_COMMIT a pack nested under a consumer repository refuses and prints no sheet instead of attributing the consumer\'s HEAD', () => {
+  const { consumerHead, nested, env } = consumerWithPack();
+  const r = spawnSync(process.execPath, EMIT, { cwd: nested, encoding: 'utf8', env });
+  assert.notEqual(r.status, 0);
+  assert.equal(r.stdout, '');
+  assert.match(r.stderr, /SKILL_COMMIT/);
+  assert.ok(!r.stderr.includes(consumerHead));
 });
 
 test('the engines of the pack load their thresholds from the packed registry and behave like the repository\'s', async () => {

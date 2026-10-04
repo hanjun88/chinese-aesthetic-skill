@@ -114,8 +114,8 @@ npm run evidence    # 重新运行并生成下表
 | Suite | Command | Passed | Failed |
 |---|---|---:|---:|
 | Engine integration tests | `node tests/engines.test.js` | 112 | 0 |
-| Rules registry tests | `node --test tests/rules/*.test.js` | 43 | 0 |
-| Docs generator tests | `node --test tests/docs/*.test.js` | 70 | 0 |
+| Rules registry tests | `node --test tests/rules/*.test.js` | 52 | 0 |
+| Docs generator tests | `node --test tests/docs/*.test.js` | 72 | 0 |
 
 | Gate | Command | Result |
 |---|---|---|

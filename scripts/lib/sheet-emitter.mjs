@@ -52,20 +52,51 @@ export const HANDOFF_BINDING = Object.freeze({
   note: 'cross-repo binding is deferred: no compiler commit, schema version or contract hash is pinned or claimed',
 });
 
-function git(root, ...args) {
-  return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+const FULL_SHA = /^[a-f0-9]{40}$/;
+/** Variables that point git at a repository other than the one found from `root` (a consumer's hook, a wrapper, `git rebase --exec`). */
+const GIT_LOCATION_ENV = ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_PREFIX', 'GIT_NAMESPACE'];
+
+function git(root, env, ...args) {
+  const clean = { ...env };
+  for (const k of GIT_LOCATION_ENV) delete clean[k];
+  return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: clean }).trim();
 }
 
-/** { commit, dirty } of the skill checkout. A non-git copy must declare SKILL_COMMIT; it is then reported dirty-unknown = false only when SKILL_COMMIT is a full sha. */
-export function sourceState(root = ROOT, env = process.env) {
+/**
+ * { commit, dirty } of `root` when `root` IS the top of its own git work tree (the skill's checkout: a clone, a worktree, a
+ * submodule), else null. A packaged copy has no git state of its own, and a copy installed under another repository
+ * (<consumer>/.claude/skills/<name>, <consumer>/node_modules) would answer with THAT repository's HEAD by walking upwards,
+ * which is not a commit of this skill.
+ */
+function ownCheckout(root, env) {
   try {
-    const commit = git(root, 'rev-parse', 'HEAD');
-    const dirty = git(root, 'status', '--porcelain', '--untracked-files=normal').length > 0;
+    if (git(root, env, 'rev-parse', '--is-inside-work-tree') !== 'true') return null;
+    if (git(root, env, 'rev-parse', '--show-prefix') !== '') return null; // a subdirectory of some other work tree
+    const commit = git(root, env, 'rev-parse', 'HEAD');
+    const dirty = git(root, env, 'status', '--porcelain', '--untracked-files=normal').length > 0;
     return { commit, dirty };
   } catch {
-    if (/^[a-f0-9]{40}$/.test(env.SKILL_COMMIT ?? '')) return { commit: env.SKILL_COMMIT, dirty: false };
-    throw new Error('cannot determine the skill commit: not a git checkout and SKILL_COMMIT is not a 40-hex sha');
+    return null; // not a repository, no commit yet, or git is unavailable
   }
+}
+
+/**
+ * { commit, dirty } the sheet reports as the skill's source.
+ *   - An explicit SKILL_COMMIT (a full 40-hex sha) is the skill commit; a malformed one is an error, never ignored. dirty is the
+ *     checkout's own flag when `root` is a checkout at exactly that commit, otherwise false (a declared packaged state).
+ *   - Without it, git is believed only for a checkout of the skill itself (ownCheckout).
+ *   - Otherwise there is no skill commit to report: an enclosing repository's HEAD is never attributed to the skill.
+ */
+export function sourceState(root = ROOT, env = process.env) {
+  const declared = env.SKILL_COMMIT;
+  if (declared !== undefined && declared !== '') {
+    if (!FULL_SHA.test(declared)) throw new Error(`SKILL_COMMIT must be the full 40-hex sha of the packaged skill commit, got "${declared}"`);
+    const own = ownCheckout(root, env);
+    return { commit: declared, dirty: own?.commit === declared ? own.dirty : false };
+  }
+  const own = ownCheckout(root, env);
+  if (own) return own;
+  throw new Error(`cannot determine the skill commit: ${root} is not the top of a git checkout of the skill (it is a packaged copy, or sits inside another repository whose HEAD is not a commit of the skill) and SKILL_COMMIT is not set; set SKILL_COMMIT to the 40-hex sha the copy was packaged from`);
 }
 
 /** Registry hash: canonical form of the aggregate with rules ordered by rule_id (file / import order is irrelevant). */
