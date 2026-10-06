@@ -21,7 +21,7 @@
   },
   "SRC-HIST-STRUCTURAL-V1": {
     "kind": "expert-judgment",
-    "ref": "git:775d8a20bfc03c176c490baa0bf513fdd886e2e2:lib/chineseness.js",
+    "ref": "git:29097c962fd858937012901ce98fc6f35304647b:lib/chineseness.js",
     "quote": "structural-orientalism test: void ratio >= 0.50 is a structural signal"
   },
   "SRC-HIST-SCENE-PRESETS": {

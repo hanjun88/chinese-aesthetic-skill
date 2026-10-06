@@ -14,7 +14,7 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { REGISTRY } from '../lib/rules/registry.js';
 import { RegistryConflictError, resolveContext, contextKey } from '../lib/rules/derive.js';
 import { enumerateContexts, emitSheet, ContextError } from './lib/sheet-emitter.mjs';
@@ -108,7 +108,7 @@ export function lint() {
   return { ok: problems.length === 0, problems, stats };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const r = lint();
   if (process.argv.includes('--json')) console.log(JSON.stringify(r, null, 2));
   else {

@@ -25,7 +25,7 @@
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { REGISTRY, getRule } from '../lib/rules/registry.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -125,7 +125,7 @@ export function lintDocs() {
   return { ok: problems.length === 0, problems, threshold_lines: thresholdLines, rules: REGISTRY.rules.length };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const r = lintDocs();
   if (process.argv.includes('--json')) console.log(JSON.stringify(r, null, 2));
   else {

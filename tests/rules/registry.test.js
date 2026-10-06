@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { REGISTRY, buildRegistry, getRule, bandEdge } from '../../lib/rules/registry.js';
+import { REGISTRY, buildRegistry, getRule, bandEdge, PAYLOAD_SEMANTICS } from '../../lib/rules/registry.js';
+import { HARD_SEMANTICS, effectiveBands } from '../../lib/rules/derive.js';
 import { lint } from '../../scripts/lint-rules.mjs';
 
 test('the committed registry passes the registry lint (provenance, index coverage, every context)', () => {
@@ -59,4 +60,39 @@ test('ADR-0001: superseded values and merged rules are gone', () => {
   assert.ok(!ids.has('ANTI-AI-02'), 'ANTI-AI-02 was merged into CA-RULE-01-XUSHI');
   assert.ok(!ids.has('CA-RULE-13'), 'the unsourced numeric cap is not carried over');
   assert.ok(ids.has('CA-RULE-01-XUSHI'));
+});
+
+test('R2-02: payload.semantics is validated against the registry vocabulary (every rule still loads)', () => {
+  // the committed registry loads, and every semantics value it actually uses is in the accepted vocabulary
+  const used = new Set();
+  for (const r of REGISTRY.rules) if (r.payload && typeof r.payload === 'object' && 'semantics' in r.payload) used.add(r.payload.semantics);
+  assert.ok(used.size > 0, 'the registry exercises payload.semantics');
+  for (const s of used) assert.ok(PAYLOAD_SEMANTICS.has(s), `semantics ${s} used by a committed rule must be accepted`);
+  // every HARD semantics derive.js recognises is an accepted semantics, so a hard band can never be
+  // simultaneously valid to the registry and invisible to the hard-band intersection
+  for (const s of HARD_SEMANTICS) assert.ok(PAYLOAD_SEMANTICS.has(s), `HARD semantics ${s} must be an accepted semantics`);
+});
+
+test('R2-02: an unknown payload.semantics is rejected at build time and cannot silently downgrade a hard band', () => {
+  const base = {
+    registry_version: '1.0.0',
+    context_rule: { rule_id: 'CAS-CTX-001', sources: ['SRC-A'] },
+    vocabulary: { roles: ['composition'], periods: { TANG: {} }, materials: { WOOD: {} }, lighting: { DIM: {} }, scene_types: { OBJECT_STUDY: {} } },
+    source_files: { core: { 'SRC-A': { kind: 'expert-judgment', ref: 'external:x' } } },
+    families: { 'T-F': { family: 'T-F', rules: [] } },
+  };
+  const band = (semantics) => ({ ...base, families: { 'T-F': { family: 'T-F', rules: [{ rule_id: 'T-F-PB', title: 't', kind: 'PARAMETER_BAND', role: 'composition', confidence: 0.5, sources: ['SRC-A'], payload: { parameter: 'scene.p', min: 0.6, max: 0.9, semantics } }] } } });
+  // each accepted semantics value loads on a well-formed rule
+  for (const s of PAYLOAD_SEMANTICS) assert.doesNotThrow(() => buildRegistry(band(s)), `semantics ${s} should load`);
+  // a rule without a semantics key is unaffected
+  assert.doesNotThrow(() => buildRegistry({ ...base, families: { 'T-F': { family: 'T-F', rules: [{ rule_id: 'T-F-1', title: 't', kind: 'PRIORITY_ORDER', role: 'composition', confidence: 0.5, sources: ['SRC-A'], payload: {} }] } } }));
+  // a typo such as PERIOD_BANDX is rejected loudly, not silently loaded
+  assert.throws(() => buildRegistry(band('PERIOD_BANDX')), /payload\.semantics .*PERIOD_BANDX.* is not a known semantics/);
+
+  // WHY it must be rejected at build time: derive.effectiveBands silently ignores any band whose semantics is
+  // not HARD, so a typo'd hard band that loaded would lose its constraint with no error. Demonstrate the drop.
+  const good = { rule_id: 'G', decision_id: 'D:G', payload: { parameter: 'p', min: 0.6, max: 0.9, semantics: 'PERIOD_BAND' } };
+  const typo = { rule_id: 'B', decision_id: 'D:B', payload: { parameter: 'p', min: 0.6, max: 0.9, semantics: 'PERIOD_BANDX' } };
+  assert.ok(effectiveBands([good]).has('p'), 'a real hard band is part of the effective bands');
+  assert.ok(!effectiveBands([typo]).has('p'), "a typo'd band is silently dropped by derive — which is exactly why the registry must reject it");
 });

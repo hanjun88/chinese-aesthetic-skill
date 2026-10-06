@@ -19,7 +19,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { REGISTRY } from '../lib/rules/registry.js';
 import { resolveRuleIn, contextKey } from '../lib/rules/derive.js';
 import { enumerateContexts } from './lib/sheet-emitter.mjs';
@@ -102,7 +102,7 @@ export function renderMd({ ledger, report, contexts }) {
   return lines.join('\n');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const r = check();
   const md = renderMd(r);
   if (process.argv.includes('--write-md')) writeFileSync(MD, md);

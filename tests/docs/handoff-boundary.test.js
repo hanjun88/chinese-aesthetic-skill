@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,7 +30,7 @@ function* walk(rel) {
 
 // What would pin or vouch for a consumer. This file is not scanned, so it may name them.
 const CLAIMS = /dc-contract|contract[-_.]pin|098b8e4|contract_hash|schema_version/;
-const SCANNED = ['README.md', 'SKILL.md', 'skill.yaml', 'package.json', '.github', 'docs', 'playbooks', 'scripts', 'lib', 'rules/index.js'];
+const SCANNED = ['README.md', 'SKILL.md', 'skill.yaml', 'package.json', '.github', 'docs', 'playbooks', 'scripts', 'lib', 'rules'];
 
 test('no document, script or CI file pins a compiler commit, schema version or contract hash', () => {
   const hits = [];
@@ -70,4 +71,45 @@ test('the skill emits constraints and decides nothing about enforcement: no engi
     }
   }
   assert.deepEqual(hits, []);
+});
+
+// ---- PR6-R5-03: the forbidden-claim scan must cover the whole rules/ tree, not just rules/index.js ----
+
+test('R5-03: the whole rules/ tree is in scope, carries legitimate external: provenance, and no forbidden pin', () => {
+  assert.ok(SCANNED.includes('rules'), 'the boundary scan covers the whole rules/ tree');
+  let externalRefs = 0;
+  const claimHits = [];
+  for (const f of walk('rules')) {
+    const t = read(f);
+    if (/external:hanjun88\/design-compiler@[0-9a-f]{7,40}/.test(t)) externalRefs++;
+    if (CLAIMS.test(t)) claimHits.push(f);
+  }
+  assert.ok(externalRefs > 0, 'rules/sources carries legitimate external: design-compiler provenance (allowed)');
+  assert.deepEqual(claimHits, [], 'no rules/** file carries a forbidden compiler/contract/schema pin');
+});
+
+test('R5-03: a forbidden pin in rules/families/** or rules/sources/** is caught; legitimate external provenance is not', () => {
+  const base = mkdtempSync(join(tmpdir(), 'cas-rules-'));
+  try {
+    const mk = (rel, body) => { const abs = join(base, rel); mkdirSync(dirname(abs), { recursive: true }); writeFileSync(abs, body); };
+    // ALLOWED: an external: ref naming a design-compiler commit is provenance, not a binding
+    mk('rules/sources/core.json', JSON.stringify({ 'SRC-X': { kind: 'expert-judgment', ref: 'external:hanjun88/design-compiler@6465c9ff25aacbb4a4c21dcbd042bd3141e91db7:config/grammar-rules.json' } }, null, 2));
+    // FORBIDDEN: a schema/contract pin hidden inside a family file and inside a source file
+    mk('rules/families/EVIL.json', JSON.stringify({ family: 'EVIL', rules: [{ payload: { schema_version: '1.0.0' } }] }));
+    mk('rules/sources/pin.json', JSON.stringify({ 'SRC-PIN': { contract_hash: 'deadbeef' } }));
+    const hits = [];
+    const walkAbs = function* (root, rel) {
+      for (const name of readdirSync(rel ? join(root, rel) : root).sort()) {
+        const childRel = rel ? `${rel}/${name}` : name;
+        if (statSync(join(root, childRel)).isDirectory()) yield* walkAbs(root, childRel);
+        else yield childRel;
+      }
+    };
+    const rulesRoot = join(base, 'rules');
+    for (const rel of walkAbs(rulesRoot, '')) if (CLAIMS.test(readFileSync(join(rulesRoot, rel), 'utf8'))) hits.push(rel);
+    assert.deepEqual(hits.sort(), ['families/EVIL.json', 'sources/pin.json'],
+      'the family pin and the source pin are both caught; the legitimate external: provenance is not flagged');
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
 });
