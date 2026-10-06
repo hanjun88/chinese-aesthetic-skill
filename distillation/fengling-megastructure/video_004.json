@@ -1,0 +1,59 @@
+{
+  "video_id": "fengling-s04-yue-tan-tai-jie",
+  "video_title": "S4 月坛台阶：通天石阶与巨型明月",
+  "duration_seconds": 8.0,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": 30,
+  "rendering": {
+    "render_path": "forward+",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES-Filmic",
+    "exposure_ev": 0.85,
+    "color_grading": {"lift": [0.0, 0.0, 0.03], "gamma": [0.98, 1.0, 1.05], "gain": [0.95, 0.98, 1.05], "contrast": 1.1, "saturation": 1.0, "temperature_k": 7200}
+  },
+  "lighting": {
+    "key_light": {"type": "directional", "elevation_deg": 55, "azimuth_deg": 180, "intensity": 1.8, "color_temp_k": 8000, "color": "#c8d8f0"},
+    "fill_ratio": 0.6,
+    "ambient_type": "hemisphere",
+    "ambient_intensity": 0.6,
+    "ibl_intensity": 0.9
+  },
+  "shadows": {"type": "PCFSoft", "map_resolution": 2048, "bias": 0.002, "normal_bias": 0.02, "radius": 2.0},
+  "volumetric": {
+    "god_rays": {"enabled": false, "technique": "radial-blur-post", "light_elevation_deg": 55, "density": 0.0, "weight": 0.0, "decay": 0.95, "exposure": 0.0, "medium": "haze", "phase_function": "rayleigh", "color": "#dce8ff"},
+    "fog": {"type": "exp2", "density": 0.014, "near": 5.0, "far": 320.0, "color": "#c8d4e8", "aerial_perspective": 0.6}
+  },
+  "postprocessing": {
+    "bloom": {"enabled": true, "strength": 0.55, "radius": 0.7, "threshold": 0.8, "smooth_width": 0.1, "tint": "#dce8ff"},
+    "ao": {"type": "SSAO", "radius": 1.2, "intensity": 0.7, "samples": 24},
+    "ssr": {"enabled": false, "max_distance": 0.0, "thickness": 0.0},
+    "dof": {"enabled": false, "focus_distance_m": 0.0, "focal_length_mm": 24, "aperture": "f/8", "max_blur": 0.0},
+    "motion_blur": {"enabled": false, "shutter_angle_deg": 0, "intensity": 0.0},
+    "aberration": {"chromatic": 0.003, "vignetting": 0.18, "film_grain": 0.02}
+  },
+  "materials": [
+    {"name": "white_jade_altar", "brdf": "Cook-Torrance", "base_color": "#e8e6e0", "metallic": 0.0, "roughness": 0.4, "clearcoat": 0.2, "sheen": 0.0, "sss": 0.2, "transmission": 0.08, "ior": 1.5},
+    {"name": "stone_stair", "brdf": "Oren-Nayar", "base_color": "#d8d4cc", "metallic": 0.0, "roughness": 0.7, "clearcoat": 0.0, "sheen": 0.0, "sss": 0.0, "transmission": 0.0, "ior": 1.5},
+    {"name": "giant_moon_glow", "brdf": "Lambert", "base_color": "#f0f2f5", "metallic": 0.0, "roughness": 1.0, "clearcoat": 0.0, "sheen": 0.0, "sss": 0.0, "transmission": 0.0, "ior": 1.0},
+    {"name": "white_cloth_microfigure", "brdf": "Oren-Nayar", "base_color": "#f5f2ec", "metallic": 0.0, "roughness": 0.75, "clearcoat": 0.0, "sheen": 0.5, "sss": 0.1, "transmission": 0.0, "ior": 1.4}
+  ],
+  "water": {"enabled": false, "wave_technique": "gerstner", "amplitude_m": 0.0, "frequency_hz": 0.0, "speed_ms": 0.0, "color_shallow": "#8fb0d8", "color_deep": "#2a3a6a", "depth_absorption": 0.1, "fresnel_bias": 0.04, "caustics": false, "caustics_intensity": 0.0, "foam_coverage": 0.0, "sun_glint": false},
+  "particles": [],
+  "camera": {
+    "projection": "perspective", "fov_deg": 70, "focal_length_mm": 24, "aspect_ratio": 1.78,
+    "motion": {"type": "crane", "speed": 0.6, "easing": "ease-in-out", "shake_amplitude": 0.0},
+    "composition": {"type": "worm-eye", "horizon_position": 0.3, "negative_space_ratio": 0.5, "depth_layers": 4, "symmetry_axis": "vertical"}
+  },
+  "chinese_aesthetic": {
+    "six_laws": {"qiyun": 7, "gufa": 8, "yingwu": 8, "suilei": 7, "jingying": 9, "chuanyi": 8},
+    "void_ratio": 0.5, "solid_void_ratio": 1.3, "ink_levels": 6, "ink_contrast": 0.55
+  },
+  "library_mapping": [
+    {"effect": "bloom", "library": "pmndrs/postprocessing BloomEffect", "parameters": {"intensity": 0.55, "luminanceThreshold": 0.8, "luminanceSmoothingWidth": 0.1, "mipmapBlur": true}},
+    {"effect": "aerial_perspective_fog", "library": "three.js FogExp2", "parameters": {"color": "#c8d4e8", "density": 0.014}},
+    {"effect": "ssao", "library": "pmndrs/postprocessing SSAOEffect", "parameters": {"blur": true, "kernelRadius": 1.2, "minDistance": 0.001, "maxDistance": 0.05}},
+    {"effect": "color_grading", "library": "pmndrs/postprocessing ToneMappingEffect", "parameters": {"mode": "ACES_FILMIC", "saturation": 1.0, "contrast": 1.1, "temperature": 7200}}
+  ],
+  "keyframes_analyzed": 3,
+  "confidence": 0.55
+}

@@ -1,0 +1,58 @@
+{
+  "video_id": "fengling-s05-zhuque-yun-hai",
+  "video_title": "S5 朱雀云海：红雀展翅掠过荷叶云海",
+  "duration_seconds": 15.0,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": 30,
+  "rendering": {
+    "render_path": "forward+",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES-Filmic",
+    "exposure_ev": 0.95,
+    "color_grading": {"lift": [0.01, 0.0, -0.01], "gamma": [1.02, 1.0, 0.98], "gain": [1.1, 1.0, 0.92], "contrast": 1.12, "saturation": 1.2, "temperature_k": 5000}
+  },
+  "lighting": {
+    "key_light": {"type": "directional", "elevation_deg": 18, "azimuth_deg": 255, "intensity": 2.5, "color_temp_k": 4000, "color": "#ffc890"},
+    "fill_ratio": 0.5,
+    "ambient_type": "hemisphere",
+    "ambient_intensity": 0.7,
+    "ibl_intensity": 1.1
+  },
+  "shadows": {"type": "PCFSoft", "map_resolution": 2048, "bias": 0.002, "normal_bias": 0.02, "radius": 2.0},
+  "volumetric": {
+    "god_rays": {"enabled": false, "technique": "radial-blur-post", "light_elevation_deg": 18, "density": 0.0, "weight": 0.0, "decay": 0.95, "exposure": 0.0, "medium": "fog", "phase_function": "mie", "color": "#ffdcb0"},
+    "fog": {"type": "exp2", "density": 0.017, "near": 5.0, "far": 360.0, "color": "#e0d8e0", "aerial_perspective": 0.65}
+  },
+  "postprocessing": {
+    "bloom": {"enabled": true, "strength": 0.7, "radius": 0.8, "threshold": 0.74, "smooth_width": 0.12, "tint": "#ffd0a0"},
+    "ao": {"type": "SSAO", "radius": 0.9, "intensity": 0.5, "samples": 20},
+    "ssr": {"enabled": true, "max_distance": 50.0, "thickness": 0.5},
+    "dof": {"enabled": false, "focus_distance_m": 0.0, "focal_length_mm": 35, "aperture": "f/8", "max_blur": 0.0},
+    "motion_blur": {"enabled": true, "shutter_angle_deg": 120, "intensity": 0.6},
+    "aberration": {"chromatic": 0.002, "vignetting": 0.12, "film_grain": 0.02}
+  },
+  "materials": [
+    {"name": "vermilion_zhuque_plumage", "brdf": "Ashikhmin-Shirley", "base_color": "#c41e2a", "metallic": 0.0, "roughness": 0.35, "clearcoat": 0.4, "sheen": 0.8, "sss": 0.2, "transmission": 0.0, "ior": 1.4},
+    {"name": "lotus_leaf", "brdf": "Cook-Torrance", "base_color": "#3f7a4a", "metallic": 0.0, "roughness": 0.45, "clearcoat": 0.3, "sheen": 0.0, "sss": 0.1, "transmission": 0.0, "ior": 1.4},
+    {"name": "distant_palace_silhouette", "brdf": "Oren-Nayar", "base_color": "#b8bcc8", "metallic": 0.0, "roughness": 0.8, "clearcoat": 0.0, "sheen": 0.0, "sss": 0.0, "transmission": 0.0, "ior": 1.5}
+  ],
+  "water": {"enabled": true, "wave_technique": "gerstner", "amplitude_m": 0.02, "frequency_hz": 0.15, "speed_ms": 0.1, "color_shallow": "#9fc0d8", "color_deep": "#35557a", "depth_absorption": 0.08, "fresnel_bias": 0.05, "caustics": false, "caustics_intensity": 0.0, "foam_coverage": 0.0, "sun_glint": true},
+  "particles": [],
+  "camera": {
+    "projection": "perspective", "fov_deg": 62, "focal_length_mm": 35, "aspect_ratio": 1.78,
+    "motion": {"type": "tracking", "speed": 2.5, "easing": "linear", "shake_amplitude": 0.02},
+    "composition": {"type": "rule-of-thirds", "horizon_position": 0.4, "negative_space_ratio": 0.45, "depth_layers": 4, "symmetry_axis": "none"}
+  },
+  "chinese_aesthetic": {
+    "six_laws": {"qiyun": 9, "gufa": 7, "yingwu": 8, "suilei": 8, "jingying": 7, "chuanyi": 8},
+    "void_ratio": 0.45, "solid_void_ratio": 1.5, "ink_levels": 6, "ink_contrast": 0.6
+  },
+  "library_mapping": [
+    {"effect": "bloom", "library": "pmndrs/postprocessing BloomEffect", "parameters": {"intensity": 0.7, "luminanceThreshold": 0.74, "luminanceSmoothingWidth": 0.12, "mipmapBlur": true}},
+    {"effect": "water_reflection", "library": "three.js Reflector + custom ripple normal", "parameters": {"textureWidth": 1024, "textureHeight": 1024, "clipBias": 0.003, "color": "#35557a"}},
+    {"effect": "aerial_perspective_fog", "library": "three.js FogExp2", "parameters": {"color": "#e0d8e0", "density": 0.017}},
+    {"effect": "motion_blur", "library": "three.js RealisticEffects MotionBlur", "parameters": {"intensity": 0.6, "samples": 12}}
+  ],
+  "keyframes_analyzed": 4,
+  "confidence": 0.55
+}

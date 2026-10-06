@@ -1,0 +1,270 @@
+{
+  "video_id": "xiaoai-frontend-motion/04",
+  "video_title": "公式、引力与黑洞",
+  "duration_seconds": 21.4,
+  "resolution": {
+    "width": 1024,
+    "height": 576
+  },
+  "fps": 60,
+  "rendering": {
+    "render_path": "forward",
+    "antialiasing": "MSAAx4",
+    "tone_mapping": "ACES-Filmic",
+    "exposure_ev": 1.1,
+    "color_grading": {
+      "lift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gamma": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gain": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contrast": 1.15,
+      "saturation": 1.0,
+      "temperature_k": 4200
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "area",
+      "elevation_deg": 50,
+      "azimuth_deg": 315,
+      "intensity": 1.2,
+      "color_temp_k": 4200,
+      "color": "#FFE8B0"
+    },
+    "fill_ratio": 0.4,
+    "ambient_type": "hemisphere",
+    "ambient_intensity": 0.5,
+    "ibl_intensity": 0.2
+  },
+  "shadows": {
+    "type": "none",
+    "map_resolution": 0,
+    "bias": 0.0,
+    "normal_bias": 0.0,
+    "radius": 0.0
+  },
+  "volumetric": {
+    "god_rays": {
+      "enabled": false,
+      "technique": "radial-blur-post",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.9,
+      "exposure": 0.0,
+      "medium": "haze",
+      "phase_function": "isotropic",
+      "color": "#FFFFFF"
+    },
+    "fog": {
+      "type": "none",
+      "density": 0.0,
+      "near": 0.0,
+      "far": 0.0,
+      "color": "#FFFFFF",
+      "aerial_perspective": 0.0
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 1.8,
+      "radius": 0.6,
+      "threshold": 0.6,
+      "smooth_width": 0.2,
+      "tint": "#FFD9A0"
+    },
+    "ao": {
+      "type": "none",
+      "radius": 0.0,
+      "intensity": 0.0,
+      "samples": 0
+    },
+    "ssr": {
+      "enabled": false,
+      "max_distance": 0.0,
+      "thickness": 0.0
+    },
+    "dof": {
+      "enabled": false,
+      "focus_distance_m": 0.0,
+      "focal_length_mm": 50,
+      "aperture": "f/2.8",
+      "max_blur": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    },
+    "aberration": {
+      "chromatic": 0.0,
+      "vignetting": 0.0,
+      "film_grain": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "paper_canvas",
+      "brdf": "Lambert",
+      "base_color": "#000000",
+      "metallic": 0.0,
+      "roughness": 0.92,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "subject_card",
+      "brdf": "Lambert",
+      "base_color": "#D4A855",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "accretion_gold",
+      "brdf": "Cook-Torrance",
+      "base_color": "#D4A855",
+      "metallic": 0.6,
+      "roughness": 0.35,
+      "clearcoat": 0.2,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    }
+  ],
+  "water": {
+    "enabled": false,
+    "wave_technique": "sine-sum",
+    "amplitude_m": 0.0,
+    "frequency_hz": 0.0,
+    "speed_ms": 0.0,
+    "color_shallow": "#FFFFFF",
+    "color_deep": "#FFFFFF",
+    "depth_absorption": 0.0,
+    "fresnel_bias": 0.0,
+    "caustics": false,
+    "caustics_intensity": 0.0,
+    "foam_coverage": 0.0,
+    "sun_glint": false
+  },
+  "particles": [
+    {
+      "name": "accretion_disk",
+      "count": 10000,
+      "rendering_mode": "points",
+      "motion_type": "swirl",
+      "velocity_range": [
+        0.5,
+        3.0
+      ],
+      "lifespan_s": [
+        2.0,
+        8.0
+      ],
+      "size": 0.05,
+      "blending": "additive",
+      "color_gradient": [
+        "#3A2410",
+        "#D4A855",
+        "#FFE8B0"
+      ],
+      "trail_length": 20
+    },
+    {
+      "name": "starfield",
+      "count": 1000,
+      "rendering_mode": "points",
+      "motion_type": "float",
+      "velocity_range": [
+        0.0,
+        0.05
+      ],
+      "lifespan_s": [
+        5.0,
+        15.0
+      ],
+      "size": 0.02,
+      "blending": "additive",
+      "color_gradient": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "trail_length": 0
+    }
+  ],
+  "camera": {
+    "projection": "perspective",
+    "fov_deg": 45.0,
+    "focal_length_mm": 40,
+    "aspect_ratio": 1.78,
+    "motion": {
+      "type": "orbit",
+      "speed": 5.0,
+      "easing": "smoothstep",
+      "shake_amplitude": 0.0
+    },
+    "composition": {
+      "type": "center",
+      "horizon_position": 0.5,
+      "negative_space_ratio": 0.25,
+      "depth_layers": 3,
+      "symmetry_axis": "none"
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 6,
+      "yingwu": 7,
+      "suilei": 7,
+      "jingying": 6,
+      "chuanyi": 3
+    },
+    "void_ratio": 0.25,
+    "solid_void_ratio": 2.0,
+    "ink_levels": 7,
+    "ink_contrast": 0.85
+  },
+  "library_mapping": [
+    {
+      "effect": "scale+opacity entrance / 3D transform",
+      "library": "Three.js + GLSL GPU Compute",
+      "parameters": {
+        "duration_ms": 900,
+        "easing": "power2.out",
+        "stagger_ms": 60
+      }
+    },
+    {
+      "effect": "bloom / glow",
+      "library": "pmndrs/postprocessing",
+      "parameters": {
+        "intensity": 1.8,
+        "luminanceThreshold": 0.6,
+        "mipmapBlur": true
+      }
+    }
+  ],
+  "keyframes_analyzed": 2,
+  "confidence": 0.82
+}

@@ -1,0 +1,62 @@
+{
+  "video_id": "fengling-s06-zui-zhong-gong-dian",
+  "video_title": "S6 最终宫殿：巨构宫阙、荷花池与粉金天空全景",
+  "duration_seconds": 17.0,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": 30,
+  "rendering": {
+    "render_path": "forward+",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES-Filmic",
+    "exposure_ev": 1.0,
+    "color_grading": {"lift": [0.01, 0.0, -0.01], "gamma": [1.02, 1.0, 0.98], "gain": [1.12, 1.02, 0.92], "contrast": 1.12, "saturation": 1.2, "temperature_k": 4800}
+  },
+  "lighting": {
+    "key_light": {"type": "directional", "elevation_deg": 16, "azimuth_deg": 250, "intensity": 2.8, "color_temp_k": 3800, "color": "#ffc080"},
+    "fill_ratio": 0.5,
+    "ambient_type": "hemisphere",
+    "ambient_intensity": 0.75,
+    "ibl_intensity": 1.2
+  },
+  "shadows": {"type": "PCFSoft", "map_resolution": 4096, "bias": 0.002, "normal_bias": 0.02, "radius": 2.5},
+  "volumetric": {
+    "god_rays": {"enabled": false, "technique": "radial-blur-post", "light_elevation_deg": 16, "density": 0.0, "weight": 0.0, "decay": 0.95, "exposure": 0.0, "medium": "fog", "phase_function": "mie", "color": "#ffd8a8"},
+    "fog": {"type": "exp2", "density": 0.018, "near": 5.0, "far": 420.0, "color": "#e8d0b8", "aerial_perspective": 0.75}
+  },
+  "postprocessing": {
+    "bloom": {"enabled": true, "strength": 0.85, "radius": 0.9, "threshold": 0.7, "smooth_width": 0.14, "tint": "#ffd8a8"},
+    "ao": {"type": "SSAO", "radius": 1.3, "intensity": 0.75, "samples": 32},
+    "ssr": {"enabled": true, "max_distance": 70.0, "thickness": 0.6},
+    "dof": {"enabled": false, "focus_distance_m": 0.0, "focal_length_mm": 26, "aperture": "f/8", "max_blur": 0.0},
+    "motion_blur": {"enabled": true, "shutter_angle_deg": 90, "intensity": 0.4},
+    "aberration": {"chromatic": 0.002, "vignetting": 0.12, "film_grain": 0.02}
+  },
+  "materials": [
+    {"name": "white_jade_palace", "brdf": "Cook-Torrance", "base_color": "#efe8d6", "metallic": 0.0, "roughness": 0.3, "clearcoat": 0.3, "sheen": 0.0, "sss": 0.35, "transmission": 0.12, "ior": 1.55},
+    {"name": "vermilion_column", "brdf": "Cook-Torrance", "base_color": "#b02020", "metallic": 0.0, "roughness": 0.32, "clearcoat": 0.85, "sheen": 0.0, "sss": 0.0, "transmission": 0.0, "ior": 1.5},
+    {"name": "gold_ornament", "brdf": "Cook-Torrance", "base_color": "#d4af37", "metallic": 0.9, "roughness": 0.3, "clearcoat": 0.2, "sheen": 0.0, "sss": 0.0, "transmission": 0.0, "ior": 1.5},
+    {"name": "pink_lotus", "brdf": "Oren-Nayar", "base_color": "#f2a0b5", "metallic": 0.0, "roughness": 0.6, "clearcoat": 0.1, "sheen": 0.3, "sss": 0.55, "transmission": 0.1, "ior": 1.4},
+    {"name": "vermilion_zhuque_plumage", "brdf": "Ashikhmin-Shirley", "base_color": "#c41e2a", "metallic": 0.0, "roughness": 0.35, "clearcoat": 0.4, "sheen": 0.8, "sss": 0.2, "transmission": 0.0, "ior": 1.4},
+    {"name": "white_cloth_microfigure", "brdf": "Oren-Nayar", "base_color": "#f5f2ec", "metallic": 0.0, "roughness": 0.75, "clearcoat": 0.0, "sheen": 0.5, "sss": 0.1, "transmission": 0.0, "ior": 1.4}
+  ],
+  "water": {"enabled": true, "wave_technique": "gerstner", "amplitude_m": 0.03, "frequency_hz": 0.18, "speed_ms": 0.15, "color_shallow": "#a8c4d8", "color_deep": "#3a5578", "depth_absorption": 0.08, "fresnel_bias": 0.05, "caustics": false, "caustics_intensity": 0.0, "foam_coverage": 0.0, "sun_glint": true},
+  "particles": [],
+  "camera": {
+    "projection": "perspective", "fov_deg": 70, "focal_length_mm": 26, "aspect_ratio": 1.78,
+    "motion": {"type": "crane", "speed": 0.9, "easing": "ease-in-out", "shake_amplitude": 0.0},
+    "composition": {"type": "symmetry", "horizon_position": 0.3, "negative_space_ratio": 0.5, "depth_layers": 6, "symmetry_axis": "vertical"}
+  },
+  "chinese_aesthetic": {
+    "six_laws": {"qiyun": 9, "gufa": 8, "yingwu": 8, "suilei": 9, "jingying": 9, "chuanyi": 9},
+    "void_ratio": 0.5, "solid_void_ratio": 1.2, "ink_levels": 7, "ink_contrast": 0.6
+  },
+  "library_mapping": [
+    {"effect": "bloom", "library": "pmndrs/postprocessing BloomEffect", "parameters": {"intensity": 0.85, "luminanceThreshold": 0.7, "luminanceSmoothingWidth": 0.14, "mipmapBlur": true}},
+    {"effect": "water_reflection", "library": "three.js Reflector + custom ripple normal", "parameters": {"textureWidth": 1024, "textureHeight": 1024, "clipBias": 0.003, "color": "#3a5578"}},
+    {"effect": "aerial_perspective_fog", "library": "three.js FogExp2", "parameters": {"color": "#e8d0b8", "density": 0.018}},
+    {"effect": "ssao", "library": "pmndrs/postprocessing SSAOEffect", "parameters": {"blur": true, "kernelRadius": 1.3, "minDistance": 0.001, "maxDistance": 0.05}},
+    {"effect": "color_grading", "library": "pmndrs/postprocessing ToneMappingEffect", "parameters": {"mode": "ACES_FILMIC", "saturation": 1.2, "contrast": 1.12, "temperature": 4800}}
+  ],
+  "keyframes_analyzed": 4,
+  "confidence": 0.6
+}

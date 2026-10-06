@@ -1,0 +1,440 @@
+{
+  "batch_id": "xiaoai-frontend-motion",
+  "source": "reverse-derived from 6 aggregate constraint/pattern JSON + DISTILLATION_REPORT.md",
+  "n_videos": 11,
+  "video_order": [
+    "video_001.json",
+    "video_002.json",
+    "video_003.json",
+    "video_004.json",
+    "video_005.json",
+    "video_006.json",
+    "video_007.json",
+    "video_008.json",
+    "video_009.json",
+    "video_010.json",
+    "video_011.json"
+  ],
+  "per_video_breakdown": [
+    {
+      "file": "video_001.json",
+      "video_id": "xiaoai-frontend-motion/01",
+      "title": "绽放与变化的动效网页",
+      "duration_s": 18.4,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "bg": "#FFFFFF",
+      "camera_motion": "static",
+      "bloom_enabled": true,
+      "particles_count": 0,
+      "confidence": 0.72
+    },
+    {
+      "file": "video_002.json",
+      "video_id": "xiaoai-frontend-motion/02",
+      "title": "3D图片球体动效教程",
+      "duration_s": 49.1,
+      "resolution": {
+        "width": 1024,
+        "height": 576
+      },
+      "bg": "#FFFFFF",
+      "camera_motion": "orbit",
+      "bloom_enabled": false,
+      "particles_count": 0,
+      "confidence": 0.78
+    },
+    {
+      "file": "video_003.json",
+      "video_id": "xiaoai-frontend-motion/03",
+      "title": "环绕动效画廊教程",
+      "duration_s": 48.7,
+      "resolution": {
+        "width": 1280,
+        "height": 720
+      },
+      "bg": "#FFFFFF",
+      "camera_motion": "static",
+      "bloom_enabled": false,
+      "particles_count": 0,
+      "confidence": 0.78
+    },
+    {
+      "file": "video_004.json",
+      "video_id": "xiaoai-frontend-motion/04",
+      "title": "公式、引力与黑洞",
+      "duration_s": 21.4,
+      "resolution": {
+        "width": 1024,
+        "height": 576
+      },
+      "bg": "#000000",
+      "camera_motion": "orbit",
+      "bloom_enabled": true,
+      "particles_count": 2,
+      "confidence": 0.82
+    },
+    {
+      "file": "video_005.json",
+      "video_id": "xiaoai-frontend-motion/05",
+      "title": "3D拍立得相机",
+      "duration_s": 15.2,
+      "resolution": {
+        "width": 1280,
+        "height": 720
+      },
+      "bg": "#FFFFFF",
+      "camera_motion": "orbit",
+      "bloom_enabled": false,
+      "particles_count": 0,
+      "confidence": 0.82
+    },
+    {
+      "file": "video_006.json",
+      "video_id": "xiaoai-frontend-motion/07",
+      "title": "丝滑的图片展览",
+      "duration_s": 18.1,
+      "resolution": {
+        "width": 1024,
+        "height": 576
+      },
+      "bg": "#FFFFFF",
+      "camera_motion": "static",
+      "bloom_enabled": false,
+      "particles_count": 0,
+      "confidence": 0.82
+    },
+    {
+      "file": "video_007.json",
+      "video_id": "xiaoai-frontend-motion/08",
+      "title": "WebGL沉浸式动态画廊",
+      "duration_s": 18.7,
+      "resolution": {
+        "width": 1024,
+        "height": 576
+      },
+      "bg": "#FFFFFF",
+      "camera_motion": "tracking",
+      "bloom_enabled": false,
+      "particles_count": 0,
+      "confidence": 0.72
+    },
+    {
+      "file": "video_008.json",
+      "video_id": "xiaoai-frontend-motion/09",
+      "title": "胶片打开交互作品",
+      "duration_s": 21.2,
+      "resolution": {
+        "width": 1280,
+        "height": 720
+      },
+      "bg": "#FFFFFF",
+      "camera_motion": "tracking",
+      "bloom_enabled": false,
+      "particles_count": 0,
+      "confidence": 0.78
+    },
+    {
+      "file": "video_009.json",
+      "video_id": "xiaoai-frontend-motion/10",
+      "title": "图片动效",
+      "duration_s": 18.4,
+      "resolution": {
+        "width": 1024,
+        "height": 576
+      },
+      "bg": "#F2F2F2",
+      "camera_motion": "dolly",
+      "bloom_enabled": false,
+      "particles_count": 0,
+      "confidence": 0.78
+    },
+    {
+      "file": "video_010.json",
+      "video_id": "xiaoai-frontend-motion/11",
+      "title": "作品集网站",
+      "duration_s": 23.9,
+      "resolution": {
+        "width": 1280,
+        "height": 720
+      },
+      "bg": "#E9E9EC",
+      "camera_motion": "static",
+      "bloom_enabled": false,
+      "particles_count": 0,
+      "confidence": 0.75
+    },
+    {
+      "file": "video_011.json",
+      "video_id": "xiaoai-frontend-motion/12",
+      "title": "GSAP 3D旋转卡片",
+      "duration_s": 15.3,
+      "resolution": {
+        "width": 1280,
+        "height": 720
+      },
+      "bg": "#FFFFFF",
+      "camera_motion": "orbit",
+      "bloom_enabled": false,
+      "particles_count": 0,
+      "confidence": 0.78
+    }
+  ],
+  "numeric_aggregates": {
+    "duration_seconds": {
+      "mean": 24.4,
+      "median": 18.7,
+      "range": [
+        15.2,
+        49.1
+      ],
+      "n": 11
+    },
+    "fps": {
+      "mean": 60,
+      "median": 60,
+      "range": [
+        60,
+        60
+      ],
+      "n": 11
+    },
+    "exposure_ev": {
+      "mean": 1.009,
+      "median": 1.0,
+      "range": [
+        1.0,
+        1.1
+      ],
+      "n": 11
+    },
+    "color_contrast": {
+      "mean": 1.009,
+      "median": 1.0,
+      "range": [
+        0.95,
+        1.15
+      ],
+      "n": 11
+    },
+    "color_saturation": {
+      "mean": 0.955,
+      "median": 0.95,
+      "range": [
+        0.95,
+        1.0
+      ],
+      "n": 11
+    },
+    "color_temperature_k": {
+      "mean": 6290.909,
+      "median": 6500,
+      "range": [
+        4200,
+        6500
+      ],
+      "n": 11
+    },
+    "key_light_intensity": {
+      "mean": 1.927,
+      "median": 2.0,
+      "range": [
+        1.2,
+        2.0
+      ],
+      "n": 11
+    },
+    "key_light_elevation_deg": {
+      "mean": 45.455,
+      "median": 45,
+      "range": [
+        45,
+        50
+      ],
+      "n": 11
+    },
+    "ambient_intensity": {
+      "mean": 0.5,
+      "median": 0.5,
+      "range": [
+        0.5,
+        0.5
+      ],
+      "n": 11
+    },
+    "bloom_strength": {
+      "mean": 0.186,
+      "median": 0.0,
+      "range": [
+        0.0,
+        1.8
+      ],
+      "n": 11
+    },
+    "camera_fov_deg": {
+      "mean": 46.818,
+      "median": 45.0,
+      "range": [
+        45.0,
+        60.0
+      ],
+      "n": 11
+    },
+    "camera_motion_speed": {
+      "mean": 2.656,
+      "median": 0.72,
+      "range": [
+        0.0,
+        8.0
+      ],
+      "n": 11
+    },
+    "negative_space_ratio": {
+      "mean": 0.578,
+      "median": 0.6,
+      "range": [
+        0.25,
+        0.72
+      ],
+      "n": 11
+    },
+    "depth_layers": {
+      "mean": 3,
+      "median": 3,
+      "range": [
+        3,
+        3
+      ],
+      "n": 11
+    },
+    "void_ratio": {
+      "mean": 0.578,
+      "median": 0.6,
+      "range": [
+        0.25,
+        0.72
+      ],
+      "n": 11
+    },
+    "solid_void_ratio": {
+      "mean": 0.613,
+      "median": 0.5,
+      "range": [
+        0.35,
+        2.0
+      ],
+      "n": 11
+    },
+    "ink_levels": {
+      "mean": 4.909,
+      "median": 5,
+      "range": [
+        4,
+        7
+      ],
+      "n": 11
+    },
+    "ink_contrast": {
+      "mean": 0.443,
+      "median": 0.4,
+      "range": [
+        0.35,
+        0.85
+      ],
+      "n": 11
+    },
+    "six_laws_qiyun": {
+      "mean": 6.545,
+      "median": 6,
+      "range": [
+        6,
+        8
+      ],
+      "n": 11
+    },
+    "six_laws_gufa": {
+      "mean": 6.818,
+      "median": 7,
+      "range": [
+        6,
+        7
+      ],
+      "n": 11
+    },
+    "six_laws_yingwu": {
+      "mean": 6.273,
+      "median": 6,
+      "range": [
+        6,
+        7
+      ],
+      "n": 11
+    },
+    "six_laws_suilei": {
+      "mean": 6.182,
+      "median": 6,
+      "range": [
+        6,
+        7
+      ],
+      "n": 11
+    },
+    "six_laws_jingying": {
+      "mean": 6.455,
+      "median": 6,
+      "range": [
+        6,
+        7
+      ],
+      "n": 11
+    },
+    "six_laws_chuanyi": {
+      "mean": 2.182,
+      "median": 2,
+      "range": [
+        2,
+        3
+      ],
+      "n": 11
+    },
+    "confidence": {
+      "mean": 0.777,
+      "median": 0.78,
+      "range": [
+        0.72,
+        0.82
+      ],
+      "n": 11
+    }
+  },
+  "coverage_counts": {
+    "bloom_enabled_n": 2,
+    "water_enabled_n": 0,
+    "god_rays_enabled_n": 0,
+    "fog_enabled_n": 0,
+    "ssr_enabled_n": 0,
+    "dof_enabled_n": 0,
+    "motion_blur_enabled_n": 0,
+    "particles_present_n": 1,
+    "black_background_n": 1,
+    "white_background_n": 10
+  },
+  "wufang_zhengse": {
+    "_note": "数值仅从 materials[0].base_color(画布/主基底) 与 lighting.key_light.color 映射,∑≈1.00。点缀色(accent<15%面积,粉/橙/彩虹)无法稳定映射五方,按契约排除并记入 DATA_QUALITY_NOTE。",
+    "white_bai": 0.909,
+    "black_hei": 0.091,
+    "cyan_qing": 0.0,
+    "red_chi": 0.0,
+    "yellow_huang": 0.0,
+    "sum_check": 1.0
+  },
+  "DATA_QUALITY_NOTE": [
+    "本批次无原始 per-video 物理参数;video_*.json 由 6 个聚合约束/模式 JSON + DISTILLATION_REPORT.md 反推。工程参数(lighting/shadows/postprocessing 非 bloom 项)为前端动效默认值,confidence 0.5-0.7。",
+    "resolution 采用报告登记的来源分辨率;keyframes/ 22 张采样图统一为 960x540(提取画布),不代表源分辨率。",
+    "五方正色点缀色未入数值:赤(#D62828/#C81D4B in 10,11)、黄(#D4A855/#D98E3F in 04,01,09)、青(#1F6E6E/#B9D64C in 11,08,09)面积<15%,作为 secondary accent 记录,不进入 wufang 数值占比。",
+    "water/god_rays/fog/ssr/dof/motion_blur 在前端交互类素材中无证据,全部 enabled:false;particles 仅 04(吸积盘+星点)有证据。",
+    "交互数据(scroll/drag/hover/click/autoplay)按契约不写入单视频 JSON,记录于 DISTILLATION_REPORT.md。"
+  ]
+}

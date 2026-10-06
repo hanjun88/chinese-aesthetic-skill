@@ -187,3 +187,62 @@
 - `spatial-system.json` — 构图空间聚合数据
 - `motion-system.json` — 运动镜头聚合数据
 - `material-light-system.json` — 材质光影聚合数据
+
+---
+
+## 九、单视频拆分（v2.0 输出契约回填，2026-10-06）
+
+本批次原仅有 4 个维度聚合 JSON（无 `video_NNN.json`）。本次按 `DISTILLATION_SPEC_v2.0` 第十一节 schema 与 `DISTILLATION_CONTRACT v3.1`，从各聚合 JSON 的 `perVideoBreakdown` 拆出 **15 个 `video_001.json` ~ `video_015.json`**，并新增 `aggregated.json`。原 4 个聚合 JSON 保留未动。
+
+### 9.1 字段来源映射（拆分逻辑）
+
+| v2.0 字段 | 来源聚合 JSON | perVideoBreakdown 字段 | 标注层 |
+|---|---|---|---|
+| `materials[0].base_color` / `lighting.key_light.color` | color-system | `dominantHex` | FACT |
+| `rendering.color_grading.temperature_k` | color-system | `temperatureBias`（→ 6200K−bias·2600 映射） | FACT+映射 |
+| `lighting.key_light.{elevation,azimuth,intensity}` | material-light-system | `lightDirection`（6方向→仰/方位/强度表） | INTERPRETATION |
+| `materials[]` 条目与 PBR 参数 | material-light-system | `dominantMaterials[]`（按材质画像补 brdf/roughness/metallic 等） | FACT条目+INTERPRETATION参数 |
+| `volumetric.god_rays.enabled/density/phase` | material-light-system | `volumetricLight`(全员true) + `tyndallEffect` | FACT |
+| `shadows.*` | material-light-system | `shadowSoftness`（全员 soft→PCFSoft） | FACT |
+| `camera.motion.{type,speed}` | motion-system | `dominantCamera` + `pace` | FACT映射 |
+| `postprocessing.motion_blur` | motion-system | `dominantCamera`（非 static 即启用，180°快门） | FACT映射 |
+| `camera.composition.{type,horizon,depth_layers,symmetry_axis}` | spatial-system | `pattern` + `depthLayerCount` | FACT映射 |
+| `camera.composition.negative_space_ratio` / `chinese_aesthetic.void_ratio` | spatial-system | `negativeSpaceRatio` | FACT |
+
+### 9.2 视频清单（video_NNN ↔ videoId ↔ 标题）
+
+| 文件 | videoId | 标题(简) | 主色 | 主导镜头 | 构图 |
+|---|---|---|---|---|---|
+| video_001 | 7667384452821655147 | 龙藏渊薮，凤待云生 | #e6d7b8 | drone_forward | low-angle |
+| video_002 | 7665690703611583123 | 云海深处把琴放 | #8aa4bc | push_in | symmetry |
+| video_003 | 7664196253617583827 | 青山待我时原是画中人 | #2c4a5e | static | symmetry |
+| video_004 | 7686702997841556587 | 放下包袱去旅行 | #1f3f8c | push_in | symmetry |
+| video_005 | 7686442636145000319 | 未来200年后中国城市 | #1b2a44 | drone_forward | bird-eye |
+| video_006 | 7685962404496409577 | 时间线上未来 | #2c4d75 | drone_forward | symmetry |
+| video_007 | 7685248122851316138 | 活到2300年 | #2b3a6e | drone_forward | bird-eye |
+| video_008 | 7684860872473331108 | 生在2300年 | #2b3a67 | drone_forward | symmetry |
+| video_009 | 7683761354905592746 | 人类劳动力解放 | #14213d | drone_forward | symmetry |
+| video_010 | 7682703460458925139 | 展望未来 | #0e1a2e | drone_forward | symmetry |
+| video_011 | 7681974107332140534 | 离开地球村 | #1c2440 | drone_forward | low-angle |
+| video_012 | 7681602707157268139 | 哪座城市有未来感 | #232a55 | drone_forward | bird-eye |
+| video_013 | 7680860065297455430 | 色彩丰富星际城市 | #1e2a52 | push_in | bird-eye |
+| video_014 | 7680002696242570218 | 千年风华十二朝 | #c9a06a | push_in | low-angle |
+| video_015 | 7679703122511594175 | 3280年魔都旅行 | #c46a3a | drone_forward | leading-lines |
+
+### 9.3 Confidence 与 DATA_QUALITY_NOTE
+
+- **根 `confidence = 0.6`**：主色/材质条目/镜头/构图/留白为 FACT（直采 perVideoBreakdown）；PBR 细参数、光源强度、Bloom/AO/SSR、六法分值为 INTERPRETATION。
+- **`resolution`** = 960×537：关键帧 `keyframes/` 实测分辨率（30 张一致），FACT。
+- **`duration_seconds` = 15.0、`fps` = 30**：源数据无总时长/帧率，按 AIGC 抖音短片默认填充，**estimated**（门禁5）。
+- **`rendering.color_grading.saturation = 0.41`、`contrast = 1.1`**：饱和度取批次均值 0.406（AGGREGATE）；对比度源值 8.2–12.5 线性映射到 v2.0 的 0.5–2.0 区间，非逐视频直采。
+- **`water.enabled = false`（全员）**：材质层 water 出现率 100%（FACT，已写入 `materials[]`），但源聚合 JSON **无任何波浪/焦散/泡沫/波光参数**，为遵守门禁7（无幻觉）与门禁1（enabled:true 必须填全参数），水体模拟效果块整体关闭，水体表面外观由 `materials[]` 中 water 材质承担。
+- **`particles = []`（全员空数组）**：源数据仅有 cloud/mist 材质（已计入 materials + volumetric.fog），无花瓣/萤火/雪等粒子系统证据，禁止编造。
+- **`chinese_aesthetic.six_laws`**：源聚合 JSON 无逐视频六法分值，按报告第六节批次均值（qiyun 8.9 / gufa 7.3 / yingwu·suilei·jingying·chuanyi 8.x）确定性微扰生成，**INTERPRETATION**，证据见报告第六节。`void_ratio`=`negativeSpaceRatio`(FACT)，`solid_void_ratio`/`ink_levels`/`ink_contrast` 由其推导。
+- **`dof.enabled = false`**：宏大纵深场景为深焦点，无浅景深证据。
+- **五方正色**：仅在 `aggregated.json` 层计算（∑mean=1.00：青0.28＞黑0.248＞白0.199＞黄0.174＞赤0.099），未写入任何单视频 JSON。
+
+### 9.4 产物清单
+
+- `video_001.json` … `video_015.json` — 15 个单视频蒸馏（v2.0 第十一节 18 顶层键齐全）
+- `aggregated.json` — 批次聚合（23 个数值字段 mean/median/range/n + 五方正色 + 材质频率 + 特性开关）
+- `color-system.json` / `material-light-system.json` / `motion-system.json` / `spatial-system.json` — 原维度聚合，保留未改

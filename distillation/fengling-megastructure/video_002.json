@@ -1,0 +1,58 @@
+{
+  "video_id": "fengling-s02-hong-qiang-pubu",
+  "video_title": "S2 红色宫墙瀑布：朱红高墙与墙顶飞瀑",
+  "duration_seconds": 10.0,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": 30,
+  "rendering": {
+    "render_path": "forward+",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES-Filmic",
+    "exposure_ev": 0.9,
+    "color_grading": {"lift": [0.01, 0.0, -0.01], "gamma": [1.0, 1.0, 1.0], "gain": [1.12, 1.02, 0.9], "contrast": 1.15, "saturation": 1.2, "temperature_k": 4600}
+  },
+  "lighting": {
+    "key_light": {"type": "directional", "elevation_deg": 15, "azimuth_deg": 260, "intensity": 2.6, "color_temp_k": 3600, "color": "#ffb070"},
+    "fill_ratio": 0.45,
+    "ambient_type": "hemisphere",
+    "ambient_intensity": 0.65,
+    "ibl_intensity": 1.0
+  },
+  "shadows": {"type": "PCFSoft", "map_resolution": 2048, "bias": 0.002, "normal_bias": 0.02, "radius": 2.5},
+  "volumetric": {
+    "god_rays": {"enabled": false, "technique": "radial-blur-post", "light_elevation_deg": 15, "density": 0.0, "weight": 0.0, "decay": 0.95, "exposure": 0.0, "medium": "water_vapor", "phase_function": "mie", "color": "#ffd0a0"},
+    "fog": {"type": "exp2", "density": 0.016, "near": 5.0, "far": 350.0, "color": "#e8c8b0", "aerial_perspective": 0.65}
+  },
+  "postprocessing": {
+    "bloom": {"enabled": true, "strength": 0.75, "radius": 0.8, "threshold": 0.72, "smooth_width": 0.12, "tint": "#ffc090"},
+    "ao": {"type": "SSAO", "radius": 1.0, "intensity": 0.7, "samples": 24},
+    "ssr": {"enabled": false, "max_distance": 0.0, "thickness": 0.0},
+    "dof": {"enabled": false, "focus_distance_m": 0.0, "focal_length_mm": 24, "aperture": "f/8", "max_blur": 0.0},
+    "motion_blur": {"enabled": true, "shutter_angle_deg": 90, "intensity": 0.4},
+    "aberration": {"chromatic": 0.002, "vignetting": 0.15, "film_grain": 0.02}
+  },
+  "materials": [
+    {"name": "vermilion_palace_wall", "brdf": "Cook-Torrance", "base_color": "#a81e1e", "metallic": 0.0, "roughness": 0.35, "clearcoat": 0.85, "sheen": 0.0, "sss": 0.0, "transmission": 0.0, "ior": 1.5},
+    {"name": "white_cloth_microfigure", "brdf": "Oren-Nayar", "base_color": "#f5f2ec", "metallic": 0.0, "roughness": 0.75, "clearcoat": 0.0, "sheen": 0.5, "sss": 0.1, "transmission": 0.0, "ior": 1.4},
+    {"name": "waterfall_whitewater", "brdf": "Cook-Torrance", "base_color": "#eef0f2", "metallic": 0.0, "roughness": 0.1, "clearcoat": 0.9, "sheen": 0.0, "sss": 0.2, "transmission": 0.6, "ior": 1.33}
+  ],
+  "water": {"enabled": false, "wave_technique": "gerstner", "amplitude_m": 0.0, "frequency_hz": 0.0, "speed_ms": 0.0, "color_shallow": "#8fb0d8", "color_deep": "#2a3a6a", "depth_absorption": 0.1, "fresnel_bias": 0.04, "caustics": false, "caustics_intensity": 0.0, "foam_coverage": 0.0, "sun_glint": false},
+  "particles": [],
+  "camera": {
+    "projection": "perspective", "fov_deg": 70, "focal_length_mm": 26, "aspect_ratio": 1.78,
+    "motion": {"type": "tilt", "speed": 0.6, "easing": "ease-out", "shake_amplitude": 0.0},
+    "composition": {"type": "low-angle", "horizon_position": 0.2, "negative_space_ratio": 0.45, "depth_layers": 4, "symmetry_axis": "none"}
+  },
+  "chinese_aesthetic": {
+    "six_laws": {"qiyun": 8, "gufa": 7, "yingwu": 8, "suilei": 8, "jingying": 7, "chuanyi": 8},
+    "void_ratio": 0.45, "solid_void_ratio": 1.4, "ink_levels": 6, "ink_contrast": 0.6
+  },
+  "library_mapping": [
+    {"effect": "bloom", "library": "pmndrs/postprocessing BloomEffect", "parameters": {"intensity": 0.75, "luminanceThreshold": 0.72, "luminanceSmoothingWidth": 0.12, "mipmapBlur": true}},
+    {"effect": "aerial_perspective_fog", "library": "three.js FogExp2", "parameters": {"color": "#e8c8b0", "density": 0.016}},
+    {"effect": "ssao", "library": "pmndrs/postprocessing SSAOEffect", "parameters": {"blur": true, "kernelRadius": 1.0, "minDistance": 0.001, "maxDistance": 0.05}},
+    {"effect": "color_grading", "library": "pmndrs/postprocessing ToneMappingEffect", "parameters": {"mode": "ACES_FILMIC", "saturation": 1.2, "contrast": 1.15, "temperature": 4600}}
+  ],
+  "keyframes_analyzed": 3,
+  "confidence": 0.6
+}

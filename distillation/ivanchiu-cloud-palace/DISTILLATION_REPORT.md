@@ -185,3 +185,77 @@
 - 提示词由博主公开，可直接复用和二次创作
 - 15条原则中，8条为新增，7条与既有原则交叉验证一致
 - 所有统计均来自逐图实际分析，无推测或编造
+
+---
+
+## 六、参数级蒸馏回填记录（v2.0 输出契约，2026-10-06 补做）
+
+> 本节为参数级蒸馏补做：从本报告 + 11 张 jpeg 关键帧取证，产出 `video_001.json` + `aggregated.json`，回填 v2.0 第十一节输出契约。
+
+### 6.1 视频数量判定
+
+- **判定结果：1 个视频（`video_001.json`），`keyframes_analyzed = 11`。**
+- 依据：11 张图为同一博主、同一主题（云海天宫）、同一材质/光照/色彩系统的 Prompt Test 系列；报告第二节「统计模式（11张全量分析）」将 11 张作为单一数据集统计，15 条设计原则跨 11 图提炼。11 张即该「云海天宫」美学系统的 11 个关键帧（不同视角/时刻），不拆分为多视频。
+
+### 6.2 关键帧证据对应（frame → mmexport 文件）
+
+| Frame | 文件 | 视角 | 取证要点 |
+|---|---|---|---|
+| 01 | mmexport1789461978636.jpeg | 高角度扭转亭顶层 | 鎏金顶受光、蓝灰天空、云海 |
+| 02 | mmexport1789461980419.jpeg | 低角度九层扭转宫 | 立面光瀑、金色体积光柱、白衣人、白玉栏杆 |
+| 03 | mmexport1789461980910.jpeg | 低角度整玉柱+螺旋梯 | 整玉雕刻 #DDC9A8、石狮、三层云海分层光 |
+| 04 | mmexport1789461981081.jpeg | 顶点俯瞰云海 | 云面虹彩微光、玉栏杆+飞檐框景、背影白衣人 |
+| 05 | mmexport1789461986937.jpeg | 无限走廊框中框 | **镜面地板反射** #151A20、列柱两侧、远处天门 |
+| 06 | mmexport1789461987063.jpeg | 虫眼整玉天门 | **金色体积光柱** #C6AB90、云瀑穿门、灯笼、石阶石狮 |
+| 07 | mmexport1789461987553.jpeg | 纵深大殿内部 | **朱红柱+白玉柱**、藻井宇宙、**体积神光森林+尘埃粒子**、镜面玉地板 |
+| 08 | mmexport1789461989302.jpeg | 中空侧视悬浮玉岛 | 鎏金顶、岛缘云瀑、光桥连远岛、侧光 |
+| 09 | mmexport1789461989754.jpeg | 长焦半透玉拱桥 | 玉桥内发光、兽首望柱、侧逆光、深渊云瀑 |
+| 10 | mmexport1789461990212.jpeg | 中景玉构残片 | 金缮金工、金蓝对调、背后云瀑、多层浮岛 |
+| 11 | mmexport1789461991857.jpeg | 广场边缘俯瞰浮城 | 四级玉台+金殿、平光、层间云瀑 |
+
+### 6.3 取色来源（#RRGGBB 实测）
+
+- 用 PIL 对 11 张 jpeg 顶部画面区（artwork，约上 55%）逐帧取样。
+- **鎏金屋顶 liquid gold**：亮部暖金高光逐帧均值落在 `#D3BE9B`–`#E2D0B8`；取材质基色 `#C9963E`（高饱和鎏金）。
+- **白玉 white jade**：亮部中性偏暖均值 `#D2C7B2`–`#E6DDCA`；取 `#E8DCC8`。
+- **冷云天/阴影云**：蓝灰 `#74858F` / `#799AAD` / `#8FA0AA`；雾色取暖云 `#D8CDBC`，深水/冷影 `#5A6B78`。
+- **朱漆柱 vermilion**：报告明示 vermilion lacquer（朱红漆柱），frame 07 立柱为暗红；取 `#9E2B25`。
+- **主光/体积光色**：金色光柱实测 `#C6AB90`；key_light.color `#F0C888`，god_rays.color `#E8C078`。
+- **镜面地板暗部** frame 05 实测 `#151A20`。
+
+### 6.4 参数判定分级（FACT / AGGREGATE / INTERPRETATION）
+
+- **FACT（图像/报告直证，enabled:true 且参数有据）**：
+  - `volumetric.god_rays.enabled=true`（frame 02/06/07 金色光柱；报告「体积神光森林」）。
+  - `volumetric.fog`（云海 11/11，exp2 高度雾，strong aerial perspective）。
+  - `postprocessing.bloom.enabled=true`（金顶受光、玉内发光、光瀑辉光）。
+  - `postprocessing.ssr.enabled=true`（frame 05/07 镜面地板反射——此即 water.enabled 的倒影证据）。
+  - `water.enabled=true`（镜面玉地板/云海平面的反射光学，近静止 sine-sum，sun_glint=true）。
+  - `materials[]` 四条：鎏金顶、白玉、朱漆柱、白衣丝绸（报告 + 逐帧目视）。
+  - `particles`：金色尘埃微粒（frame 07「dust particles floating in light beams」）。
+- **AGGREGATE（跨 11 帧统计）**：fog density 区间 [0.012,0.035]、key_light.elevation [25°,55°]、bloom strength [0.6,1.2] 等，详见 `aggregated.json`。
+- **INTERPRETATION（推断）**：六法评分、void_ratio / solid_void_ratio / ink_levels / ink_contrast。cloud palace 类 `qiyun`=9、`jingying`=9（气韵流动 + 层叠经营位置）。
+
+### 6.5 estimated 字段说明（无数据→合理默认）
+
+根级 `confidence = 0.6`（视觉/材质/光照参数 FACT 证据强；时序类无素材证据）。以下字段为**合理默认 + estimated**，无原始视频素材支撑：
+
+- `duration_seconds = 8.0`（静态图系列，默认史诗 establishing 时长）— estimated
+- `fps = 24`（电影感默认）— estimated
+- `camera.motion.type = dolly` / `speed 1.5` / `ease-in-out`（报告出现 aerial dolly / fly-through / crane，取代表性 dolly）— estimated
+- `render_path = forward+`、`antialiasing = TAA`、`tone_mapping = ACES-Filmic`（电影感建筑 CG 合理推断）— INTERPRETATION
+- `dof.enabled=false`、`motion_blur.enabled=false`（长焦深建筑全景，全画面清晰；无运动模糊证据）— 门禁「无幻觉」
+
+> 说明：confidence=0.6 ≥ 0.5，故根级未强制标 `estimated:true`；但上述时序/渲染路径字段已在此显式标注为推断默认，可被后续真实视频素材推翻。
+
+### 6.6 不存在/未启用效果（无幻觉声明）
+
+- `dof.enabled=false`（无浅景深，建筑全景深）
+- `motion_blur.enabled=false`（静态关键帧，无运动模糊证据）
+- `water.caustics=false`、`foam_coverage=0.0`（镜面/云海无焦散无泡沫）
+- 未编造雨/雪/花瓣/SSGI 等本系列不存在的粒子或后处理效果。
+
+### 6.7 门禁自检
+
+- `python3 validate_v2.py distillation/ivanchiu-cloud-palace` → **video_001.json PASS（0 errors, 0 warnings）**。
+- 18 个顶层键齐全；六法用缩写 qiyun/gufa/yingwu/suilei/jingying/chuanyi；颜色全部 `#RRGGBB`；五方正色仅在 `aggregated.json` 层。

@@ -1,0 +1,257 @@
+{
+  "video_id": "ivanchiu-cloud-palace-001",
+  "video_title": "云海天宫系列 (Sea of Clouds Celestial Palace)",
+  "duration_seconds": 8.0,
+  "resolution": {"width": 1440, "height": 1920},
+  "fps": 24,
+  "rendering": {
+    "render_path": "forward+",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES-Filmic",
+    "exposure_ev": 1.0,
+    "color_grading": {
+      "lift": [0.0, 0.005, 0.02],
+      "gamma": [1.0, 1.0, 1.02],
+      "gain": [1.06, 1.0, 0.94],
+      "contrast": 1.15,
+      "saturation": 0.9,
+      "temperature_k": 6500
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "directional",
+      "elevation_deg": 38,
+      "azimuth_deg": 135,
+      "intensity": 4.2,
+      "color_temp_k": 5400,
+      "color": "#F0C888"
+    },
+    "fill_ratio": 0.4,
+    "ambient_type": "hemisphere",
+    "ambient_intensity": 0.5,
+    "ibl_intensity": 1.2
+  },
+  "shadows": {
+    "type": "PCFSoft",
+    "map_resolution": 2048,
+    "bias": 0.005,
+    "normal_bias": 0.02,
+    "radius": 2.0
+  },
+  "volumetric": {
+    "god_rays": {
+      "enabled": true,
+      "technique": "raymarch-froxel",
+      "light_elevation_deg": 35,
+      "density": 0.6,
+      "weight": 0.4,
+      "decay": 0.96,
+      "exposure": 0.5,
+      "medium": "dust",
+      "phase_function": "mie",
+      "color": "#E8C078"
+    },
+    "fog": {
+      "type": "exp2",
+      "density": 0.02,
+      "near": 5.0,
+      "far": 300.0,
+      "color": "#D8CDBC",
+      "aerial_perspective": 0.75
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.8,
+      "radius": 0.6,
+      "threshold": 0.85,
+      "smooth_width": 0.2,
+      "tint": "#F0D8A8"
+    },
+    "ao": {
+      "type": "HBAO",
+      "radius": 1.5,
+      "intensity": 1.2,
+      "samples": 16
+    },
+    "ssr": {
+      "enabled": true,
+      "max_distance": 50.0,
+      "thickness": 0.5
+    },
+    "dof": {
+      "enabled": false,
+      "focus_distance_m": 0.0,
+      "focal_length_mm": 0,
+      "aperture": "f/0",
+      "max_blur": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    },
+    "aberration": {
+      "chromatic": 0.002,
+      "vignetting": 0.15,
+      "film_grain": 0.02
+    }
+  },
+  "materials": [
+    {
+      "name": "liquid-gold-roof",
+      "brdf": "Cook-Torrance",
+      "base_color": "#C9963E",
+      "metallic": 0.9,
+      "roughness": 0.35,
+      "clearcoat": 0.4,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "white-jade-architecture",
+      "brdf": "Cook-Torrance",
+      "base_color": "#E8DCC8",
+      "metallic": 0.0,
+      "roughness": 0.2,
+      "clearcoat": 0.2,
+      "sheen": 0.1,
+      "sss": 0.6,
+      "transmission": 0.35,
+      "ior": 1.6
+    },
+    {
+      "name": "vermilion-lacquer-column",
+      "brdf": "Cook-Torrance",
+      "base_color": "#9E2B25",
+      "metallic": 0.0,
+      "roughness": 0.15,
+      "clearcoat": 0.9,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "white-silk-robe",
+      "brdf": "Cook-Torrance",
+      "base_color": "#F2EBDD",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.0,
+      "sheen": 0.9,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "enabled": true,
+    "wave_technique": "sine-sum",
+    "amplitude_m": 0.02,
+    "frequency_hz": 0.2,
+    "speed_ms": 0.05,
+    "color_shallow": "#B8C4CC",
+    "color_deep": "#5A6B78",
+    "depth_absorption": 0.1,
+    "fresnel_bias": 0.04,
+    "caustics": false,
+    "caustics_intensity": 0.0,
+    "foam_coverage": 0.0,
+    "sun_glint": true
+  },
+  "particles": [
+    {
+      "name": "golden-dust-motes",
+      "count": 1000,
+      "rendering_mode": "sprites",
+      "motion_type": "float",
+      "velocity_range": [0.05, 0.3],
+      "lifespan_s": [2.0, 6.0],
+      "size": 0.05,
+      "blending": "additive",
+      "color_gradient": ["#FFF2CC", "#F0C888", "#B8863B"],
+      "trail_length": 0
+    }
+  ],
+  "camera": {
+    "projection": "perspective",
+    "fov_deg": 35,
+    "focal_length_mm": 85,
+    "aspect_ratio": 0.75,
+    "motion": {
+      "type": "dolly",
+      "speed": 1.5,
+      "easing": "ease-in-out",
+      "shake_amplitude": 0.0
+    },
+    "composition": {
+      "type": "symmetry",
+      "horizon_position": 0.4,
+      "negative_space_ratio": 0.35,
+      "depth_layers": 5,
+      "symmetry_axis": "vertical"
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 8,
+      "jingying": 9,
+      "chuanyi": 9
+    },
+    "void_ratio": 0.45,
+    "solid_void_ratio": 0.8,
+    "ink_levels": 7,
+    "ink_contrast": 0.75
+  },
+  "library_mapping": [
+    {
+      "effect": "god_rays",
+      "library": "three-good-godrays",
+      "parameters": {
+        "density": 0.6,
+        "weight": 0.4,
+        "decay": 0.96,
+        "exposure": 0.5,
+        "samples": 60
+      }
+    },
+    {
+      "effect": "bloom",
+      "library": "pmndrs/postprocessing",
+      "parameters": {
+        "intensity": 0.8,
+        "luminanceThreshold": 0.85,
+        "luminanceSmoothing": 0.2,
+        "mipmapBlur": true
+      }
+    },
+    {
+      "effect": "mirror-floor-water",
+      "library": "three.js Water",
+      "parameters": {
+        "alpha": 0.9,
+        "waterColor": "#5A6B78",
+        "distortionScale": 0.1
+      }
+    },
+    {
+      "effect": "golden-dust-particles",
+      "library": "@newkrok/three-particles",
+      "parameters": {
+        "count": 1000,
+        "mode": "sprites",
+        "compute": "gpu-compute"
+      }
+    }
+  ],
+  "keyframes_analyzed": 11,
+  "confidence": 0.6
+}

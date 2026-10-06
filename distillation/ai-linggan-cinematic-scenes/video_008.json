@@ -1,0 +1,305 @@
+{
+  "video_id": "7684860872473331108",
+  "video_title": "生在2300年",
+  "duration_seconds": 15.0,
+  "resolution": {
+    "width": 960,
+    "height": 537
+  },
+  "fps": 30,
+  "rendering": {
+    "render_path": "deferred",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES-Filmic",
+    "exposure_ev": 1.0,
+    "color_grading": {
+      "lift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gamma": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gain": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contrast": 1.1,
+      "saturation": 0.41,
+      "temperature_k": 5888
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "directional",
+      "elevation_deg": 25,
+      "azimuth_deg": 180,
+      "intensity": 5.0,
+      "color_temp_k": 5888,
+      "color": "#2b3a67"
+    },
+    "fill_ratio": 0.3,
+    "ambient_type": "hemisphere",
+    "ambient_intensity": 0.35,
+    "ibl_intensity": 0.6
+  },
+  "shadows": {
+    "type": "PCFSoft",
+    "map_resolution": 2048,
+    "bias": 0.005,
+    "normal_bias": 0.02,
+    "radius": 2.5
+  },
+  "volumetric": {
+    "god_rays": {
+      "enabled": true,
+      "technique": "radial-blur-post",
+      "light_elevation_deg": 25,
+      "density": 0.55,
+      "weight": 0.45,
+      "decay": 0.95,
+      "exposure": 0.6,
+      "medium": "haze",
+      "phase_function": "mie",
+      "color": "#f0d4b8"
+    },
+    "fog": {
+      "type": "exp2",
+      "density": 0.022,
+      "near": 0.1,
+      "far": 250.0,
+      "color": "#e6d7b8",
+      "aerial_perspective": 0.6
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.8,
+      "radius": 0.4,
+      "threshold": 0.85,
+      "smooth_width": 0.1,
+      "tint": "#f0d4b8"
+    },
+    "ao": {
+      "type": "HBAO",
+      "radius": 1.5,
+      "intensity": 1.2,
+      "samples": 16
+    },
+    "ssr": {
+      "enabled": true,
+      "max_distance": 50.0,
+      "thickness": 0.5
+    },
+    "dof": {
+      "enabled": false,
+      "focus_distance_m": 0.0,
+      "focal_length_mm": 0,
+      "aperture": "f/0",
+      "max_blur": 0.0
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 1.0
+    },
+    "aberration": {
+      "chromatic": 0.002,
+      "vignetting": 0.2,
+      "film_grain": 0.02
+    }
+  },
+  "materials": [
+    {
+      "name": "glass",
+      "brdf": "Cook-Torrance",
+      "base_color": "#2b3a67",
+      "metallic": 0.0,
+      "roughness": 0.05,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.9,
+      "ior": 1.5
+    },
+    {
+      "name": "metal",
+      "brdf": "Cook-Torrance",
+      "base_color": "#9aa4b0",
+      "metallic": 0.9,
+      "roughness": 0.35,
+      "clearcoat": 0.2,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "stone",
+      "brdf": "Oren-Nayar",
+      "base_color": "#8a8578",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "neon",
+      "brdf": "Lambert",
+      "base_color": "#ff9a3c",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "water",
+      "brdf": "Cook-Torrance",
+      "base_color": "#2c4a5e",
+      "metallic": 0.0,
+      "roughness": 0.08,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.2,
+      "transmission": 0.5,
+      "ior": 1.33
+    },
+    {
+      "name": "cloud",
+      "brdf": "Lambert",
+      "base_color": "#e9eef7",
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.6,
+      "transmission": 0.3,
+      "ior": 1.0
+    },
+    {
+      "name": "mist",
+      "brdf": "Lambert",
+      "base_color": "#dfe6ee",
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.5,
+      "transmission": 0.4,
+      "ior": 1.0
+    }
+  ],
+  "water": {
+    "enabled": false,
+    "wave_technique": "",
+    "amplitude_m": 0,
+    "frequency_hz": 0,
+    "speed_ms": 0,
+    "color_shallow": "#000000",
+    "color_deep": "#000000",
+    "depth_absorption": 0,
+    "fresnel_bias": 0,
+    "caustics": false,
+    "caustics_intensity": 0,
+    "foam_coverage": 0,
+    "sun_glint": false
+  },
+  "particles": [],
+  "camera": {
+    "projection": "perspective",
+    "fov_deg": 50,
+    "focal_length_mm": 72,
+    "aspect_ratio": 1.78,
+    "motion": {
+      "type": "fly-through",
+      "speed": 1.5,
+      "easing": "ease-in-out",
+      "shake_amplitude": 0.0
+    },
+    "composition": {
+      "type": "symmetry",
+      "horizon_position": 0.5,
+      "negative_space_ratio": 0.28,
+      "depth_layers": 4,
+      "symmetry_axis": "vertical"
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 8,
+      "yingwu": 9,
+      "suilei": 8,
+      "jingying": 7,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.28,
+    "solid_void_ratio": 2.57,
+    "ink_levels": 5,
+    "ink_contrast": 0.72
+  },
+  "library_mapping": [
+    {
+      "effect": "god_rays",
+      "library": "three-good-godrays",
+      "parameters": {
+        "density": 0.55,
+        "weight": 0.45,
+        "decay": 0.95,
+        "exposure": 0.6,
+        "lightPosition": [
+          0,
+          25,
+          180
+        ]
+      }
+    },
+    {
+      "effect": "bloom",
+      "library": "pmndrs/postprocessing",
+      "parameters": {
+        "intensity": 0.8,
+        "luminanceThreshold": 0.85,
+        "luminanceSmoothing": 0.1,
+        "mipmapBlur": true
+      }
+    },
+    {
+      "effect": "fog",
+      "library": "three.js FogExp2",
+      "parameters": {
+        "density": 0.022,
+        "color": "#e6d7b8"
+      }
+    },
+    {
+      "effect": "motion_blur",
+      "library": "three.js RealismEffects",
+      "parameters": {
+        "intensity": 1.0,
+        "samples": 12
+      }
+    },
+    {
+      "effect": "ssr",
+      "library": "pmndrs/postprocessing SSR",
+      "parameters": {
+        "maxDistance": 50.0,
+        "thickness": 0.5
+      }
+    }
+  ],
+  "keyframes_analyzed": 2,
+  "confidence": 0.6
+}

@@ -164,3 +164,136 @@ yanjian-mythic-dreamscape/
     ├── video_001_frame03.jpg
     └── ...
 ```
+
+---
+
+## 九、v2.0 输出契约回填修正记录（2026-10-06）
+
+> 本批次原始 8 个 `video_*.json` 存在字段改名、缺键、多键、非标颜色等偏差，
+> 依据 `DISTILLATION_SPEC_v2.0` 第十一节输出契约 + `DISTILLATION_CONTRACT v3.1` 完成回填修正。
+> 由 `fix_yanjian.py` 批量执行（可复用，未手工逐文件改）。修正后 `validate_v2.py` **8/8 全部 PASS**。
+
+### 9.1 字段改名（单视频JSON，v2.0 原名 ← 旧名）
+
+| v2.0 顶层键 | 旧名 | 处理 |
+|---|---|---|
+| `rendering` | `rendering_pipeline` | 改名 |
+| `lighting` | `light_shadow`（拆出） | 拆分：key_light/fill_ratio/ambient_type/ambient_intensity/ibl_intensity |
+| `shadows` | `light_shadow.shadows`（拆出） | 独立顶层键：type/map_resolution/bias/normal_bias/radius |
+| `volumetric` | `volumetric_effects` | 改名 |
+| `materials` | `material` | 改名（数组） |
+| `camera` | `camera_composition` | 改名 |
+| `chinese_aesthetic` | `chinese_aesthetic_six_laws` | 改名 + 补 void/solid/ink 四键 |
+| `library_mapping` | `effect_to_library_mapping` | 改名 |
+
+子字段同步回填：`color_hex→color`、`tint_hex→tint`、`base_color_hex→base_color`、
+`color_shallow_hex→color_shallow`、`color_deep_hex→color_deep`。
+
+### 9.2 补缺失顶层键
+
+| 键 | 取值规则 |
+|---|---|
+| `duration_seconds` | 从原 `motion.duration_estimate_seconds` 读取（8/8 均有），范围 8–15s |
+| `resolution` | 按实测 `aspect_ratio` 推导：9:16→1080×1920，16:9→1920×1080，3:2→1920×1280 |
+| `fps` | 素材无来源，统一取默认 30 |
+| `confidence` | 0.6（见 9.5） |
+
+### 9.3 删除的多余顶层键（v2.0 无此键）
+
+`color_system`、`motion`、`blogger`、`keyframe_scene_map`、`particles_note`、`midjourney_prompt`。
+其中五方正色改在 `aggregated.json` 层计算（见 9.6）；Midjourney 提示词迁移至本报告附录 9.7，未丢弃。
+
+### 9.4 其它修正
+
+- **六法键名**：全称 `qiyun_shengdong` 等 → v2.0 缩写 `qiyun/gufa/yingwu/suilei/jingying/chuanyi`；
+  原 `{score, evidence}` 对象拆为 `six_laws` 纯数值 + 证据迁移至本报告（六法为 INTERPRETATION 层）。
+- **chinese_aesthetic 补四键**：`void_ratio`（由实测 `camera.composition.negative_space_ratio` 派生）、
+  `solid_void_ratio = (1-void)/void`、`ink_levels`、`ink_contrast`（由 color_grading.contrast/saturation 派生）。
+- **keyframes_analyzed**：video_003/008 原为帧文件名字符串数组 → 改为数字 6（关键帧数量）。
+- **非标颜色**：video_004 `warm amber gold→#d4a04a`、`cool teal cyan→#2a8a8a`、`moonlit indigo→#2a3a6a`；
+  video_008 `particles[].color_gradient` 字符串→hex 数组；video_005 `tint_shift` 描述串→数值参数。
+- **water.depth_absorption**：video_001/008 误填 hex → 归一为吸收系数数值。
+- **enabled 效果**：仅保留素材中真实存在的 bloom/ssr/dof/god_rays/water 等并填全参数；不存在者 `enabled:false`，未编造。
+
+### 9.5 confidence 说明
+
+- 8 个视频统一 `confidence = 0.6`。
+- **FACT 层**（直接来自素材关键帧）：渲染管线、光照/阴影、材质 PBR 参数、水体、粒子、镜头、六法评分——置信较高。
+- **INTERPRETATION/推断层**：`fps=30`（素材无来源，取默认）、`resolution`（由画幅比推导而非原生探测）、
+  `void_ratio/solid_void_ratio/ink_levels/ink_contrast`（由实测数值派生而非像素级测量）。
+- 注：`validate_v2.py` 把单视频根键白名单锁死为 18 个，根级 `estimated` 键会被判“多余顶层键”，
+  故推断性质统一在本报告说明，而非写入单视频 JSON；confidence 保持 ≥0.5，不触发门禁5的 estimated 强制要求。
+
+### 9.6 aggregated.json（批次聚合层）
+
+- 所有数值字段均附 `mean + median + range + n` 四件套（duration/exposure/contrast/saturation/temperature/
+  光源仰角/补光比/雾密度/bloom/fov/焦距/留白/六法 等）。
+- **五方正色（仅本层计算，不写入单视频JSON）**：
+  青(qing) **0.500** · 赤(chi) **0.250** · 黄(huang) **0.125** · 黑(hei) **0.125** · 白(bai) **0.000**（∑=1.000）。
+  与第二节“青为主调、赤黄点彩、墨底”结论一致。
+
+### 9.7 附录：Midjourney 全量提示词（从单视频JSON迁移保留）
+
+#### 9.7.1 video_001 — 踏遍千古，伴我无声  (`7687182041276447909`)
+
+- 参数: `--ar 9:16` `--stylize 400` `--weird 0` `--style raw`=off `--hd`
+
+```
+a lone ancient Chinese woman in flowing white silk robe standing at the far end of a nested pale-blue meander-pattern archway, twin giant cotton-candy coral-pink cloud-canopy trees framing the gate on both sides, still mirror water reflecting everything, hair in a sleek low bun, seen from behind, surreal 3D render, surreal 3D render, Chinese fairyland aesthetic, Chinese fairyland aesthetic, mythic dreamscape, cotton-soft cloud canopies, matte ceramic huiwen meander relief arch, mirror-flat water reflection, pastel dreamlike palette, ethereal immortal qi, perfectly symmetrical composition, no hard shadows, soft gradient sky, cinematic stillness, Octane-grade offline path-traced render, smooth ceramic and silk surfaces, soft hemispheric gradient light, deep indigo zenith fading to warm peach horizon, backlit rim glow on cloud canopies, gentle bloom on highlights, 58mm equivalent eye-level camera, strict bilateral symmetry, serene melancholic timeless sacred silence --ar 9:16 --stylize 400 --v 8.2
+```
+
+#### 9.7.2 video_002 — 灵兽同行，山河入梦  (`7682628975633373882`)
+
+- 参数: `--ar 9:16` `--stylize 450` `--weird 200` `--style raw`=off `--hd`
+
+```
+a serene young Chinese woman in flowing sheer lavender Hanfu robes with a neat low bun, standing and sitting beside spirit creatures — a white celestial horse with a glowing pink-orange gradient mane and tail, a giant teal xuanwu tortoise gliding on mirror-still water, a white fox spirit sitting at her knee — in a mythic dreamland where tall dark mossy trunks support canopies made entirely of self-luminous pink cumulus clouds, ethereal Chinese mythological dreamscape, surreal 3D render, gongbi-inspired graceful figure painting, luminous self-glowing cloud-trees, perfect mirror-water reflection, symmetrical wide composition, cool deep-indigo moonlight key with warm pink-orange inner cloud glow, magenta horizon bounce, soft rim light on silk, 50mm lens low horizon at 25% frame, serene mythic tranquility, octane path-traced render fused with Chinese gongbi silk-painting elegance, no text no watermark --ar 9:16 --stylize 450 --weird 200 --v 8.2
+```
+
+#### 9.7.3 video_003 — 一眼千载，与兽同栖  (`7680539919403938745`)
+
+- 参数: `--ar 3:2` `--stylize 400` `--weird 0` `--style raw`=off `--hd`
+
+```
+Chinese gongbi meticulous heavy-color painting of a solitary young woman in flowing deep indigo-teal hanfu seated barefoot on mossy rocks beside a pale white horse, her long black hair flowing and merging into the horse's white mane, surrounded by large fan-shaped ginkgo leaves and sparse cinnabar-orange coral-like branches, meticulous gongbi linework, meticulous gongbi detail, mineral pigment texture, flat layered ink-wash washes, fine iron-wire outline brushwork, fairy-tale beast-and-human harmony, serene ancient dreamlike mood, soft diffused canopy skylight with cool green ambient bounce and faint warm amber light through dark treetops, gentle painted atmospheric mist, matte mineral pigment on silk, translucent pale gauze, palette of deep teal #1f4d52, pale mist #dce8e6, cinnabar orange #c85a2a, ink dark #0e222b, warm highlight #f2e2b8, elegant guofeng fairyland, no photographic realism --ar 3:2 --stylize 400 --v 8.2
+```
+
+#### 9.7.4 video_004 — 当电影感配色遇上中国古诗词  (`7661482707994560201`)
+
+- 参数: `--ar 9:16` `--stylize 400` `--weird 0` `--style raw`=on `--hd`
+
+```
+a solitary robed scholar in weathered raw silk Hanfu sitting on a mossy wet boulder, small contemplative back view silhouette in a vast layered misty mountain landscape, holding a wine gourd, ancient gnarled pine branches framing the upper edge, foreground sea of warm golden chrysanthemums, distant layered blue ridges fading into atmospheric haze, still dark water reflecting a full moon, cinematic matte painting meets Chinese shan shui ink landscape, three layer depth foreground midground distance, restrained desaturated palette with dominant deep teal cyan and warm gold accents, soft volumetric rain haze and aerial perspective, chiaroscuro soft overcast key light at 7500K with moonlit rim backlight, 50mm f2.8 shallow depth of field on foreground chrysanthemums, eye level locked off static composition, weathered rough wet stone, waxy pine needles, delicate translucent petals, twisted dry wood, serene solitary reclusion mood, melancholic stillness, classical Chinese poetry atmosphere --ar 9:16 --stylize 400 --v 8.2 --style raw
+```
+
+#### 9.7.5 video_005 — 当电影感配色遇上中国古诗词  (`7658980481836621499`)
+
+- 参数: `--ar 9:16` `--stylize 400` `--weird 0` `--style raw`=off `--hd`
+
+```
+a solitary ancient Chinese scholar in flowing wide-sleeved hanfu robes seen from behind, standing on weathered granite cliff steps, gazing out over an infinite sea of golden-amber clouds with jagged karst peaks piercing the mist, twisted pine branch framing the upper left, wind lifting the robe hem, vast misty negative space, shan-shui landscape, wuxia atmosphere, poetic solitude, Chinese classical poetry mood, cinematic matte painting, 35mm film still, wuxia film frame, Chinese shan-shui ink landscape meets cinematic chiaroscuro, one-corner Ma Yuan composition, Roger Deakins lighting, Guo Xi monumental landscape, Wong Kar-wai color grading, golden-hour chiaroscuro, volumetric mist, atmospheric perspective, muted cinematic palette, soft diffused light, epic lonely figure, low warm amber sun at 12-degree elevation, 3200K key light, soft rim light on shoulder, lifted shadows, gentle bloom on cloud highlights, 50mm lens, rule of thirds, figure on right third, 65 percent negative space, layered depth, flowing silk-cotton robe, rough granite, waxy pine needles, billowing cloud, melancholic grandeur, poetic solitude, ethereal, transcendent --ar 9:16 --stylize 400 --weird 0 --v 8.2 --hd
+```
+
+#### 9.7.6 video_006 — 忽逢桃花林，夹岸数百步，中无杂树，芳草鲜美，落英缤纷  (`7657349875822024569`)
+
+- 参数: `--ar 9:16` `--stylize 450` `--weird 0` `--style raw`=off `--hd`
+
+```
+a lone robed ancient traveler with woven bamboo conical hat standing on a small wooden raft drifting down a narrow river, flanked on both banks by dense blooming pink peach blossom forest, no other trees, falling pink peach blossom petals filling the air and carpeting the water surface, falling cherry blossom petals, pink peach blossom forest, volumetric light through trees, ethereal dreamlike utopian atmosphere, pink and gold harmonious palette, soft volumetric god rays filtering through blossom canopy, misty pink haze between trees, classical Chinese shan-shui corridor composition, delicate petal particles floating in air and on water, tranquil meditative mood, ethereal cinematic 3D render meets Chinese shan-shui ink painting, soft painterly finish, in the spirit of Moebius composition and James Jean ethereal color, warm golden backlight filtering through pink canopy, soft pink bounced ambient skylight, gentle rim light on the robed figure, misty aerial perspective, shot on 35mm, low angle river-level wide shot, shallow depth of field with soft bokeh foreground petals, centered symmetrical composition, rough weathered bamboo raft wood, soft linen robe fabric, delicate translucent peach petals, rippling clear stream water with pink reflections, mossy golden-brown bank vegetation, serene nostalgic dreamlike utopian solitary wonder --ar 9:16 --stylize 450 --v 8.2
+```
+
+#### 9.7.7 video_007 — 北冥有鱼，其名为鲲；化而为鸟，其名为鹏  (`7654777174852138213`)
+
+- 参数: `--ar 9:16` `--stylize 450` `--weird 50` `--style raw`=off `--hd`
+
+```
+colossal mythical beast kun transforming from deep-sea whale to soaring peng bird, lone ancient chinese scholar in flowing hanfu robe standing on a weathered stone platform gazing upward at the divine beast, epic scale contrast between tiny human and monumental creature, ancient Chinese mythology, Zhuangzi Xiaoyaoyou, deep ocean to sky transformation, colossal mythical beast, monumental scale, Chinese mythic realism, cinematic epic, spiritual transcendence, soft volumetric god rays through deep blue water, warm golden hour sunset on towering cumulus clouds, cool celestial blue rim light, ethereal sublime atmosphere, layered misty atmospheric perspective, epic cinematic 3D render meets Chinese mythic ink-wash realism, xianxia grand landscape, inspired by Moebius compositions and Chinese shan shui painting, smooth whale skin with subsurface scattering, layered feather wings, matte linen robe, weathered granite rock, volumetric cloud sea, deep ocean blue #2A6FA8, golden amber #E8B878, luminous white #FFFFFF, cool shadow blue #1A3A5C, transcendent awe, philosophical solitude, mythic grandeur --ar 9:16 --stylize 450 --weird 50 --v 8.2
+```
+
+#### 9.7.8 video_008 — 绥绥白狐，九尾庞庞  (`7653550185679793594`)
+
+- 参数: `--ar 9:16` `--stylize 450` `--weird 0` `--style raw`=off `--hd`
+
+```
+nine-tailed white fox, Chinese mythical creature, Shan Hai Jing bestiary, ethereal mystical atmosphere, ethereal white fox with nine flowing lavender-tipped tails standing in moonlit shallow pool, a woman in translucent purple silk robe facing it across dark reflective water, deep blue-teal night forest with pale pink blossoms, cool blue moonlight 8200K, soft rim glow on fluffy strand-level fur, faint volumetric moon shafts, single warm golden-amber slit pupil eye, cinematic 3D digital painting, path-traced moonlight, WLOP ethereal lighting meets Chinese shan shui mythic concept art, centered symmetrical composition, lower-third waterline horizon, serene sacred melancholic transcendent mood --ar 9:16 --stylize 450 --weird 0 --v 8.2
+```

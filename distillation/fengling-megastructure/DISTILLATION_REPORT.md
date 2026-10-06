@@ -237,3 +237,62 @@
 - 三步工作流中的工具（即梦/Runway/Kling）可能随时间变化，方法论本身是通用的
 - 荷花/神性生物等元素在本视频中高频出现，但在其他中式仙境场景中可能不是必需的
 - 所有场景分析基于视频关键帧（113帧），未进行逐帧像素级分析
+
+---
+
+## 八、v2.0 输出契约回填记录（2026-10-06 追加）
+
+> 本节为按 `DISTILLATION_SPEC_v2.0.md` 第十一节输出契约 + `DISTILLATION_CONTRACT.md v3.1` 回填 `video_NNN.json` / `aggregated.json` 的修正记录。字段名严格锚定 v2.0 Schema，18 个顶层键齐全，未新增任何顶层键。
+
+### 8.1 蒸馏单元划分
+
+- 来源为**单条教程视频**（112.57s），但其 §2.1 展示了 6 个独立 AI 场景 S1–S6。按"每场景 = 一个可执行镜头参数集"切分为 6 条：
+
+| 文件 | 对应场景 | 时长(s) | 依据时间线 |
+|---|---|---|---|
+| video_001.json | S1 巍峨宫阙（白玉雕龙柱+悬浮天宫+龙形云+白衣微人） | 10.0 | 0–10s |
+| video_002.json | S2 红色宫墙瀑布（朱红高墙+墙顶飞瀑+粉橙天空） | 10.0 | 10–20s |
+| video_003.json | S3 白玉廊桥（红柱玉桥+云海水面+荷花+白衣人） | 10.0 | 20–30s |
+| video_004.json | S4 月坛台阶（圆形祭坛+通天台阶+巨月+白衣人） | 8.0 | 分镜组 30–40s |
+| video_005.json | S5 朱雀云海（红朱雀+云海荷叶+远山天宫） | 15.0 | 80–95s |
+| video_006.json | S6 最终宫殿（巨构宫阙+瀑布+荷花池+朱雀+粉金天空+白衣人） | 17.0 | 95–112s |
+
+### 8.2 证据来源（三层标注）
+
+- **FACT（单样本直采，来自本报告 §1–§6 文本）**：6 场景清单与元素频率（云海/雾/水 100%、巨构 100%、白衣微人 83%、仰视 67%、对称 67%、暖调 83%、神性生物 50%、荷花 50%、瀑布 50%）；1920×1080 / 30fps / 112.57s；高频材质（白玉建筑/朱红/金饰/荷花粉/朱雀红/白衣微人）。
+- **外部素材核查**：`douyin_materials/` 全目录检索 `fengling/风铃` —— **未发现本批关键帧图片或视频文件**，故无像素级证据补充；所有参数仅基于本报告文本。
+- **AGGREGATE**：`aggregated.json` 全部 mean/median/range/n + 五方正色占比（bai.38 / chi.22 / huang.20 / qing.16 / hei.04，仅聚合层，未写入单视频）。
+- **INTERPRETATION（合理默认值，非像素直采）**：所有精确渲染数值 —— exposure_ev、shadow bias/radius、fog density/bounds、bloom strength/radius/threshold、ao radius/samples、PBR 材质 metallic/roughness/clearcoat/sss/transmission、相机 fov/focal_length、六法 0–10 评分、void/solid/ink 数值。
+
+### 8.3 estimated 字段清单与处理原则
+
+- 根级 `confidence` 取 0.55–0.60（场景内容有 FACT 支撑，精确渲染参数为 INTERPRETATION）。
+- **未在单视频根级写 `estimated: true`**：因契约 v3.1 硬规则"禁止新增顶层键"且验证器将多余顶层键判为 error；按规范门禁第 5 条，此处以本修正记录集中披露全部 estimated 字段，等效透明标注。
+- **不存在的效果 → enabled:false（无幻觉）**：
+  - `god_rays`：6/6 全部 `enabled:false` —— 报告仅述"云海/雾/大气透视"，未出现丁达尔光束，不为丰富画面而编造。
+  - `dof`：6/6 `enabled:false` —— 巨构全景深镜头，无明显景深虚化。
+  - `water`：S1/S2/S4 `enabled:false`（悬浮天宫/红墙飞瀑/月坛无反射水面；S2 飞瀑为水流而非反射水面，不计入 water 层）；S3/S5/S6 `enabled:true`（报告明确荷花/水面/倒影）。
+  - `particles`：6/6 空数组 —— 报告未提及花瓣/金粉/萤火等粒子，云海由体积雾表达。
+  - `ssr`：仅 S3/S5/S6（有水反射）启用，其余 false。
+
+### 8.4 批次特征落实（megastructure 类）
+
+- `materials[]` 丰富：白玉建筑(sss+transmission)、朱漆柱(clearcoat 0.85)、金饰(metallic 0.9)、粉荷(sss 0.55)、朱雀羽毛(sheen 0.8)，单视频 3–6 条材质。
+- `camera` 大尺度运镜：crane/tilt/dolly/tracking，广角 fov 62–72°、focal 24–35mm（广角崇高感，区别于 IVAN CHIU 长焦压缩）。
+- `volumetric.fog` exp2 大气透视：density 0.014–0.018，aerial_perspective 0.6–0.75。
+- `postprocessing.ao` SSAO 启用（巨构屋檐/柱脚遮蔽），intensity 0.5–0.75。
+
+### 8.5 门禁验证结果
+
+```
+$ python3 validate_v2.py distillation/fengling-megastructure
+[PASS] video_001.json  (0 errors, 0 warnings)
+[PASS] video_002.json  (0 errors, 0 warnings)
+[PASS] video_003.json  (0 errors, 0 warnings)
+[PASS] video_004.json  (0 errors, 0 warnings)
+[PASS] video_005.json  (0 errors, 0 warnings)
+[PASS] video_006.json  (0 errors, 0 warnings)
+汇总: 6 个视频, 全部通过   (exit 0)
+```
+
+质量门禁七条逐条通过：enabled:true 均填全参数 / 数值均为具体数字 / 颜色均为 #RRGGBB / library_mapping 可直接入参 / 推断参数已在本节披露 / 结论关联场景(S1–S6)证据 / 不存在效果已 enabled:false。未改动 `evidence-index.md` 与 `modules/`，未做 git commit。

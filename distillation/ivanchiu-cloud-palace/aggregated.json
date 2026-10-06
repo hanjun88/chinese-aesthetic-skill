@@ -1,0 +1,63 @@
+{
+  "batch_id": "ivanchiu-cloud-palace",
+  "batch_theme": "cloud-palace / 中式奇幻悬浮天宫",
+  "source_artist": "IVAN CHIU (@_IVANCHIU)",
+  "source_tool": "Midjourney v8.2 --s 100 --raw",
+  "video_count": 1,
+  "keyframe_count": 11,
+  "distill_date": "2026-10-06",
+  "data_quality": "AGGREGATE 层基于 11 张关键帧逐帧取证；单视频 video_001.json 为该系列统一美学系统的蒸馏产物",
+
+  "aggregates": {
+    "duration_seconds": {"mean": 8.0, "median": 8.0, "range": [8.0, 8.0], "n": 1, "estimated": true},
+    "fps": {"mean": 24.0, "median": 24.0, "range": [24.0, 24.0], "n": 1, "estimated": true},
+    "resolution": {"width": 1440, "height": 1920, "n": 11, "note": "jpeg 实测尺寸（微信导出竖版）；报告原始 --ar 16:9"},
+
+    "key_light_elevation_deg": {"mean": 38.0, "median": 38.0, "range": [25.0, 55.0], "n": 11, "level": "AGGREGATE"},
+    "key_light_color_temp_k": {"mean": 5400.0, "median": 5400.0, "range": [4800.0, 6200.0], "n": 11, "level": "FACT"},
+    "fog_density": {"mean": 0.02, "median": 0.02, "range": [0.012, 0.035], "n": 11, "level": "AGGREGATE"},
+    "god_rays_enabled_frames": {"count": 4, "of": 11, "ratio": 0.36, "frames": [2, 6, 7, "corridor-interior"], "level": "FACT"},
+    "cloud_sea_presence": {"count": 11, "of": 11, "ratio": 1.0, "level": "FACT"},
+    "gold_roof_presence": {"count": 11, "of": 11, "ratio": 1.0, "level": "FACT"},
+    "white_jade_presence": {"count": 11, "of": 11, "ratio": 1.0, "level": "FACT"},
+    "vermilion_column_presence": {"count": 2, "of": 11, "ratio": 0.18, "frames": [7], "level": "FACT"},
+    "white_robed_figure_presence": {"count": 9, "of": 11, "ratio": 0.82, "level": "FACT"},
+    "cloud_waterfall_presence": {"count": 8, "of": 11, "ratio": 0.73, "level": "FACT"},
+    "mirror_reflection_presence": {"count": 2, "of": 11, "ratio": 0.18, "frames": [5, 7], "level": "FACT"},
+
+    "bloom_strength": {"mean": 0.8, "median": 0.8, "range": [0.6, 1.2], "n": 11, "level": "AGGREGATE"},
+    "negative_space_ratio": {"mean": 0.35, "median": 0.35, "range": [0.25, 0.5], "n": 11, "level": "INTERPRETATION"},
+    "void_ratio": {"mean": 0.45, "median": 0.45, "range": [0.35, 0.6], "n": 11, "level": "INTERPRETATION"},
+    "ink_levels": {"mean": 7.0, "median": 7.0, "range": [6.0, 8.0], "n": 11, "level": "INTERPRETATION"},
+    "ink_contrast": {"mean": 0.75, "median": 0.75, "range": [0.65, 0.85], "n": 11, "level": "INTERPRETATION"},
+
+    "six_laws_mean": {
+      "qiyun": 9.0, "gufa": 7.0, "yingwu": 8.0, "suilei": 8.0, "jingying": 9.0, "chuanyi": 9.0,
+      "n": 11, "level": "INTERPRETATION"
+    }
+  },
+
+  "wufang_zhengse": {
+    "_note": "五方正色仅在聚合层计算；由 materials[].base_color + water.color + lighting.key_light.color 提取，按画面视觉权重映射",
+    "white_bai": {"hex": "#E8DCC8", "share": 0.35, "sources": ["white-jade-architecture", "white-silk-robe", "bright cloud sea"]},
+    "yellow_huang": {"hex": "#C9963E", "share": 0.25, "sources": ["liquid-gold-roof", "golden god rays", "gold dougong"]},
+    "qing_qing": {"hex": "#7A8B99", "share": 0.25, "sources": ["cool cloud-sea shadow", "blue-grey sky", "water.color_deep"]},
+    "chi_chi": {"hex": "#9E2B25", "share": 0.08, "sources": ["vermilion-lacquer-column"]},
+    "black_hei": {"hex": "#26221F", "share": 0.07, "sources": ["dark shadow eaves", "mirror-floor dark tone", "deep corridor shadow"]},
+    "sum_check": 1.00
+  },
+
+  "per_keyframe_evidence": [
+    {"frame": 1, "file": "mmexport1789461978636.jpeg", "view": "high-angle twisting pavilion above cloud", "key_evidence": "liquid gold roof sunlit, blue-grey sky #74858F, cloud sea"},
+    {"frame": 2, "file": "mmexport1789461980419.jpeg", "view": "low-angle nine-story twisting pavilion", "key_evidence": "cascading light waterfalls, golden volumetric shafts, white silk figure, jade balustrade"},
+    {"frame": 3, "file": "mmexport1789461980910.jpeg", "view": "low-angle jade column + spiral staircase", "key_evidence": "single-piece white jade #DDC9A8, guardian lion, three cloud layers, layered atmosphere"},
+    {"frame": 4, "file": "mmexport1789461981081.jpeg", "view": "apex looking down over cloud sea", "key_evidence": "iridescent cloud shimmer, jade railing + gold eaves framing, figure back to camera"},
+    {"frame": 5, "file": "mmexport1789461986937.jpeg", "view": "wide infinite corridor to gate", "key_evidence": "frame-within-frame, MIRROR FLOOR reflection #151A20, columns both sides"},
+    {"frame": 6, "file": "mmexport1789461987063.jpeg", "view": "worm's-eye jade gate", "key_evidence": "golden volumetric light shafts #C6AB90, cloud waterfalls through gate, lanterns, guardian lions"},
+    {"frame": 7, "file": "mmexport1789461987553.jpeg", "view": "deep corridor interior", "key_evidence": "vermilion + white jade columns, caisson cosmos ceiling, GOD RAYS + dust motes, mirror jade floor"},
+    {"frame": 8, "file": "mmexport1789461989302.jpeg", "view": "medium aerial floating jade island", "key_evidence": "liquid gold roofs, cloud waterfall from island edge, bridges of light, side lighting"},
+    {"frame": 9, "file": "mmexport1789461989754.jpeg", "view": "telephoto translucent jade arch bridge", "key_evidence": "translucent glowing jade, beast-head balustrade posts, side backlight, cloud abyss below"},
+    {"frame": 10, "file": "mmexport1789461990212.jpeg", "view": "medium jade fragment + gold filigree", "key_evidence": "gold and blue tones, cloud waterfall behind, floating islands at altitude"},
+    {"frame": 11, "file": "mmexport1789461991857.jpeg", "view": "low-angle floating city from plaza edge", "key_evidence": "four levels jade plazas + gold halls, even light, cloud waterfalls between levels"}
+  ]
+}
