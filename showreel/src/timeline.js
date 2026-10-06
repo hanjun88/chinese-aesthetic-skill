@@ -167,7 +167,7 @@ function drawSeal(ctx, cx, cy, size, scale, alpha) {
 export function frameState(t, ov, hud, glyph) {
   const u = {};
   const m = {};
-  const fin = { uFrame: Math.round(t * FPS), uBloom: 0.85, uGrain: 0.045, uFade: 0 };
+  const fin = { uFrame: Math.round(t * FPS), uBloom: 0.85, uGrain: 0.034, uFade: 0 };
   let glyphDirty = false;
 
   // overlays are opaque black; everything is added channel by channel

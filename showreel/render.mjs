@@ -80,7 +80,7 @@ async function main() {
     const ff = [
       '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-',
       ...(full && fs.existsSync(wav) ? ['-i', wav, '-c:a', 'aac', '-b:a', '256k', '-shortest'] : []),
-      '-c:v', 'libx264', '-preset', 'slow', '-crf', String(opt('crf', 17)), '-tune', 'film', '-pix_fmt', 'yuv420p',
+      '-c:v', 'libx264', '-preset', 'slow', '-crf', String(opt('crf', 21)), '-tune', 'film', '-pix_fmt', 'yuv420p',
       '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-movflags', '+faststart', outFile,
     ];
     const enc = spawn('ffmpeg', ff, { stdio: ['pipe', 'inherit', 'inherit'] });
