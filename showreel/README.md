@@ -1,6 +1,6 @@
 # 一气呵成 · In One Breath
 
-**15 秒动态图形作品集样片（Motion Design Showreel）** — 1920×1080 · 60 fps · 80 BPM · 立体声
+**15 秒动态图形作品集样片（Motion Design Showreel）** — 1920×1080 · 60 fps · H.264 + AAC · 13 MB · 80 BPM
 
 > 整片只有一根线，从头到尾不断开：弦 → 山 → 水 → 风 → 烟 → 云 → 光 → 圆 → 印。
 > 一气呵成，是一口气、一笔、一个镜头。
@@ -46,6 +46,7 @@
 
 ```
 color      PASS  score 10/10  avg S 41%  no violations
+measured   60 frames @4fps  gold 0.04% (cap 18%)  seal 0.008% (cap 2%)  mean S 23% (cap 50%)
 cliché     PASS  score 0.10 (0 = none)  types: none
 motion     REVIEW  score 82  (excellent)
 overall    PASS  89/100  level: authentic
