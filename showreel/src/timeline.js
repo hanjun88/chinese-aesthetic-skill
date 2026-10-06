@@ -136,14 +136,13 @@ function drawSeal(ctx, cx, cy, size, scale, alpha) {
     pts.forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y)));
     c.closePath();
     c.fill();
-    // 白文: characters carved out of the stone (drawn in the type channel), right column first
+    // 白文「境」: one character carved out of the stone (drawn in the type channel → reads white)
     c.globalCompositeOperation = 'source-over';
     c.fillStyle = '#ff0000';
-    c.font = F.zh(900, 92);
+    c.font = F.zh(900, 178);
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    const cells = [['气', 0.73, 0.29], ['韵', 0.73, 0.71], ['生', 0.29, 0.29], ['动', 0.29, 0.71]];
-    for (const [ch, u, v] of cells) c.fillText(ch, u * S, v * S + 4);
+    c.fillText('境', S / 2, S / 2 + 8);
     // stone wear
     c.globalCompositeOperation = 'destination-out';
     for (let k = 0; k < 140; k++) {
@@ -371,24 +370,33 @@ export function frameState(t, ov, hud, glyph) {
     });
     m.uZoomBlur = [0.5, 0.5 + 0.075, decay(t, CUES.circle, 7) * 0.08];
 
-    // inscription 一气呵成 + seal, the way a painting is signed
-    const ix = 1236, iy = 300;
+    // work title 一气呵成 — the inscription (题款), read first; the seal 「境」 signs it
+    const ix = 1236, iy = 296;
     ['一', '气', '呵', '成'].forEach((ch, k) => {
       const a = ease.qiOut(prog(t, CUES.seal - 0.2 + k * SIXTEENTH * 0.5, CUES.seal + 0.35 + k * SIXTEENTH * 0.5));
-      revealed(ov, a, { x: ix - 30, y: iy + k * 42 - 34, w: 60, h: 42 }, 10, () => text(ov, ch, ix, iy + k * 42, { font: F.zh(500, 30), align: 'center', alpha: 0.92 }));
+      revealed(ov, a, { x: ix - 32, y: iy + k * 46 - 38, w: 64, h: 46 }, 10, () => text(ov, ch, ix, iy + k * 46, { font: F.zh(500, 34), align: 'center', alpha: 0.94 }));
     });
     const sealK = prog(t, CUES.seal, CUES.seal + 0.14);
-    if (t >= CUES.seal) drawSeal(ov, ix, iy + 4 * 42 + 34, 62, lerp(1.28, 1, ease.qiOut(sealK)), clamp(sealK * 4));
+    if (t >= CUES.seal) drawSeal(ov, ix, iy + 4 * 46 + 30, 58, lerp(1.28, 1, ease.qiOut(sealK)), clamp(sealK * 4));
 
-    // name card
+    // identity — 境 JING, set under the moon like a signature line, not a logo lockup
     const n1 = ease.qiOut(prog(t, CUES.name, CUES.name + 0.6));
-    text(ov, 'CLAUDE', W / 2, 822 + (1 - n1) * 14, { font: F.lat(600, 60), align: 'center', alpha: n1, track: lerp(34, 24, n1) });
+    const idY = 791 + (1 - n1) * 12;
+    ov.save();
+    ov.font = F.zh(600, 58);
+    const wZh = ov.measureText('境').width;
+    ov.font = F.lat(600, 46);
+    ov.letterSpacing = '18px';
+    const wJ = ov.measureText('JING').width - 18;
+    ov.restore();
+    const gap = 34;
+    const x0 = W / 2 - (wZh + gap + wJ) / 2;
+    text(ov, '境', x0, idY + 2, { font: F.zh(600, 58), alpha: n1 });
+    text(ov, 'JING', x0 + wZh + gap, idY, { font: F.lat(600, 46), alpha: n1, track: 18 });
     const n2 = ease.qiOut(prog(t, CUES.tagline - SIXTEENTH * 2, CUES.tagline + 0.45));
-    text(ov, 'MOTION DESIGNER', W / 2 - 22, 870 + (1 - n2) * 10, { font: F.mono(400, 13), align: 'right', alpha: n2 * 0.85, track: 5 });
-    text(ov, '动态设计', W / 2 + 22, 871 + (1 - n2) * 10, { font: F.zh(500, 16), align: 'left', alpha: n2 * 0.85, track: 6 });
-    hairline(ov, W / 2, 858, W / 2, 874, GOLD, n2 * 0.9, 1.2);
+    text(ov, 'Chinese Aesthetic Intelligence', W / 2, 838 + (1 - n2) * 10, { font: F.lat(500, 24), align: 'center', alpha: n2 * 0.86, track: 3 });
     const n3 = ease.qiOut(prog(t, CUES.tagline + SIXTEENTH * 2, CUES.tagline + 0.8));
-    text(ov, 'in one breath  —  showreel 2026', W / 2, 912 + (1 - n3) * 8, { font: F.lat(500, 23, true), align: 'center', alpha: n3 * 0.75 });
+    text(ov, '气韵为骨 · 法度为器', W / 2 + 4, 881 + (1 - n3) * 8, { font: F.zh(400, 17), align: 'center', alpha: n3 * 0.72, track: 8 });
     fin.uFade = ease.in(prog(t, DURATION - 0.22, DURATION)) * 0.92;
   }
 
@@ -400,7 +408,7 @@ export function frameState(t, ov, hud, glyph) {
       hairline(hud, x, y, x + dx * L, y, FG, hudA * 0.8);
       hairline(hud, x, y, x, y + dy * L, FG, hudA * 0.8);
     }
-    text(hud, 'CLAUDE  —  MOTION REEL  ’26', 72, 76, { font: F.mono(400, 12), alpha: hudA, track: 3 });
+    text(hud, 'JING  —  IN ONE BREATH  ’26', 72, 76, { font: F.mono(400, 12), alpha: hudA, track: 3 });
     let ch = CHAPTERS[0];
     for (const c of CHAPTERS) if (t >= c.t) ch = c;
     const chK = ease.qiOut(prog(t, ch.t, ch.t + 0.3));
