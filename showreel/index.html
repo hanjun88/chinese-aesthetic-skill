@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一气呵成 · In One Breath — Claude motion reel</title>
+<style>
+  @font-face { font-family: "Noto Serif SC"; src: url(fonts/NotoSerifSC-subset.woff2) format("woff2"); font-weight: 200 900; font-display: block; }
+  @font-face { font-family: "Cormorant Garamond"; src: url(fonts/CormorantGaramond-Roman-subset.woff2) format("woff2"); font-weight: 300 700; font-style: normal; font-display: block; }
+  @font-face { font-family: "Cormorant Garamond"; src: url(fonts/CormorantGaramond-Italic-subset.woff2) format("woff2"); font-weight: 300 700; font-style: italic; font-display: block; }
+  @font-face { font-family: "JetBrains Mono"; src: url(fonts/JetBrainsMono-Roman-subset.woff2) format("woff2"); font-weight: 100 800; font-display: block; }
+  html, body { margin: 0; background: #10121A; overflow: hidden; }
+  canvas#reel { display: block; width: 1920px; height: 1080px; }
+  body.fit canvas#reel { width: 100vw; height: 56.25vw; }
+</style>
+</head>
+<body>
+<canvas id="reel"></canvas>
+<script>if (location.search.includes('play')) document.body.classList.add('fit');</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
