@@ -96,20 +96,28 @@ jobs:
       - name: npm audit
         run: npm audit --audit-level=high || true
 
+      # CodeQL code scanning uploads SARIF to GitHub code scanning, which on a PRIVATE repository
+      # requires a GitHub Advanced Security licence (free only on public repositories). This repo is
+      # private and owner-type User, so GHAS is unavailable and the upload is NOT_APPLICABLE: skip the
+      # two CodeQL steps on a private repository (they still run on public). npm audit above does not
+      # need GHAS and runs regardless. This is a real skip, not failure suppression.
       - name: Initialize CodeQL
+        if: ${{ !github.event.repository.private }}
         uses: github/codeql-action/init@v3
         with:
           languages: javascript-typescript
 
       - name: Analyze
+        if: ${{ !github.event.repository.private }}
         uses: github/codeql-action/analyze@v3
 
+  # The dependency-review action needs GitHub Advanced Security on a PRIVATE repository (free only on
+  # public repositories). This repo is private and owner-type User, so the capability is NOT_APPLICABLE:
+  # skip the job on a private repository. On a public repository it runs and genuinely gates (no
+  # continue-on-error masking its result).
   dependency-review:
-    if: github.event_name == 'pull_request'
+    if: ${{ github.event_name == 'pull_request' && !github.event.repository.private }}
     runs-on: ubuntu-latest
-    # The dependency graph must be enabled in repository settings; if it is
-    # not, the action errors out. Keep that from failing the whole check.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/dependency-review-action@v4
