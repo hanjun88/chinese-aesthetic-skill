@@ -1,0 +1,249 @@
+{
+  "video_id": "7692139525292365157_p01",
+  "video_title": "冰晶女祭司 / Ice Priestess",
+  "duration_seconds": null,
+  "resolution": {
+    "width": 1080,
+    "height": 1620
+  },
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing cinematic still render with fine film grain",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#1A2535",
+      "gamma": "#8090A0",
+      "gain": "#F0F4F8",
+      "contrast": 1.2,
+      "saturation": 0.75,
+      "temperature_k": 6800
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "cold diffused skylight from blizzard sky with backlit rim on hair and shoulders",
+      "elevation_deg": 60,
+      "azimuth_deg": 200,
+      "intensity": 1.8,
+      "color_temp_k": 6800,
+      "color": "#C8D8E8"
+    },
+    "fill_ratio": 0.3,
+    "ambient_type": "hemispheric sky ambient",
+    "ambient_intensity": 0.4,
+    "ibl_intensity": 0.9
+  },
+  "shadows": {
+    "type": "soft cold shadow with snow bounce fill",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 3.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "blizzard snow haze",
+      "density": 0.08,
+      "near": 5.0,
+      "far": 80.0,
+      "color": "#B8C8D8",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.25,
+      "radius": 3.0,
+      "threshold": 0.8,
+      "smooth_width": 0.5,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.6,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "translucent_organza_gown",
+      "brdf": "GGX",
+      "base_color": "#B8D4E8",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.0,
+      "sheen": 0.5,
+      "sss": 0.2,
+      "transmission": 0.35,
+      "ior": 1.45
+    },
+    {
+      "name": "frost_white_lace_embroidery",
+      "brdf": "GGX",
+      "base_color": "#F0F4F8",
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "clearcoat": 0.0,
+      "sheen": 0.4,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "silver_chain_mail",
+      "brdf": "GGX",
+      "base_color": "#C0C8D0",
+      "metallic": 0.9,
+      "roughness": 0.25,
+      "clearcoat": 0.3,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "pearl_strings",
+      "brdf": "GGX",
+      "base_color": "#E8E8E0",
+      "metallic": 0.0,
+      "roughness": 0.2,
+      "clearcoat": 0.6,
+      "sheen": 0.3,
+      "sss": 0.3,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "ice_crystal_crown",
+      "brdf": "GGX",
+      "base_color": "#D8E8F8",
+      "metallic": 0.0,
+      "roughness": 0.1,
+      "clearcoat": 1.0,
+      "sheen": 0.3,
+      "sss": 0.1,
+      "transmission": 0.7,
+      "ior": 1.45
+    },
+    {
+      "name": "white_marble_pillars",
+      "brdf": "GGX",
+      "base_color": "#E0E0E0",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "natural_pale_skin",
+      "brdf": "GGX",
+      "base_color": "#E8D8D0",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.5,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [
+    {
+      "type": "falling_snow",
+      "density": 0.4,
+      "size": 0.008,
+      "color": "#F0F4F8",
+      "motion": "blizzard_drift"
+    },
+    {
+      "type": "ice_crystal_sparkle",
+      "density": 0.1,
+      "size": 0.003,
+      "color": "#D8E8F8",
+      "motion": "float"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "low_angle_vertical_silhouette",
+      "horizon_position": 0.35,
+      "depth_layers": 3,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.2
+    },
+    "projection": "perspective",
+    "fov_deg": 50,
+    "focal_length_mm": 50,
+    "aspect_ratio": "2:3",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 6,
+      "yingwu": 8,
+      "suilei": 8,
+      "jingying": 8,
+      "chuanyi": 5
+    },
+    "void_ratio": 0.2,
+    "solid_void_ratio": 4.0,
+    "ink_levels": 4,
+    "ink_contrast": 0.75
+  },
+  "library_mapping": {
+    "threejs": {
+      "effects": [
+        "FilmPass"
+      ],
+      "notes": "FilmPass for fine grain; snow particle system with wind drift"
+    },
+    "webgl": {
+      "shaders": [
+        "film_grain",
+        "snow_particle_vertex",
+        "ice_crystal_refraction"
+      ]
+    }
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.6,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis",
+    "notes": "All visual parameters inferred from English MJ prompt text. 2:3 aspect explicit. Cold ice palette estimated from color palette phrase."
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "video_id": "7685783230528289531_p03",
+  "video_title": "雨院秩序 / Rain Courtyard Order",
+  "duration_seconds": null,
+  "resolution": {"width": 1920, "height": 1440},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing cinematic courtyard render with low-key realism and fine film grain",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#1A1A20",
+      "gamma": "#606068",
+      "gain": "#D8D8DC",
+      "contrast": 1.1,
+      "saturation": 0.8,
+      "temperature_k": 7000
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "overcast cool diffuse daylight with restrained warm window light",
+      "elevation_deg": 70,
+      "azimuth_deg": 180,
+      "intensity": 1.5,
+      "color_temp_k": 7000,
+      "color": "#D4E0F0"
+    },
+    "fill_ratio": 0.6,
+    "ambient_type": "hemispheric rainy-sky ambient",
+    "ambient_intensity": 0.6,
+    "ibl_intensity": 0.7
+  },
+  "shadows": {
+    "type": "PCFSoft soft shadow",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 6.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "natural rainy haze",
+      "density": 0.15,
+      "near": 5.0,
+      "far": 60.0,
+      "color": "#A0A8B0",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": false,
+      "strength": 0.0,
+      "radius": 0.0,
+      "threshold": 1.0,
+      "smooth_width": 0.0,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.5,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 0.5,
+      "max_roughness": 0.3
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "dark_timber_building",
+      "brdf": "GGX",
+      "base_color": "#1A1815",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "wet_stone_paving",
+      "brdf": "GGX",
+      "base_color": "#2C2C2E",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "clearcoat": 0.3,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "black_oilpaper_umbrella",
+      "brdf": "GGX",
+      "base_color": "#1A1A1A",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.2,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "saturated_red_umbrella",
+      "brdf": "GGX",
+      "base_color": "#C0392B",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.4,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "long_black_robe_figures",
+      "brdf": "GGX",
+      "base_color": "#1F1F1F",
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "clearcoat": 0.0,
+      "sheen": 0.2,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "color_shallow": "#3A3E42",
+    "color_deep": "#1A1C20",
+    "roughness": 0.15,
+    "motion": "calm_with_ripples"
+  },
+  "particles": [
+    {
+      "type": "rain",
+      "density": 0.5,
+      "size": 0.005,
+      "color": "#B0B8C0",
+      "motion": "diagonal_fall"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "geometric_order_near_center",
+      "horizon_position": null,
+      "depth_layers": 4,
+      "symmetry_axis": "vertical_near_center",
+      "negative_space_ratio": 0.25
+    },
+    "projection": "perspective",
+    "fov_deg": 55,
+    "focal_length_mm": 40,
+    "aspect_ratio": "4:3",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 7,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 7,
+      "jingying": 9,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.25,
+    "solid_void_ratio": 3.0,
+    "ink_levels": 5,
+    "ink_contrast": 0.85
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["FilmPass", "Reflector", "SSAOPass"], "notes": "Reflector for wet puddle reflections; rain particle system; near-center geometry without perfect symmetry"},
+    "webgl": {"shaders": ["film_grain", "rain_streak", "wet_stone_clearcoat"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.6,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis",
+    "notes": "All visual parameters inferred from English Midjourney prompt text and caption methodology, not from frame analysis. Numeric values are INTERPRETATION-level estimates."
+  }
+}

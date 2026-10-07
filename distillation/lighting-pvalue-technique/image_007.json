@@ -1,0 +1,219 @@
+{
+  "video_id": "lighting-pvalue_s10",
+  "video_title": "水花逆光·发丝飞散 / Water Splash Backlit Flying Hair",
+  "duration_seconds": null,
+  "resolution": {"width": 1080, "height": 1920},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline cinematic dynamic side-portrait with water splash and backlit hair",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.3,
+    "color_grading": {
+      "lift": "#0A2A1A",
+      "gamma": "#2D7A5C",
+      "gain": "#FFE8C0",
+      "contrast": 1.2,
+      "saturation": 1.1,
+      "temperature_k": 5400
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "warm golden backlight from right side",
+      "elevation_deg": 30,
+      "azimuth_deg": 90,
+      "intensity": 3.0,
+      "color_temp_k": 5400,
+      "color": "#FFE4B5"
+    },
+    "fill_ratio": 0.35,
+    "ambient_type": "green foliage bounce light",
+    "ambient_intensity": 0.5,
+    "ibl_intensity": 0.6
+  },
+  "shadows": {
+    "type": "soft shadow with hair rim light",
+    "map_resolution": 2048,
+    "bias": 0.002,
+    "radius": 3.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "subtle water mist in air",
+      "density": 0.03,
+      "near": 1.0,
+      "far": 10.0,
+      "color": "#E0F0E0",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.55,
+      "radius": 6.0,
+      "threshold": 0.7,
+      "smooth_width": 0.25,
+      "tint": "#FFD700"
+    },
+    "ao": {
+      "type": "SSAO subtle",
+      "intensity": 0.35,
+      "radius": 0.4
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "transparent_water_droplets_iridescent",
+      "brdf": "GGX",
+      "base_color": "#E0F0FF",
+      "metallic": 0.0,
+      "roughness": 0.03,
+      "clearcoat": 1.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.95,
+      "ior": 1.33
+    },
+    {
+      "name": "white_sheer_silk_blouse",
+      "brdf": "GGX",
+      "base_color": "#FFF5EE",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "clearcoat": 0.0,
+      "sheen": 0.7,
+      "sss": 0.25,
+      "transmission": 0.2,
+      "ior": 1.45
+    },
+    {
+      "name": "dark_hair_backlit_rim",
+      "brdf": "GGX",
+      "base_color": "#2A2A2A",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "skin_translucent_sss",
+      "brdf": "GGX",
+      "base_color": "#F5D5C5",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.65,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "green_leaf_background_blur",
+      "brdf": "GGX",
+      "base_color": "#2D7A5C",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "type": "splash droplets in air",
+    "color": "#E8F4FF",
+    "roughness": 0.03,
+    "caustics": true,
+    "caustics_intensity": 0.6,
+    "reflection_strength": 0.5,
+    "transparency": 0.8
+  },
+  "particles": [
+    {
+      "type": "water_droplet_splash",
+      "density": 0.6,
+      "size": 0.015,
+      "color": "#E8F4FF",
+      "motion": "splash_gravity"
+    },
+    {
+      "type": "golden_light_spots_on_water",
+      "density": 0.4,
+      "size": 0.04,
+      "color": "#FFD700",
+      "motion": "static_dof_blur"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "dynamic_side_leaning",
+      "horizon_position": 0.3,
+      "depth_layers": 3,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.2
+    },
+    "projection": "perspective",
+    "fov_deg": 55,
+    "focal_length_mm": 70,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 6,
+      "yingwu": 9,
+      "suilei": 7,
+      "jingying": 9,
+      "chuanyi": 6
+    },
+    "void_ratio": 0.2,
+    "solid_void_ratio": 4.0,
+    "ink_levels": 5,
+    "ink_contrast": 0.78
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "DOFMedium"], "notes": "Backlit hair rim light; iridescent water droplet transmission 0.95; skin SSS 0.65; golden light spots on droplets"},
+    "webgl": {"shaders": ["iridescent_droplet", "hair_rim_light", "water_splash_physics"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.7,
+    "source": "frame-analyzed",
+    "analysis_type": "artwork-visual-analysis",
+    "notes": "p值参数代码未在画面中获取，本批为p值效果视觉反推分析。本帧覆盖水花虹彩折射、逆光发丝光、皮肤通透感三类p值效果。"
+  }
+}

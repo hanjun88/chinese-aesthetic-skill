@@ -1,0 +1,94 @@
+{
+  "batch_id": "oriental-giant-objects",
+  "batch_title": "东方巨物国风 — 灵犀AIGC八组提示词",
+  "source": "抖音图文笔记 7691976164189365114",
+  "author": "灵犀AIGC",
+  "publish_date": "2026-10-02",
+  "sample_count": 8,
+  "sample_type": "image_carousel_prompts_with_structured_analysis_grid",
+  "analysis_method": "prompt-derived",
+  "wufang_zhengse_distribution": {
+    "qing": 0.32,
+    "chi": 0.10,
+    "huang": 0.15,
+    "hei": 0.05,
+    "bai": 0.38,
+    "_note": "∑=1.00. 从各image_NNN.json的materials[].base_color/water/lighting.key_light.color提取主色hex后映射。8组8色系分布较均匀：白(#F8E0E0~#FFFFFF)与青(#2D5A3D~#4A90A4)为主导底色，黄(#DAA520/#FFD700/#9ACD32)出现在P5蜜金/P7明黄/P8银杏，赤仅P8正红为强点(P1/P5蜜桃粉偏白不计入赤)，黑极弱(P4破口/P2深礁)。"
+  },
+  "color_grading": {
+    "contrast": {"mean": 1.09, "median": 1.08, "range": [1.05, 1.2], "n": 8},
+    "saturation": {"mean": 0.7, "median": 0.7, "range": [0.55, 0.85], "n": 8},
+    "temperature_k": {"mean": 6238, "median": 6100, "range": [5700, 7000], "n": 8}
+  },
+  "lighting": {
+    "key_light_elevation_deg": {"mean": 50.6, "median": 52.5, "range": [35, 65], "n": 8},
+    "key_light_intensity": {"mean": 1.45, "median": 1.45, "range": [1.0, 2.0], "n": 8},
+    "fill_ratio": {"mean": 0.71, "median": 0.73, "range": [0.5, 0.85], "n": 8}
+  },
+  "camera": {
+    "fov_deg": {"mean": 78.8, "median": 77.5, "range": [65, 100], "n": 8},
+    "focal_length_mm": {"mean": 27.3, "median": 26.0, "range": [20, 35], "n": 8},
+    "depth_layers": {"mean": 3.0, "median": 3.0, "range": [3, 3], "n": 8, "_note": "8组全部明确前/中/后三层结构，深度层极一致"},
+    "negative_space_ratio": {"mean": 0.23, "median": 0.225, "range": [0.08, 0.4], "n": 8}
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": {"mean": 8.13, "median": 8.0, "range": [8, 9], "n": 8},
+      "gufa": {"mean": 7.13, "median": 7.0, "range": [6, 8], "n": 8},
+      "yingwu": {"mean": 8.13, "median": 8.0, "range": [8, 9], "n": 8},
+      "suilei": {"mean": 7.75, "median": 8.0, "range": [7, 9], "n": 8},
+      "jingying": {"mean": 8.25, "median": 8.0, "range": [7, 9], "n": 8},
+      "chuanyi": {"mean": 7.25, "median": 7.0, "range": [7, 8], "n": 8}
+    }
+  },
+  "giant_object_type_distribution": {
+    "flower_petal": {"count": 3, "samples": ["image_001", "image_004", "image_005"], "_note": "粉白绸缎花(P1)/种茧(P4)/白牡丹(P5)"},
+    "leaf": {"count": 4, "samples": ["image_002", "image_003", "image_007", "image_008"], "_note": "青绿叶片穹顶(P2)/荷叶(P3)/卷曲青叶(P7)/银杏叶(P8)"},
+    "other_plant": {"count": 1, "samples": ["image_006"], "_note": "蒲公英绒球(P6)"}
+  },
+  "figure_ratio_percent": {
+    "mean": 9.1,
+    "median": 11.0,
+    "range": [3, 15],
+    "n": 8,
+    "_note": "CAS库中人物占比最一致的批次。P7青叶仙踪3%最小，P3雨荷承露15%最大，P2碧伞飞瀑5%/P8金杏红衣4%为大景极小组。配文声称1%~3%体量，实际画面3%~15%不等。"
+  },
+  "three_layer_structure_coverage": {
+    "foreground_midground_background_all_present": 8,
+    "coverage_rate": 1.0,
+    "_note": "8组全部明确标注前景/中景/后景三层结构，覆盖率100%。前景多为巨物近景细节/水面，中景为人物+巨物主体，后景为延伸花团/云海/天空。"
+  },
+  "color_scheme_distribution_8color": {
+    "pink_white_blue_teal": 1,
+    "teal_cool_blue_white": 1,
+    "gray_green_mist_blue_white": 1,
+    "cream_gray_green_pale_blue": 1,
+    "cream_peach_gold_blue": 1,
+    "blue_white_teal_core": 1,
+    "jade_green_bright_yellow_white": 1,
+    "golden_ginkgo_blue_vivid_red": 1,
+    "_note": "8组8色系，每组独立色彩方案，无重复配色。互补色搭配为核心方法论：绿配黄(P7)、白/绿配红(P8)、粉配蓝(P1)。"
+  },
+  "composition_proposition": {
+    "full_frame_swirl": 1,
+    "symmetrical_vault_frame": 2,
+    "encircling_layered": 1,
+    "near_centered_symmetry": 1,
+    "full_frame_closeup": 1,
+    "radial_center": 1,
+    "ultra_wide_diagonal": 1
+  },
+  "light_source_type": {
+    "soft_sunlight": 4,
+    "misty_diffused": 3,
+    "overexposed_skylight": 1
+  },
+  "DATA_QUALITY_NOTE": [
+    "本批次为prompt-derived分析，但含极其丰富的7字段结构化分析网格（构图/色调/前景/中景/后景/主体位置/光影氛围），可直接映射到schema的camera.composition/rendering.color_grading/lighting等字段，故confidence.overall略高于普通prompt-derived（0.62-0.64 vs 标准0.6）。",
+    "人物占比3%~15%为提示词结构化分析中'主体位置'字段明示值，非从画面像素测量；配文声称'1%~3%体量'与实际3%~15%存在偏差，以画面标注值为准。",
+    "所有hex色值为从视觉参数提取字段估算，非取色器直采；8组8色系分布较均匀，五方正色映射为聚合层INTERPRETATION估算。",
+    "画幅16:9横版（1920×1080）从源素材'横版/超广角'标注推断；源素材未指定具体分辨率，按通用cinematic横版标准设定。",
+    "duration_seconds/fps为null（图文素材），camera.motion全部static；部分图有motion_blur（飘散花瓣/雨丝/裙摆动态）但无镜头运动。",
+    "8组全部含前/中/后三层结构（覆盖率100%），depth_layers恒为3，是CAS库中深度结构最一致的批次。"
+  ]
+}

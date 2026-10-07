@@ -1,0 +1,209 @@
+{
+  "video_id": "7684127920587734196_s02",
+  "video_title": "青龙盘旋云海天宫 / Azure Dragon over Cloud Palace",
+  "duration_seconds": null,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing cinematic oriental myth concept art render, epic creature scale, ultra-detailed",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#1A2A3A",
+      "gamma": "#7A8A9A",
+      "gain": "#F0E8D0",
+      "contrast": 1.12,
+      "saturation": 0.82,
+      "temperature_k": 6500
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "bright pale-blue high-altitude daylight with golden holy volumetric shafts through cloud sea",
+      "elevation_deg": 60,
+      "azimuth_deg": 200,
+      "intensity": 2.2,
+      "color_temp_k": 6500,
+      "color": "#E8F0F5"
+    },
+    "fill_ratio": 0.3,
+    "ambient_type": "hemispheric high-altitude sky ambient",
+    "ambient_intensity": 0.5,
+    "ibl_intensity": 0.8
+  },
+  "shadows": {
+    "type": "soft directional shadow with warm rim",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 4.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "thick billowing cumulus cloud sea",
+      "density": 0.06,
+      "near": 30.0,
+      "far": 400.0,
+      "color": "#C8D8E0",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": true,
+      "technique": "volumetric light shafts through cloud gaps",
+      "light_elevation_deg": 60,
+      "density": 0.18,
+      "weight": 0.5,
+      "decay": 0.9,
+      "exposure": 1.1,
+      "medium": "scattering cloud droplets",
+      "phase_function": "henyey_greenstein",
+      "color": "#F0D890"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.35,
+      "radius": 4.0,
+      "threshold": 0.8,
+      "smooth_width": 0.3,
+      "tint": "#F0D890"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.4,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "azure_jade_scales",
+      "brdf": "GGX",
+      "base_color": "#7FA8B8",
+      "metallic": 0.1,
+      "roughness": 0.35,
+      "clearcoat": 0.4,
+      "sheen": 0.0,
+      "sss": 0.15,
+      "transmission": 0.05,
+      "ior": 1.5
+    },
+    {
+      "name": "gilded_scale_edges",
+      "brdf": "GGX",
+      "base_color": "#D4A843",
+      "metallic": 0.9,
+      "roughness": 0.25,
+      "clearcoat": 0.3,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "silver_white_mane",
+      "brdf": "GGX",
+      "base_color": "#E8E4D8",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.7,
+      "sss": 0.25,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "golden_branch_horns",
+      "brdf": "GGX",
+      "base_color": "#D4A843",
+      "metallic": 0.95,
+      "roughness": 0.2,
+      "clearcoat": 0.3,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "cloud_sea_volume",
+      "brdf": "GGX",
+      "base_color": "#C8D8E0",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.4,
+      "transmission": 0.2,
+      "ior": 1.3
+    }
+  ],
+  "water": {
+    "color_shallow": "#E8D890",
+    "color_deep": "#B88830",
+    "roughness": 0.15,
+    "motion": "falling_golden_waterfall_from_cliff"
+  },
+  "particles": [
+    {
+      "type": "golden_sparkle_in_air",
+      "density": 0.15,
+      "size": 0.005,
+      "color": "#D4A843",
+      "motion": "drift_in_holy_light"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "extreme_low_angle_upshot_s_curve_serpentine",
+      "horizon_position": 0.25,
+      "depth_layers": 4,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.3
+    },
+    "projection": "perspective",
+    "fov_deg": 90,
+    "focal_length_mm": 14,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 9,
+      "jingying": 8,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.3,
+    "solid_void_ratio": 2.33,
+    "ink_levels": 6,
+    "ink_contrast": 0.82
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["GodRaysPass", "BloomPass", "FogExp2"], "notes": "GodRaysPass for golden holy volumetric shafts through cloud gaps; ultra-wide 14mm upshot; S-curve serpentine dragon silhouette"},
+    "webgl": {"shaders": ["cloud_volume", "gilded_scale_normal"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.6,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis",
+    "notes": "All visual parameters inferred from Chinese Midjourney v8.2 prompt text, not from frame analysis. Numeric values are INTERPRETATION-level estimates."
+  }
+}

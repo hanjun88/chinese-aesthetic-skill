@@ -1,0 +1,211 @@
+{
+  "video_id": "7675998811990347008_s10",
+  "video_title": "帝江鎏金混沌 / Gilded Dijiang Chaos",
+  "duration_seconds": null,
+  "resolution": {"width": 1080, "height": 1440},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline gilded Shan-Hai-Jing myth surreal render, translucent amber crystal body, radiant halation, silky translucency, sacred hypnotic",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#0E2030",
+      "gamma": "#5A7A7C",
+      "gain": "#E8D8B8",
+      "contrast": 1.12,
+      "saturation": 0.85,
+      "temperature_k": 5700
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "dark moon halo backlight behind creature, internal cinnabar core glow, gold-leaf vein luminescence",
+      "elevation_deg": 55,
+      "azimuth_deg": 180,
+      "intensity": 1.5,
+      "color_temp_k": 5800,
+      "color": "#E8D0A8"
+    },
+    "fill_ratio": 0.32,
+    "ambient_type": "cobalt-blue smoky-teal night ambient",
+    "ambient_intensity": 0.38,
+    "ibl_intensity": 0.58
+  },
+  "shadows": {
+    "type": "soft shadow rimmed by molten amber wing-membrane edges",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 4.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "luminous mist over sacred Tianshan cloud sea",
+      "density": 0.12,
+      "near": 10.0,
+      "far": 280.0,
+      "color": "#2A4A6C",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.65,
+      "radius": 6.0,
+      "threshold": 0.62,
+      "smooth_width": 0.4,
+      "tint": "#D88830"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.32,
+      "radius": 0.42
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "warm_amber_crystal_body",
+      "brdf": "GGX",
+      "base_color": "#C88830",
+      "metallic": 0.0,
+      "roughness": 0.25,
+      "clearcoat": 0.5,
+      "sheen": 0.2,
+      "sss": 0.5,
+      "transmission": 0.45,
+      "ior": 1.5
+    },
+    {
+      "name": "suspended_radiant_cinnabar_core",
+      "brdf": "GGX",
+      "base_color": "#B83028",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.4,
+      "sheen": 0.0,
+      "sss": 0.4,
+      "transmission": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "pearl_jade_illuminated_silk",
+      "brdf": "GGX",
+      "base_color": "#E8E0C8",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "clearcoat": 0.25,
+      "sheen": 0.5,
+      "sss": 0.4,
+      "transmission": 0.3,
+      "ior": 1.45
+    },
+    {
+      "name": "weightless_glass_silk_wings_gold_veins",
+      "brdf": "GGX",
+      "base_color": "#C8B890",
+      "metallic": 0.1,
+      "roughness": 0.3,
+      "clearcoat": 0.3,
+      "sheen": 0.6,
+      "sss": 0.45,
+      "transmission": 0.4,
+      "ior": 1.45
+    },
+    {
+      "name": "distant_mountain_temple_bronze_bell",
+      "brdf": "GGX",
+      "base_color": "#6A6A5A",
+      "metallic": 0.5,
+      "roughness": 0.5,
+      "clearcoat": 0.15,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    }
+  ],
+  "water": null,
+  "particles": [
+    {
+      "type": "floating_gold_dust_in_haze",
+      "density": 0.3,
+      "size": 0.005,
+      "color": "#D88830",
+      "motion": "gentle_weightless_drift"
+    },
+    {
+      "type": "golden_light_curtain_from_wing_edges",
+      "density": 0.2,
+      "size": 0.008,
+      "color": "#E8B878",
+      "motion": "long_curtain_melt"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "monumental_vertical_weightless_dance_with_cliff_musicians",
+      "horizon_position": 0.62,
+      "depth_layers": 4,
+      "symmetry_axis": "vertical_near_center",
+      "negative_space_ratio": 0.32
+    },
+    "projection": "perspective",
+    "fov_deg": 55,
+    "focal_length_mm": 50,
+    "aspect_ratio": "3:4",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 6,
+      "yingwu": 8,
+      "suilei": 8,
+      "jingying": 9,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.32,
+    "solid_void_ratio": 2.13,
+    "ink_levels": 6,
+    "ink_contrast": 0.8
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "FogExp2", "AdditiveBlending"], "notes": "Bloom on cinnabar core and gold-leaf wing veins; translucent amber crystal SSS; faceless rounded celestial body six-leg four-wing; dark moon halo backdrop; --no face eyes mouth humanoid solid-metal statue"},
+    "webgl": {"shaders": ["amber_crystal_sss", "gold_vein_branching"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.62,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis",
+    "notes": "All visual parameters inferred from bilingual Chinese/English Midjourney v8.1 prompt text, not from frame analysis. Numeric values are INTERPRETATION-level estimates."
+  }
+}

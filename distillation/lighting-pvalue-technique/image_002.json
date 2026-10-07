@@ -1,0 +1,219 @@
+{
+  "video_id": "lighting-pvalue_s03",
+  "video_title": "水花虹彩·水畔俯身 / Iridescent Water Splash",
+  "duration_seconds": null,
+  "resolution": {"width": 1080, "height": 1920},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline cinematic environmental portrait still, water caustics and iridescent splash",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.2,
+    "color_grading": {
+      "lift": "#0A3A2A",
+      "gamma": "#2D8A5A",
+      "gain": "#FFE8B0",
+      "contrast": 1.15,
+      "saturation": 1.15,
+      "temperature_k": 5200
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "backlit natural daylight through water and foliage",
+      "elevation_deg": 40,
+      "azimuth_deg": 135,
+      "intensity": 2.5,
+      "color_temp_k": 5500,
+      "color": "#FFF5E0"
+    },
+    "fill_ratio": 0.35,
+    "ambient_type": "green foliage ambient bounce",
+    "ambient_intensity": 0.5,
+    "ibl_intensity": 0.6
+  },
+  "shadows": {
+    "type": "soft dappled shadow through leaves",
+    "map_resolution": 2048,
+    "bias": 0.002,
+    "radius": 4.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "subtle garden air humidity",
+      "density": 0.02,
+      "near": 2.0,
+      "far": 15.0,
+      "color": "#D0E8D0",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.5,
+      "radius": 6.0,
+      "threshold": 0.75,
+      "smooth_width": 0.25,
+      "tint": "#FFD700"
+    },
+    "ao": {
+      "type": "SSAO subtle",
+      "intensity": 0.4,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 1,
+      "max_roughness": 0.3
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "transparent_water_splash_iridescent",
+      "brdf": "GGX",
+      "base_color": "#E0F0FF",
+      "metallic": 0.0,
+      "roughness": 0.05,
+      "clearcoat": 1.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.9,
+      "ior": 1.33
+    },
+    {
+      "name": "white_silk_robe",
+      "brdf": "GGX",
+      "base_color": "#FFF5EE",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.0,
+      "sheen": 0.6,
+      "sss": 0.2,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "green_waist_belt_fabric",
+      "brdf": "GGX",
+      "base_color": "#2D8A5A",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "lotus_leaf_waxy",
+      "brdf": "GGX",
+      "base_color": "#2D7A4C",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "clearcoat": 0.6,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "natural_skin_sss",
+      "brdf": "GGX",
+      "base_color": "#F0D0B8",
+      "metallic": 0.0,
+      "roughness": 0.45,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.55,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "type": "shallow garden pond",
+    "color": "#2D6A5A",
+    "roughness": 0.15,
+    "caustics": true,
+    "caustics_intensity": 0.7,
+    "reflection_strength": 0.6,
+    "transparency": 0.5
+  },
+  "particles": [
+    {
+      "type": "water_droplets",
+      "density": 0.5,
+      "size": 0.02,
+      "color": "#E8F4FF",
+      "motion": "gravity_splash"
+    },
+    {
+      "type": "golden_light_spots",
+      "density": 0.4,
+      "size": 0.05,
+      "color": "#FFD700",
+      "motion": "static_dof_blur"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "side_leaning_diagonal",
+      "horizon_position": 0.35,
+      "depth_layers": 4,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.2
+    },
+    "projection": "perspective",
+    "fov_deg": 60,
+    "focal_length_mm": 50,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 6,
+      "yingwu": 8,
+      "suilei": 8,
+      "jingying": 8,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.2,
+    "solid_void_ratio": 4.0,
+    "ink_levels": 5,
+    "ink_contrast": 0.65
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "SSRP"], "notes": "Water caustics procedural; iridescent fresnel on splash droplets; gold bokeh in DOF blur layer"},
+    "webgl": {"shaders": ["water_caustics", "iridescent_thin_film", "bokeh_disc"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.7,
+    "source": "frame-analyzed",
+    "analysis_type": "artwork-visual-analysis",
+    "notes": "p值参数代码未在画面中获取，本批为p值效果视觉反推分析。本帧覆盖水面波光反射、水花虹彩折射、皮肤通透感三类p值效果。"
+  }
+}

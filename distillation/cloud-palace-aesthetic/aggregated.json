@@ -1,0 +1,93 @@
+{
+  "batch_id": "cloud-palace-aesthetic",
+  "batch_title": "东方仙境云端仙宫美学",
+  "source": "抖音 AI 视频 4 条（公子慕辰/动不动就饿/Aurora MJ/Yuer）",
+  "sample_count": 4,
+  "sample_type": "ai_video_keyframes",
+  "analysis_method": "frame-analyzed (video_002 additionally prompt-derived)",
+  "wufang_zhengse_distribution": {
+    "qing": 0.22,
+    "chi": 0.12,
+    "huang": 0.24,
+    "hei": 0.09,
+    "bai": 0.33,
+    "_note": "∑=1.00. 从4个video的materials[].base_color/water/lighting.key_light.color提取主色hex后映射。白(白金云海/月白衣饰)0.33最高，黄(鎏金/暖金/金顶)0.24次之——金色为本批高频色(与batch_01张艺谋红黑黑0.42主导形成跨批次对比)。青(青绿山水/碧蓝天海)0.22，赤(朱红殿柱)0.12，黑(黑瓦/夜景)0.09。"
+  },
+  "color_grading": {
+    "contrast": {"mean": 0.565, "median": 0.57, "range": [0.52, 0.60], "n": 4},
+    "saturation": {"mean": 0.45, "median": 0.48, "range": [0.36, 0.48], "n": 4},
+    "temperature_k": {"mean": 5700, "median": 5900, "range": [4500, 6500], "n": 4, "outlier_removed_mean": 6100, "outlier_note": "video_004云端惊鸿=4500K统一晨昏暖金为离群(次低video_003=5800K，gap=1300K)，剔除后mean=6100K冷调均值"}
+  },
+  "lighting": {
+    "key_light_elevation_deg": {"mean": 52.5, "median": 62.5, "range": [15, 70], "n": 4, "outlier_removed_mean": 65.0, "outlier_note": "video_004低角度落日=15°为离群(次低video_001=60°，gap=45°)，剔除后mean=65°"},
+    "key_light_intensity": {"mean": 1.48, "median": 1.45, "range": [1.2, 1.8], "n": 4},
+    "fill_ratio": {"mean": 0.48, "median": 0.48, "range": [0.35, 0.6], "n": 4}
+  },
+  "camera": {
+    "fov_deg": {"mean": 55.0, "median": 55.0, "range": [50, 60], "n": 4},
+    "focal_length_mm": {"mean": 33.25, "median": 35.0, "range": [28, 35], "n": 4},
+    "depth_layers": {"mean": 4.5, "median": 4.5, "range": [4, 5], "n": 4},
+    "negative_space_ratio": {"mean": 0.315, "median": 0.3, "range": [0.28, 0.38], "n": 4}
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": {"mean": 8.0, "median": 8.0, "range": [7, 9], "n": 4},
+      "gufa": {"mean": 7.25, "median": 7.5, "range": [6, 8], "n": 4},
+      "yingwu": {"mean": 8.25, "median": 8.0, "range": [8, 9], "n": 4},
+      "suilei": {"mean": 8.0, "median": 8.0, "range": [7, 9], "n": 4},
+      "jingying": {"mean": 8.75, "median": 9.0, "range": [8, 9], "n": 4},
+      "chuanyi": {"mean": 7.5, "median": 7.5, "range": [7, 8], "n": 4}
+    }
+  },
+  "duration_seconds": {
+    "mean": 43.2,
+    "median": 46.7,
+    "range": [29.6, 49.9],
+    "n": 4
+  },
+  "camera_motion_type_distribution": {
+    "dolly_in_slow_push": {"frames": 25, "rate": 0.431, "videos": ["video_001", "video_002", "video_003", "video_004"]},
+    "pan_tracking_horizontal": {"frames": 15, "rate": 0.259, "videos": ["video_001", "video_002", "video_003", "video_004"]},
+    "static": {"frames": 8, "rate": 0.138, "videos": ["video_001", "video_002", "video_003", "video_004"]},
+    "orbit_360": {"frames": 3, "rate": 0.052, "videos": ["video_002"]},
+    "zoom_out_pullback": {"frames": 3, "rate": 0.052, "videos": ["video_001", "video_002"]},
+    "tilt_up_low_angle": {"frames": 3, "rate": 0.052, "videos": ["video_003"]},
+    "drone_forward": {"frames": 1, "rate": 0.017, "videos": ["video_002"]},
+    "_note": "按58个关键帧统计。dolly_in极缓推进为主导(43.1%)，全部4条视频均有；easing统一ease_in_out；speed 0.2-0.3(慢镜头美学)。orbit仅video_002(prompt明确指定Orbit Shot)。"
+  },
+  "god_rays_volumetric_rate": {
+    "frames_with_strong_god_rays": 8,
+    "total_frames": 58,
+    "rate": 0.138,
+    "by_video": {"video_001": "2/10 (frame_002地面光束, frame_007金光瀑)", "video_002": "3/15 (frame_004云隙光, frame_005晨光丁达尔, frame_014神圣顶光)", "video_003": "3/17 (frame_007云涡光, frame_011耶稣光, frame_013牌坊逆光)", "video_004": "0/16 (云海体积感为主，无强光束)"}
+  },
+  "central_symmetry_rate": {
+    "symmetric_frames": 15,
+    "total_frames": 58,
+    "rate": 0.259,
+    "by_video": {"video_001": "1/10 (frame_007拱门式)", "video_002": "1/15 (frame_004中心对称天宫)", "video_003": "7/17 (frame_002/006/007/008/010/012/013中轴对称一点透视)", "video_004": "6/16 (frame_001/002/007/008/015/016中轴宫门神道)"},
+    "_note": "video_003九天仙阙与video_004云端惊鸿为中轴对称高频样本(7/17+6/16=13/33=39.4%)，构成本批'中轴对称天宫'美学核心。"
+  },
+  "tiny_figure_ratio": {
+    "frames_with_tiny_figure_lt_5pct": 43,
+    "total_frames": 58,
+    "rate": 0.741,
+    "by_video": {"video_001": "10/10 (全部大远景极小白衣人)", "video_002": "9/15 (大远景帧人物<5%，6帧中近景特写人物大)", "video_003": "12/17 (前13帧大远景人物渺小，后4帧人物特写)", "video_004": "12/16 (大远景帧人物渺小，4帧框景中景)"},
+    "_note": "74.1%帧为极小人物(<5%)，与batch_01张艺谋红黑'大景人物5%-10%'规则一致且更极端。人物始终为白衣仙者/隐士，以景载情。"
+  },
+  "temperature_distribution": {
+    "cool_5500_6500K": {"videos": ["video_001", "video_002", "video_003"], "count": 3, "note": "冷调青绿/白金/碧蓝天宫"},
+    "warm_4500K": {"videos": ["video_004"], "count": 1, "note": "晨昏暖金离群，全片统一黄昏感"},
+    "mixed_night": {"videos": ["video_001 frame_007"], "count": 1, "note": "video_001单帧转星空蓝金4500K夜景"}
+  },
+  "DATA_QUALITY_NOTE": [
+    "本批次为frame-analyzed分析：所有视觉参数从关键帧直接观察提取，非提示词文本推断。video_002额外有15组嵌入中文提示词文本转录，构成frame-analyzed+prompt-derived双重证据。",
+    "视频04(云阙仙宫)为上下分屏版式：上半屏约55%高度为AI画面，下半屏黑底'Prompt'中文提示词。视觉参数仅基于上半屏画面判读，画幅被裁切为约2.2:1宽幅(非标准16:9)。",
+    "视频06(九天仙阙)配文明确承诺'本期视频主要分享仙侠类风格提示词'，但逐帧核查全部17帧后确认：画面中无任何提示词文字叠加，仅有底部水印'Aurora MJ | LibTV'。提示词应通过评论区/主页等视频外渠道交付——这是配文承诺与实际画面不符的FACT记录。",
+    "所有颜色hex为视觉估算值(非取色器直采)，存在±10%误差范围。饱和度/对比度数值为帧分析中的感知估计。",
+    "resolution填1920x1080为内容分辨率(横版史诗场景)，非抖音竖屏容器1080x1920。这些视频的横版内容嵌在竖屏播放器中，content resolution反映画面实际美学规格。",
+    "fps=24为假定值(帧分析无法精确提取帧率；AI生成视频常见24-30fps)。duration_seconds为视频实际时长。",
+    "离群值检测：video_004 temperature_k=4500K(次低video_003=5800K，gap=1300K)剔除后冷调均值6100K；video_004 key_light_elevation=15°(次低60°，gap=45°)剔除后均值65°。",
+    "多组关键帧为同机位微动画采样对(如video_004的001/002、004/005、007/008等成对帧)，反映镜头极缓连续运动而非跳切。"
+  ]
+}

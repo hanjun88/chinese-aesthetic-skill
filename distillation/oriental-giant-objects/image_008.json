@@ -1,0 +1,184 @@
+{
+  "video_id": "7691976164189365114_p10",
+  "video_title": "金杏红衣 / Golden Ginkgo Red Robe",
+  "duration_seconds": null,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing cinematic still render with silky ginkgo vein texture and vivid red accent",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic bright",
+    "exposure_ev": 0.3,
+    "color_grading": {
+      "lift": "#9ACD32",
+      "gamma": "#F0E68C",
+      "gain": "#FFFFFF",
+      "contrast": 1.1,
+      "saturation": 0.85,
+      "temperature_k": 5700
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "bright midday soft daylight, silky radial vein highlights on leaves",
+      "elevation_deg": 65,
+      "azimuth_deg": 180,
+      "intensity": 1.8,
+      "color_temp_k": 5700,
+      "color": "#FFF8E8"
+    },
+    "fill_ratio": 0.6,
+    "ambient_type": "hemispheric bright sky ambient with golden leaf bounce",
+    "ambient_intensity": 0.6,
+    "ibl_intensity": 0.85
+  },
+  "shadows": {
+    "type": "soft directional shadow, leaf-dappled",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 2.5
+  },
+  "volumetric": {
+    "fog": {
+      "type": "clear bright air, minimal haze",
+      "density": 0.01,
+      "near": 5.0,
+      "far": 100.0,
+      "color": "#FFFFFF",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": false,
+      "strength": 0.0,
+      "radius": 0.0,
+      "threshold": 1.0,
+      "smooth_width": 0.0,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.35,
+      "radius": 0.4
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 0.25
+    }
+  },
+  "materials": [
+    {
+      "name": "giant_silky_ginkgo_leaves",
+      "brdf": "GGX",
+      "base_color": "#9ACD32",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "clearcoat": 0.2,
+      "sheen": 0.5,
+      "sss": 0.15,
+      "transmission": 0.1,
+      "ior": 1.45
+    },
+    {
+      "name": "rolling_ginkgo_leaf_hills",
+      "brdf": "GGX",
+      "base_color": "#F0E68C",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.2,
+      "sss": 0.05,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "vivid_red_silk_trailing_gown",
+      "brdf": "GGX",
+      "base_color": "#DC143C",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.0,
+      "sheen": 0.6,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "natural_skin_no_retouch",
+      "brdf": "GGX",
+      "base_color": "#D4A574",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.4,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "framed_arch_symmetric",
+      "horizon_position": 0.2,
+      "depth_layers": 3,
+      "symmetry_axis": "vertical",
+      "negative_space_ratio": 0.3
+    },
+    "projection": "perspective",
+    "fov_deg": 90,
+    "focal_length_mm": 22,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 8,
+      "yingwu": 8,
+      "suilei": 9,
+      "jingying": 8,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.3,
+    "solid_void_ratio": 2.33,
+    "ink_levels": 5,
+    "ink_contrast": 0.85
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["FilmPass"], "notes": "Clean bright render, no bloom; FilmPass for fine grain"},
+    "webgl": {"shaders": ["ginkgo_vein_radial_frag", "silk_fabric_vertex"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.64,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis-with-structured-grid",
+    "notes": "Rich 7-field structured analysis. Vivid red is the ONLY warm accent in cool blue-green-gold frame = simultaneous contrast. Framed arch composition with blue sky negative space. Figure ~4%."
+  }
+}

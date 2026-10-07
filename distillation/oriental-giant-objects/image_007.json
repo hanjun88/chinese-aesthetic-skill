@@ -1,0 +1,190 @@
+{
+  "video_id": "7691976164189365114_p09",
+  "video_title": "青叶仙踪 / Jade Leaf Fairy Trail",
+  "duration_seconds": null,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing cinematic still render with translucent jade leaf and overexposed white sky",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic ethereal",
+    "exposure_ev": 0.5,
+    "color_grading": {
+      "lift": "#2D5A3D",
+      "gamma": "#3A7D5C",
+      "gain": "#FFFFF0",
+      "contrast": 1.05,
+      "saturation": 0.7,
+      "temperature_k": 6000
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "soft diffused skylight through overexposed white sky, leaf-transmitted glow",
+      "elevation_deg": 55,
+      "azimuth_deg": 180,
+      "intensity": 1.4,
+      "color_temp_k": 6000,
+      "color": "#FFFFF0"
+    },
+    "fill_ratio": 0.85,
+    "ambient_type": "hemispheric bright sky ambient with green leaf bounce",
+    "ambient_intensity": 0.8,
+    "ibl_intensity": 1.0
+  },
+  "shadows": {
+    "type": "very soft near-absent shadow, mist-diffused",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 6.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "thin morning mist, ethereal breath-like atmosphere",
+      "density": 0.03,
+      "near": 2.0,
+      "far": 50.0,
+      "color": "#F0FFF0",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.45,
+      "radius": 4.0,
+      "threshold": 0.7,
+      "smooth_width": 0.25,
+      "tint": "#FFFFF0"
+    },
+    "ao": {
+      "type": "SSAO, minimal",
+      "intensity": 0.2,
+      "radius": 0.3
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 1,
+      "max_roughness": 0.1
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 0.2
+    }
+  },
+  "materials": [
+    {
+      "name": "giant_translucent_jade_green_leaf",
+      "brdf": "GGX",
+      "base_color": "#3A7D5C",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.3,
+      "sheen": 0.3,
+      "sss": 0.4,
+      "transmission": 0.35,
+      "ior": 1.45
+    },
+    {
+      "name": "dewdrops_on_leaf_surface",
+      "brdf": "GGX",
+      "base_color": "#E0F0E0",
+      "metallic": 0.0,
+      "roughness": 0.05,
+      "clearcoat": 1.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.9,
+      "ior": 1.33
+    },
+    {
+      "name": "bright_yellow_silk_trailing_hanfu",
+      "brdf": "GGX",
+      "base_color": "#FFD700",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.0,
+      "sheen": 0.6,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "thin_calm_water_strip",
+      "brdf": "GGX",
+      "base_color": "#3A7D5C",
+      "metallic": 0.0,
+      "roughness": 0.1,
+      "clearcoat": 0.7,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.3,
+      "ior": 1.33
+    }
+  ],
+  "water": {
+    "type": "thin strip of calm water below leaf",
+    "color": "#3A7D5C",
+    "roughness": 0.1,
+    "reflection_strength": 0.5,
+    "depth_fog": false
+  },
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "ultra_wide_diagonal",
+      "horizon_position": 0.1,
+      "depth_layers": 3,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.4
+    },
+    "projection": "perspective",
+    "fov_deg": 100,
+    "focal_length_mm": 20,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 8,
+      "jingying": 9,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.4,
+    "solid_void_ratio": 1.5,
+    "ink_levels": 4,
+    "ink_contrast": 0.55
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "SSRPass"], "notes": "Strong bloom for overexposed sky; SSR on thin water strip"},
+    "webgl": {"shaders": ["jade_leaf_translucency", "vein_texture_frag"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.64,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis-with-structured-grid",
+    "notes": "Rich 7-field structured analysis. Smallest figure in batch (~3%). Ultra-wide diagonal composition with overexposed white sky as negative space. Bright yellow hanfu as complementary accent to jade green."
+  }
+}

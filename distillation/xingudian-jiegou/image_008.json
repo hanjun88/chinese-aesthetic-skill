@@ -1,0 +1,226 @@
+{
+  "video_id": "7664213328496394938_p03",
+  "video_title": "金脊云瀑 / Golden Ridge Cloud Waterfall",
+  "duration_seconds": null,
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing Eastern landscape with glitch vertical tear",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#2A3A3A",
+      "gamma": "#6A7A8A",
+      "gain": "#F0E0C8",
+      "contrast": 1.15,
+      "saturation": 0.8,
+      "temperature_k": 2800
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "golden backlight bursting from vertical sky crack",
+      "elevation_deg": 50,
+      "azimuth_deg": 270,
+      "intensity": 2.8,
+      "color_temp_k": 2800,
+      "color": "#FFC870"
+    },
+    "fill_ratio": 0.25,
+    "ambient_type": "hemispheric sky ambient",
+    "ambient_intensity": 0.35,
+    "ibl_intensity": 0.6
+  },
+  "shadows": {
+    "type": "hard shadow from cliff",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 2.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "aerial mist over valley",
+      "density": 0.05,
+      "near": 8.0,
+      "far": 120.0,
+      "color": "#B8C8D8",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.35,
+      "radius": 3.0,
+      "threshold": 0.8,
+      "smooth_width": 0.5,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.55,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 2,
+      "max_roughness": 0.2
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "ink_blue_sky",
+      "brdf": "GGX",
+      "base_color": "#5A6A7A",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "glowing_gold_cloud_ridge",
+      "brdf": "GGX",
+      "base_color": "#D89850",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.3,
+      "sheen": 0.3,
+      "sss": 0.2,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "ink_cyan_mountain",
+      "brdf": "GGX",
+      "base_color": "#2A3A3A",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "pine_tree",
+      "brdf": "GGX",
+      "base_color": "#2A4A3A",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "wood_floor_planks",
+      "brdf": "GGX",
+      "base_color": "#C8A878",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "type": "waterfall_into_mirror_pool",
+    "base_color": "#6A7A8A",
+    "roughness": 0.1,
+    "reflection_strength": 0.8,
+    "ior": 1.33,
+    "sss": 0.0
+  },
+  "particles": [
+    {
+      "type": "waterfall_spray",
+      "density": 0.3,
+      "size": 0.02,
+      "color": "#E8F0F0",
+      "motion": "fall"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "diagonal_waterfall_vertical_crack",
+      "horizon_position": 0.5,
+      "depth_layers": 4,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.15
+    },
+    "projection": "perspective",
+    "fov_deg": 50,
+    "focal_length_mm": 50,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 7,
+      "yingwu": 6,
+      "suilei": 7,
+      "jingying": 7,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.15,
+    "solid_void_ratio": 5.67,
+    "ink_levels": 4,
+    "ink_contrast": 0.8
+  },
+  "library_mapping": {
+    "threejs": {
+      "effects": [
+        "FilmPass",
+        "BloomPass"
+      ],
+      "notes": "Vertical glitch crack right side; diagonal waterfall; foreground pine framing"
+    },
+    "webgl": {
+      "shaders": [
+        "glitch_vertical_stripes",
+        "waterfall_spray",
+        "golden_cloud_glow"
+      ]
+    }
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.7,
+    "source": "frame-analyzed",
+    "analysis_type": "visual-frame-description-analysis",
+    "notes": "Visual parameters from transcribed frame description. Right-side vertical glitch crack with golden cloud; diagonal waterfall; surreal wood floor at bottom."
+  }
+}

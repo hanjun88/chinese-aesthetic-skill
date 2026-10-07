@@ -1,0 +1,95 @@
+{
+  "batch_id": "lighting-pvalue-technique",
+  "batch_title": "MJ光影p值(personalization)艺术效果蒸馏 — 浮帧纪事",
+  "source": "抖音图文笔记 7692155163351534891",
+  "author": "浮帧纪事",
+  "publish_date": "2026-10-05",
+  "sample_count": 8,
+  "sample_type": "artwork_carousel_pvalue_effect_showcase",
+  "analysis_method": "frame-analyzed",
+  "wufang_zhengse_distribution": {
+    "qing": 0.25,
+    "chi": 0.10,
+    "huang": 0.35,
+    "hei": 0.10,
+    "bai": 0.20,
+    "_note": "∑=1.00. 黄(金)0.35主导——p值核心效果即金色散景/暖金逆光；青(青绿)0.25第二主色，来自水晶/荷叶/汉服；白0.20来自衣裙；赤(粉)0.10仅荷花群像帧；黑0.10仅暗调背景帧(slide_04/14)。"
+  },
+  "color_grading": {
+    "contrast": {"mean": 1.26, "median": 1.225, "range": [1.1, 1.45], "n": 8},
+    "saturation": {"mean": 1.09, "median": 1.1, "range": [1.0, 1.15], "n": 8},
+    "temperature_k": {"mean": 5100, "median": 5200, "range": [4500, 5600], "n": 8}
+  },
+  "lighting": {
+    "key_light_elevation_deg": {"mean": 36.3, "median": 32.5, "range": [20, 60], "n": 8},
+    "key_light_intensity": {"mean": 3.38, "median": 3.5, "range": [2.0, 4.5], "n": 8},
+    "fill_ratio": {"mean": 0.29, "median": 0.325, "range": [0.15, 0.4], "n": 8}
+  },
+  "camera": {
+    "fov_deg": {"mean": 55.0, "median": 55.0, "range": [40, 65], "n": 8},
+    "focal_length_mm": {"mean": 65.0, "median": 65.0, "range": [35, 100], "n": 8},
+    "depth_layers": {"mean": 3.25, "median": 3.5, "range": [2, 4], "n": 8},
+    "negative_space_ratio": {"mean": 0.19, "median": 0.2, "range": [0.1, 0.3], "n": 8}
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": {"mean": 8.75, "median": 9.0, "range": [8, 9], "n": 8},
+      "gufa": {"mean": 6.13, "median": 6.0, "range": [5, 7], "n": 8},
+      "yingwu": {"mean": 8.63, "median": 8.5, "range": [8, 10], "n": 8},
+      "suilei": {"mean": 7.5, "median": 7.5, "range": [6, 9], "n": 8},
+      "jingying": {"mean": 8.25, "median": 8.5, "range": [7, 9], "n": 8},
+      "chuanyi": {"mean": 6.63, "median": 6.5, "range": [5, 8], "n": 8}
+    }
+  },
+  "pvalue_effect_distribution": {
+    "golden_bokeh_spots": {"count": 7, "ratio": 0.875, "frames": ["image_001", "image_002", "image_003", "image_005", "image_006", "image_007", "image_008"]},
+    "iridescence_refraction": {"count": 4, "ratio": 0.5, "frames": ["image_001", "image_002", "image_003", "image_007"]},
+    "skin_translucency_sss": {"count": 8, "ratio": 1.0, "frames": ["image_001", "image_002", "image_003", "image_004", "image_005", "image_006", "image_007", "image_008"]},
+    "high_contrast_backlight": {"count": 3, "ratio": 0.375, "frames": ["image_003", "image_006", "image_008"]},
+    "water_caustics": {"count": 3, "ratio": 0.375, "frames": ["image_002", "image_004", "image_006"]},
+    "warm_golden_halo": {"count": 1, "ratio": 0.125, "frames": ["image_005"]},
+    "cool_teal_bokeh": {"count": 1, "ratio": 0.125, "frames": ["image_001"]}
+  },
+  "postprocessing_stats": {
+    "bloom_enabled": 8,
+    "bloom_enabled_rate": 1.0,
+    "mean_bloom_strength": 0.613,
+    "mean_bloom_threshold": 0.675,
+    "mean_bloom_radius": 7.38,
+    "bloom_tint_dominant": "#FFD700",
+    "ssr_enabled": 4,
+    "god_rays_enabled": 1
+  },
+  "material_sss_stats": {
+    "mean_skin_sss": 0.594,
+    "max_skin_sss": 0.8,
+    "transmission_material_frames": 5,
+    "iridescent_material_frames": 4
+  },
+  "outlier_detection": {
+    "image_008_slide_14": {"type": "extreme_outlier_high_contrast", "reason": "真人掬水近景，contrast=1.45, skin_sss=0.8, focal_length=100mm，为全批最高反差、最强皮肤通透、最长焦距帧"},
+    "image_005_slide_07": {"type": "outlier_god_rays", "reason": "唯一启用god_rays的帧，银杏林间金色体积光"},
+    "image_003_slide_04": {"type": "outlier_dark_background", "reason": "暗调深青背景+金色悬浮主体，contrast=1.4，全批最暗背景高反差帧"}
+  },
+  "confidence_summary": {
+    "mean_overall": 0.711,
+    "source_all": "frame-analyzed",
+    "range_overall": [0.70, 0.75]
+  },
+  "redundant_frames_note": {
+    "total_raw_slides": 14,
+    "redundant_count": 6,
+    "redundant_list": ["slide_06 (near-duplicate of slide_02)", "slide_08 (similar lotus group to slide_09)", "slide_11 (near-duplicate of slide_04)", "slide_12 (similar lotus scene to slide_09)", "slide_13 (similar waterside to slide_03/10)", "slide_15 (exact duplicate of slide_09)"],
+    "sample_map": {"image_001": "slide_02", "image_002": "slide_03", "image_003": "slide_04", "image_004": "slide_05", "image_005": "slide_07", "image_006": "slide_09", "image_007": "slide_10", "image_008": "slide_14"}
+  },
+  "DATA_QUALITY_NOTE": [
+    "本批次为CAS库首个「技术参数/方法论」类批次，非主题美学批次。核心价值为记录MJ personalization(p值)光影技术产生的视觉效果分类，而非某一东方美学主题。",
+    "【重要FACT】p值参数代码未在14张artwork画面中获取。全部slide_02~15均为纯artwork，仅slide_07有作者水印、slide_09/15有合作签名。p值代码可能在评论区/主页，本批为纯画面反推分析。",
+    "全部8个独立样本均为frame-analyzed视觉分析，无prompt文本直接提取。confidence.overall区间0.70-0.75，高于prompt-derived批次(0.55-0.65)因直接观察画面。",
+    "近重复帧处理：14张原图中识别6张近重复/同图变体，选8张视觉差异最大的作为独立样本。冗余帧列表见redundant_frames_note。",
+    "所有hex颜色值为视觉估算值(estimated from visual analysis)，非像素级取色。色温、光强、SSS等参数为反推估计。",
+    "全部样本为9:16竖版(1080×1920)，符合抖音图文竖版规格。camera.motion全部static，因均为artwork静帧。",
+    "作者粉丝量小(29粉/249赞)但p值效果独特且分类清晰，在CAS库中具有技术参考价值而非美学趋势价值。",
+    "p值效果分类(散景/虹彩/通透感/高反差/波光)为从画面反推的归纳分类，非作者本人命名。"
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "video_id": "lighting-pvalue_s07",
+  "video_title": "银杏金翼·逆光群像 / Ginkgo Golden Wings Backlit Trio",
+  "duration_seconds": null,
+  "resolution": {"width": 1080, "height": 1920},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline cinematic autumn ginkgo grove group portrait, golden backlight with translucent wings",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.2,
+    "color_grading": {
+      "lift": "#2A3A2A",
+      "gamma": "#8A7A3A",
+      "gain": "#FFE8A0",
+      "contrast": 1.2,
+      "saturation": 1.15,
+      "temperature_k": 5200
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "strong golden backlight through ginkgo leaves",
+      "elevation_deg": 35,
+      "azimuth_deg": 180,
+      "intensity": 3.5,
+      "color_temp_k": 5000,
+      "color": "#FFD700"
+    },
+    "fill_ratio": 0.3,
+    "ambient_type": "warm golden autumn ambient",
+    "ambient_intensity": 0.5,
+    "ibl_intensity": 0.6
+  },
+  "shadows": {
+    "type": "soft dappled leaf shadows",
+    "map_resolution": 2048,
+    "bias": 0.002,
+    "radius": 4.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "warm autumn air haze",
+      "density": 0.03,
+      "near": 3.0,
+      "far": 25.0,
+      "color": "#F0E0B0",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": true,
+      "technique": "light shafts through ginkgo canopy",
+      "light_elevation_deg": 35,
+      "density": 0.15,
+      "weight": 0.3,
+      "decay": 0.8,
+      "exposure": 0.5,
+      "medium": "warm_haze",
+      "phase_function": "henyey_greenstein",
+      "color": "#FFD700"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.65,
+      "radius": 7.0,
+      "threshold": 0.65,
+      "smooth_width": 0.3,
+      "tint": "#FFD700"
+    },
+    "ao": {
+      "type": "SSAO subtle",
+      "intensity": 0.4,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 1,
+      "max_roughness": 0.3
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "translucent_gold_silk_wings",
+      "brdf": "GGX",
+      "base_color": "#DAA520",
+      "metallic": 0.1,
+      "roughness": 0.3,
+      "clearcoat": 0.0,
+      "sheen": 0.8,
+      "sss": 0.3,
+      "transmission": 0.4,
+      "ior": 1.45
+    },
+    {
+      "name": "ginkgo_leaf_gold_translucent",
+      "brdf": "GGX",
+      "base_color": "#B8860B",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.3,
+      "sheen": 0.2,
+      "sss": 0.4,
+      "transmission": 0.2,
+      "ior": 1.4
+    },
+    {
+      "name": "white_hanfu_silk",
+      "brdf": "GGX",
+      "base_color": "#FFFAFA",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.0,
+      "sheen": 0.6,
+      "sss": 0.15,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "water_reflection_surface",
+      "brdf": "GGX",
+      "base_color": "#4A7C8C",
+      "metallic": 0.0,
+      "roughness": 0.08,
+      "clearcoat": 1.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.6,
+      "ior": 1.33
+    },
+    {
+      "name": "skin_warm_backlit",
+      "brdf": "GGX",
+      "base_color": "#F0C8A8",
+      "metallic": 0.0,
+      "roughness": 0.45,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.55,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "type": "reflective pond surface",
+    "color": "#4A7C8C",
+    "roughness": 0.08,
+    "caustics": false,
+    "caustics_intensity": 0.0,
+    "reflection_strength": 0.8,
+    "transparency": 0.3
+  },
+  "particles": [
+    {
+      "type": "falling_ginkgo_leaves",
+      "density": 0.3,
+      "size": 0.05,
+      "color": "#DAA520",
+      "motion": "gentle_fall"
+    },
+    {
+      "type": "golden_bokeh_spots",
+      "density": 0.4,
+      "size": 0.06,
+      "color": "#FFD700",
+      "motion": "static_dof_blur"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "wide_group_centered",
+      "horizon_position": 0.5,
+      "depth_layers": 4,
+      "symmetry_axis": "vertical",
+      "negative_space_ratio": 0.2
+    },
+    "projection": "perspective",
+    "fov_deg": 60,
+    "focal_length_mm": 50,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 8,
+      "jingying": 8,
+      "chuanyi": 8
+    },
+    "void_ratio": 0.2,
+    "solid_void_ratio": 4.0,
+    "ink_levels": 5,
+    "ink_contrast": 0.75
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "GodRaysPass", "Reflector"], "notes": "Warm golden god rays through ginkgo canopy; reflective water plane; translucent silk wings SSS"},
+    "webgl": {"shaders": ["god_rays_godray", "silk_wing_sss", "water_reflection_plane"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.7,
+    "source": "frame-analyzed",
+    "analysis_type": "artwork-visual-analysis",
+    "notes": "p值参数代码未在画面中获取，本批为p值效果视觉反推分析。本帧覆盖暖金光晕（god rays + bloom）、金色逆光轮廓、水面倒影波光三类p值效果。"
+  }
+}

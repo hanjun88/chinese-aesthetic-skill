@@ -1,0 +1,243 @@
+{
+  "video_id": "7692139525292365157_p04",
+  "video_title": "雨林女祭司 / Tropical Rainforest Priestess",
+  "duration_seconds": null,
+  "resolution": {
+    "width": 1080,
+    "height": 1620
+  },
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing rainforest ritual cinematic still with film grain",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#1F4A3A",
+      "gamma": "#5A7A6A",
+      "gain": "#E8D8B8",
+      "contrast": 1.15,
+      "saturation": 0.9,
+      "temperature_k": 3200
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "warm side-back light filtering through rainforest canopy mist",
+      "elevation_deg": 35,
+      "azimuth_deg": 240,
+      "intensity": 2.0,
+      "color_temp_k": 3000,
+      "color": "#FFD090"
+    },
+    "fill_ratio": 0.3,
+    "ambient_type": "hemispheric sky ambient",
+    "ambient_intensity": 0.5,
+    "ibl_intensity": 0.6
+  },
+  "shadows": {
+    "type": "dappled soft shadow through canopy",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 3.5
+  },
+  "volumetric": {
+    "fog": {
+      "type": "humid rainforest mist",
+      "density": 0.1,
+      "near": 5.0,
+      "far": 60.0,
+      "color": "#8AA89A",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.15,
+      "radius": 3.0,
+      "threshold": 0.8,
+      "smooth_width": 0.5,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.6,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "peacock_blue_textile",
+      "brdf": "GGX",
+      "base_color": "#2A5A7A",
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "clearcoat": 0.0,
+      "sheen": 0.4,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "emerald_green_layer",
+      "brdf": "GGX",
+      "base_color": "#1F4A3A",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "antique_gold_geometric_crown",
+      "brdf": "GGX",
+      "base_color": "#B8860B",
+      "metallic": 0.85,
+      "roughness": 0.3,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "coral_orange_translucent_drape",
+      "brdf": "GGX",
+      "base_color": "#E07850",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.0,
+      "sheen": 0.4,
+      "sss": 0.0,
+      "transmission": 0.35,
+      "ior": 1.45
+    },
+    {
+      "name": "peacock_feathers",
+      "brdf": "GGX",
+      "base_color": "#2A4A5A",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.5,
+      "sheen": 0.6,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "shell_and_bead_strings",
+      "brdf": "GGX",
+      "base_color": "#D8C8A8",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "clearcoat": 0.3,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "tan_ritual_skin",
+      "brdf": "GGX",
+      "base_color": "#C89868",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.4,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [
+    {
+      "type": "humid_mist",
+      "density": 0.3,
+      "size": 0.02,
+      "color": "#B8D0C0",
+      "motion": "slow_drift"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "side_back_three_quarter",
+      "horizon_position": 0.4,
+      "depth_layers": 4,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.15
+    },
+    "projection": "perspective",
+    "fov_deg": 50,
+    "focal_length_mm": 50,
+    "aspect_ratio": "2:3",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 6,
+      "yingwu": 8,
+      "suilei": 8,
+      "jingying": 8,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.15,
+    "solid_void_ratio": 5.67,
+    "ink_levels": 4,
+    "ink_contrast": 0.8
+  },
+  "library_mapping": {
+    "threejs": {
+      "effects": [
+        "FilmPass",
+        "BloomPass"
+      ],
+      "notes": "Canopy dappled light; foreground coral drape occlusion for depth"
+    },
+    "webgl": {
+      "shaders": [
+        "film_grain",
+        "mist_particle",
+        "feather_sheen"
+      ]
+    }
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.6,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis",
+    "notes": "Tropical palette explicit (peacock blue/emerald/gold/coral). Side-back three-quarter view explicit. chaos=8."
+  }
+}

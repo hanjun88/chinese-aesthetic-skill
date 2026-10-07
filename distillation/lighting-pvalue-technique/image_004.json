@@ -1,0 +1,204 @@
+{
+  "video_id": "lighting-pvalue_s05",
+  "video_title": "荷塘波光·晴天逆光 / Lotus Pond Sunlight Caustics",
+  "duration_seconds": null,
+  "resolution": {"width": 1080, "height": 1920},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline cinematic lotus pond environmental portrait, bright daylight with water caustics",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.5,
+    "color_grading": {
+      "lift": "#0A3A2A",
+      "gamma": "#3A8A5C",
+      "gain": "#FFF0D0",
+      "contrast": 1.1,
+      "saturation": 1.1,
+      "temperature_k": 5600
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "bright sunny backlight from above",
+      "elevation_deg": 60,
+      "azimuth_deg": 180,
+      "intensity": 4.0,
+      "color_temp_k": 5600,
+      "color": "#FFE4B5"
+    },
+    "fill_ratio": 0.4,
+    "ambient_type": "bright sky and green foliage bounce",
+    "ambient_intensity": 0.7,
+    "ibl_intensity": 0.8
+  },
+  "shadows": {
+    "type": "soft natural daylight shadow",
+    "map_resolution": 2048,
+    "bias": 0.002,
+    "radius": 3.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "aerial perspective over distant bridge",
+      "density": 0.04,
+      "near": 5.0,
+      "far": 30.0,
+      "color": "#E0F0E0",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.4,
+      "radius": 5.0,
+      "threshold": 0.8,
+      "smooth_width": 0.2,
+      "tint": "#FFE4B5"
+    },
+    "ao": {
+      "type": "SSAO natural",
+      "intensity": 0.5,
+      "radius": 0.6
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 2,
+      "max_roughness": 0.2
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "white_lotus_petal_translucent",
+      "brdf": "GGX",
+      "base_color": "#FFF8DC",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.2,
+      "sheen": 0.5,
+      "sss": 0.4,
+      "transmission": 0.3,
+      "ior": 1.4
+    },
+    {
+      "name": "lotus_leaf_waxy_green",
+      "brdf": "GGX",
+      "base_color": "#3A8A5C",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.7,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "white_silk_hanfu",
+      "brdf": "GGX",
+      "base_color": "#FFF8DC",
+      "metallic": 0.0,
+      "roughness": 0.45,
+      "clearcoat": 0.0,
+      "sheen": 0.65,
+      "sss": 0.2,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "green_hair_ornament_jade",
+      "brdf": "GGX",
+      "base_color": "#2D7A5C",
+      "metallic": 0.0,
+      "roughness": 0.2,
+      "clearcoat": 0.8,
+      "sheen": 0.0,
+      "sss": 0.3,
+      "transmission": 0.4,
+      "ior": 1.5
+    },
+    {
+      "name": "natural_skin",
+      "brdf": "GGX",
+      "base_color": "#F0D0B8",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.5,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "type": "lotus pond surface",
+    "color": "#3A8A6C",
+    "roughness": 0.1,
+    "caustics": true,
+    "caustics_intensity": 0.8,
+    "reflection_strength": 0.7,
+    "transparency": 0.4
+  },
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "environmental_portrait_center",
+      "horizon_position": 0.45,
+      "depth_layers": 4,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.25
+    },
+    "projection": "perspective",
+    "fov_deg": 65,
+    "focal_length_mm": 35,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 9,
+      "jingying": 7,
+      "chuanyi": 8
+    },
+    "void_ratio": 0.25,
+    "solid_void_ratio": 3.0,
+    "ink_levels": 5,
+    "ink_contrast": 0.6
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass mild", "SSRP"], "notes": "Bright natural daylight; water caustics on pond surface; lotus petal SSS translucency; aerial perspective to distant bridge"},
+    "webgl": {"shaders": ["water_caustics", "lotus_petal_sss", "sunlight_bloom"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.7,
+    "source": "frame-analyzed",
+    "analysis_type": "artwork-visual-analysis",
+    "notes": "p值参数代码未在画面中获取，本批为p值效果视觉反推分析。本帧覆盖水面波光（caustics）、自然逆光通透感两类p值效果。"
+  }
+}

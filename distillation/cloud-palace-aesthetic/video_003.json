@@ -1,0 +1,229 @@
+{
+  "video_id": "douyin_7647841437068823842_p03",
+  "video_title": "九天仙阙 / Nine Heavens Celestial Gate",
+  "duration_seconds": 49.9,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": 24,
+  "rendering": {
+    "render_path": "AI-generated xianxia CG celestial palace, gilt and moon-white palette with azure sky, central-axis symmetrical grand architecture, day-to-dusk mixed lighting",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#3A5A5A",
+      "gamma": "#8AB8D8",
+      "gain": "#F0EDE5",
+      "contrast": 0.56,
+      "saturation": 0.48,
+      "temperature_k": 5800
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "overhead sky light with backlit golden cloud gaps",
+      "elevation_deg": 65,
+      "azimuth_deg": 0,
+      "intensity": 1.5,
+      "color_temp_k": 5800,
+      "color": "#F5EDE0"
+    },
+    "fill_ratio": 0.45,
+    "ambient_type": "cloud-scattered hemispheric ambient",
+    "ambient_intensity": 0.55,
+    "ibl_intensity": 0.8
+  },
+  "shadows": {
+    "type": "soft directional shadow, palace eaves cast on stone plaza",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 2.5
+  },
+  "volumetric": {
+    "fog": {
+      "type": "volumetric cloud sea around floating palaces",
+      "density": 0.12,
+      "near": 3.0,
+      "far": 250.0,
+      "color": "#8AB8D8",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": true,
+      "technique": "backlit light shafts through palace archways and cloud vortex",
+      "light_elevation_deg": 30,
+      "density": 0.06,
+      "weight": 0.35,
+      "decay": 0.65,
+      "exposure": 0.35,
+      "medium": "cloud_mist",
+      "phase_function": "henyey_greenstein",
+      "color": "#FFF0D0"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.3,
+      "radius": 0.65,
+      "threshold": 0.78,
+      "smooth_width": 0.2,
+      "tint": "#FFE8B8"
+    },
+    "ao": {
+      "type": "subtle SSAO",
+      "intensity": 0.4,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 1,
+      "max_roughness": 0.1
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 0.2
+    }
+  },
+  "materials": [
+    {
+      "name": "gilt_wood_temple_eave",
+      "brdf": "GGX",
+      "base_color": "#D4A857",
+      "metallic": 0.6,
+      "roughness": 0.35,
+      "clearcoat": 0.4,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "moon_white_silk_embroidered",
+      "brdf": "GGX",
+      "base_color": "#F0EDE5",
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "clearcoat": 0.0,
+      "sheen": 0.5,
+      "sss": 0.15,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "blue_green_glazed_tile",
+      "brdf": "GGX",
+      "base_color": "#2A7A6B",
+      "metallic": 0.3,
+      "roughness": 0.25,
+      "clearcoat": 0.6,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "red_lacquer_pillar",
+      "brdf": "GGX",
+      "base_color": "#B83A2A",
+      "metallic": 0.0,
+      "roughness": 0.25,
+      "clearcoat": 0.5,
+      "sheen": 0.1,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "white_jade_bridge_railing",
+      "brdf": "GGX",
+      "base_color": "#E8E0D0",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "clearcoat": 0.3,
+      "sheen": 0.0,
+      "sss": 0.15,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "cloud_vortex_gas",
+      "brdf": "GGX",
+      "base_color": "#8AC8D8",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.8,
+      "ior": 1.0
+    }
+  ],
+  "water": {
+    "type": "mirror lake with palace reflections",
+    "color": "#5AB8C8",
+    "roughness": 0.05,
+    "reflection_strength": 0.9,
+    "ripple_density": 0.05
+  },
+  "particles": [
+    {
+      "type": "golden_light_particles",
+      "density": 0.2,
+      "size": 0.015,
+      "color": "#E8C87A",
+      "motion": "gentle_rise"
+    },
+    {
+      "type": "pink_petal_fall",
+      "density": 0.15,
+      "size": 0.03,
+      "color": "#E8A8B8",
+      "motion": "slow_fall"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "central_axis_one_point_perspective",
+      "horizon_position": 0.5,
+      "depth_layers": 5,
+      "symmetry_axis": "vertical_center",
+      "negative_space_ratio": 0.3
+    },
+    "projection": "perspective",
+    "fov_deg": 60,
+    "focal_length_mm": 28,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "dolly_in",
+      "speed": 0.25,
+      "easing": "ease_in_out",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 7,
+      "gufa": 8,
+      "yingwu": 8,
+      "suilei": 8,
+      "jingying": 9,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.3,
+    "solid_void_ratio": 2.33,
+    "ink_levels": 5,
+    "ink_contrast": 0.56
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "GodRaysPass", "Reflector"], "notes": "7/17 frames strict central-axis one-point perspective (frame_002/006/007/008/010/012/013). Dolly in along palace causeway (8 frames dominant). GodRaysPass for frame_011 jesus light, frame_007 cloud vortex, frame_013 archway backlight. Reflector for mirror lake. First 13 frames epic wide, last 4 frames shift to portrait close-up."},
+    "webgl": {"shaders": ["cloud_vortex_rotor", "gilt_metal_brdf", "dragon_cloud_form"]}
+  },
+  "keyframes_analyzed": 17,
+  "confidence": {
+    "overall": 0.85,
+    "source": "frame-analyzed",
+    "analysis_type": "keyframe-visual-analysis",
+    "notes": "17 keyframes analyzed from 49.9s video. FACT: Caption promises '分享仙侠类风格提示词' (sharing prompts) but ZERO prompt text overlays found in all 17 frames — only bottom watermark 'Aurora MJ | LibTV'. Prompts likely delivered via comments/profile. resolution=1920x1080 content resolution. fps=24 assumed. Color temp range 4800K-6500K (mixed day/dusk). Colors visual estimate."
+  }
+}

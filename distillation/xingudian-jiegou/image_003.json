@@ -1,0 +1,243 @@
+{
+  "video_id": "7692139525292365157_p03",
+  "video_title": "沙漠公主 / Desert Princess",
+  "duration_seconds": null,
+  "resolution": {
+    "width": 1080,
+    "height": 1620
+  },
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing golden-hour desert cinematic still with film grain",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#3A2818",
+      "gamma": "#8B6A3A",
+      "gain": "#FFD890",
+      "contrast": 1.15,
+      "saturation": 0.85,
+      "temperature_k": 2900
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "low-angle golden-hour backlight from desert sunset",
+      "elevation_deg": 12,
+      "azimuth_deg": 280,
+      "intensity": 3.0,
+      "color_temp_k": 2800,
+      "color": "#FFC878"
+    },
+    "fill_ratio": 0.2,
+    "ambient_type": "hemispheric sky ambient",
+    "ambient_intensity": 0.3,
+    "ibl_intensity": 0.7
+  },
+  "shadows": {
+    "type": "long soft shadow from low sun",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 4.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "golden storm dust haze over dunes",
+      "density": 0.06,
+      "near": 8.0,
+      "far": 150.0,
+      "color": "#D4A850",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.2,
+      "radius": 3.0,
+      "threshold": 0.8,
+      "smooth_width": 0.5,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.5,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "sand_gold_draped_veil",
+      "brdf": "GGX",
+      "base_color": "#D4A850",
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "clearcoat": 0.0,
+      "sheen": 0.4,
+      "sss": 0.0,
+      "transmission": 0.25,
+      "ior": 1.45
+    },
+    {
+      "name": "ochre_red_brocade",
+      "brdf": "GGX",
+      "base_color": "#8B3A2A",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.35,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "amber_gemstone",
+      "brdf": "GGX",
+      "base_color": "#C87830",
+      "metallic": 0.0,
+      "roughness": 0.15,
+      "clearcoat": 1.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.4,
+      "ior": 1.45
+    },
+    {
+      "name": "gold_chain_and_tassels",
+      "brdf": "GGX",
+      "base_color": "#B8860B",
+      "metallic": 0.9,
+      "roughness": 0.25,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "honey_skin",
+      "brdf": "GGX",
+      "base_color": "#D4A070",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.4,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "sandstone_columns",
+      "brdf": "GGX",
+      "base_color": "#B89868",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "deep_brown_hair",
+      "brdf": "GGX",
+      "base_color": "#3A2818",
+      "metallic": 0.0,
+      "roughness": 0.65,
+      "clearcoat": 0.0,
+      "sheen": 0.2,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [
+    {
+      "type": "sand_dust",
+      "density": 0.3,
+      "size": 0.01,
+      "color": "#D4A850",
+      "motion": "wind_lift"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "low_angle_oblique_vertical",
+      "horizon_position": 0.4,
+      "depth_layers": 4,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.2
+    },
+    "projection": "perspective",
+    "fov_deg": 50,
+    "focal_length_mm": 50,
+    "aspect_ratio": "2:3",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 6,
+      "yingwu": 8,
+      "suilei": 8,
+      "jingying": 8,
+      "chuanyi": 6
+    },
+    "void_ratio": 0.2,
+    "solid_void_ratio": 4.0,
+    "ink_levels": 4,
+    "ink_contrast": 0.78
+  },
+  "library_mapping": {
+    "threejs": {
+      "effects": [
+        "FilmPass",
+        "BloomPass"
+      ],
+      "notes": "Golden hour rim light; sand particle wind system"
+    },
+    "webgl": {
+      "shaders": [
+        "film_grain",
+        "sand_dust_vertex",
+        "golden_hour_rim"
+      ]
+    }
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.6,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis",
+    "notes": "Desert sunset palette explicit (sand gold/ochre red/amber). Low-angle oblique view explicit. 2:3 aspect explicit."
+  }
+}

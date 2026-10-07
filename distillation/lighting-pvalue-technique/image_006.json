@@ -1,0 +1,219 @@
+{
+  "video_id": "lighting-pvalue_s09",
+  "video_title": "粉荷逆光·高反差群像 / Pink Lotus High-Contrast Backlit Group",
+  "duration_seconds": null,
+  "resolution": {"width": 1080, "height": 1920},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline cinematic giant lotus pond group portrait, strong golden backlight high contrast",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#1A2A3A",
+      "gamma": "#3A7C5C",
+      "gain": "#FFD700",
+      "contrast": 1.35,
+      "saturation": 1.1,
+      "temperature_k": 5300
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "strong golden backlight from upper right",
+      "elevation_deg": 50,
+      "azimuth_deg": 45,
+      "intensity": 4.0,
+      "color_temp_k": 5200,
+      "color": "#FFD700"
+    },
+    "fill_ratio": 0.2,
+    "ambient_type": "cool blue-grey sky ambient",
+    "ambient_intensity": 0.4,
+    "ibl_intensity": 0.5
+  },
+  "shadows": {
+    "type": "hard-ish directional shadow, high contrast",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 2.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "light pond mist",
+      "density": 0.02,
+      "near": 3.0,
+      "far": 20.0,
+      "color": "#C8D8E8",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.7,
+      "radius": 8.0,
+      "threshold": 0.65,
+      "smooth_width": 0.3,
+      "tint": "#FFD700"
+    },
+    "ao": {
+      "type": "SSAO",
+      "intensity": 0.5,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 1,
+      "max_roughness": 0.3
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "giant_pink_lotus_petal",
+      "brdf": "GGX",
+      "base_color": "#FFB6C1",
+      "metallic": 0.0,
+      "roughness": 0.45,
+      "clearcoat": 0.2,
+      "sheen": 0.6,
+      "sss": 0.5,
+      "transmission": 0.35,
+      "ior": 1.4
+    },
+    {
+      "name": "green_lotus_leaf",
+      "brdf": "GGX",
+      "base_color": "#3A7C5C",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "clearcoat": 0.6,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "white_pink_hanfu_silk",
+      "brdf": "GGX",
+      "base_color": "#FFE4E8",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.0,
+      "sheen": 0.65,
+      "sss": 0.2,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "stone_bridge_ancient",
+      "brdf": "GGX",
+      "base_color": "#8A8A7A",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "skin_backlit_rim",
+      "brdf": "GGX",
+      "base_color": "#F0C8A8",
+      "metallic": 0.0,
+      "roughness": 0.45,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.5,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "type": "lotus pond surface",
+    "color": "#3A6C5C",
+    "roughness": 0.12,
+    "caustics": true,
+    "caustics_intensity": 0.5,
+    "reflection_strength": 0.6,
+    "transparency": 0.4
+  },
+  "particles": [
+    {
+      "type": "falling_petal_confetti",
+      "density": 0.4,
+      "size": 0.03,
+      "color": "#FFB6C1",
+      "motion": "gentle_fall"
+    },
+    {
+      "type": "golden_bokeh_flares",
+      "density": 0.5,
+      "size": 0.07,
+      "color": "#FFD700",
+      "motion": "static_dof_blur"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "foreground_figure_depth",
+      "horizon_position": 0.4,
+      "depth_layers": 4,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.15
+    },
+    "projection": "perspective",
+    "fov_deg": 55,
+    "focal_length_mm": 60,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 9,
+      "jingying": 7,
+      "chuanyi": 8
+    },
+    "void_ratio": 0.15,
+    "solid_void_ratio": 5.67,
+    "ink_levels": 6,
+    "ink_contrast": 0.82
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass strong", "DOFBackground"], "notes": "High-contrast golden backlight; falling petal particles with DOF bokeh; pink lotus petal SSS translucency"},
+    "webgl": {"shaders": ["petal_fall_physics", "lotus_petal_sss", "gold_backlight_rim"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.72,
+    "source": "frame-analyzed",
+    "analysis_type": "artwork-visual-analysis",
+    "notes": "p值参数代码未在画面中获取，本批为p值效果视觉反推分析。本帧覆盖高反差逆光、金色光斑散景、花瓣透光三类p值效果。slide_15为同图重复。"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "batch_id": "zhangyimou-red-black",
+  "batch_title": "张艺谋红与黑色彩叙事",
+  "source": "抖音图文笔记 7685783230528289531",
+  "author": "马克兔Mactools",
+  "publish_date": "2026-09-15",
+  "sample_count": 7,
+  "sample_type": "image_carousel_prompts",
+  "analysis_method": "prompt-derived",
+  "wufang_zhengse_distribution": {
+    "qing": 0.05,
+    "chi": 0.18,
+    "huang": 0.02,
+    "hei": 0.42,
+    "bai": 0.33,
+    "_note": "∑≈1.00. 从各image_NNN.json的materials[].base_color/water/lighting.key_light.color提取主色hex后映射。P5无红色，赤占比偏低。黑(#1A1A1A~#2C2C2C)为主导底色，白(#E8E8F0~#F5F5F5)次之，赤(#C0392B~#E74C3C)为叙事锚点，青/黄几乎缺席。"
+  },
+  "color_grading": {
+    "contrast": {"mean": 1.09, "median": 1.1, "range": [1.05, 1.15], "n": 7},
+    "saturation": {"mean": 0.8, "median": 0.8, "range": [0.6, 0.9], "n": 7},
+    "temperature_k": {"mean": 5671, "median": 6000, "range": [3200, 7200], "n": 7, "outlier_removed_mean": 6083, "outlier_note": "P2格栅红光=3200K为暖光离群（次低P6=4000K），剔除后mean=6083K"}
+  },
+  "lighting": {
+    "key_light_elevation_deg": {"mean": 41.4, "median": 45, "range": [10, 70], "n": 7},
+    "key_light_intensity": {"mean": 1.56, "median": 1.5, "range": [0.9, 3.0], "n": 7, "outlier_removed_mean": 1.32, "outlier_note": "P1硬日光=3.0为强度离群（次高1.5），剔除后mean=1.32"},
+    "fill_ratio": {"mean": 0.43, "median": 0.5, "range": [0.15, 0.6], "n": 7}
+  },
+  "camera": {
+    "fov_deg": {"mean": 55.4, "median": 55, "range": [38, 90], "n": 7, "outlier_removed_mean": 49.7, "outlier_note": "P1低位广角=90为离群（次高P7=60），剔除后mean=49.7"},
+    "focal_length_mm": {"mean": 54.1, "median": 40, "range": [24, 100], "n": 7},
+    "depth_layers": {"mean": 3.43, "median": 4, "range": [2, 4], "n": 7},
+    "negative_space_ratio": {"mean": 0.3, "median": 0.35, "range": [0.1, 0.45], "n": 7}
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": {"mean": 7.57, "median": 8, "range": [7, 8], "n": 7},
+      "gufa": {"mean": 6.71, "median": 7, "range": [6, 8], "n": 7},
+      "yingwu": {"mean": 8.14, "median": 8, "range": [8, 9], "n": 7},
+      "suilei": {"mean": 7.57, "median": 8, "range": [5, 9], "n": 7},
+      "jingying": {"mean": 8.29, "median": 8, "range": [7, 9], "n": 7},
+      "chuanyi": {"mean": 6.86, "median": 7, "range": [6, 7], "n": 7}
+    }
+  },
+  "red_function_distribution": {
+    "prop": {"count": 2, "samples": ["image_001", "image_003"]},
+    "light_source": {"count": 2, "samples": ["image_002", "image_006"]},
+    "figure": {"count": 2, "samples": ["image_004", "image_007"]},
+    "none": {"count": 1, "samples": ["image_005"]}
+  },
+  "red_area_percent": {
+    "mean": 7.0,
+    "median": 5.0,
+    "range": [2.5, 17.5],
+    "n": 6,
+    "_note": "排除无红色的image_005。数值为INTERPRETATION级估算：P1红绸15-20%、P2格栅光10-15%、P3红伞3-5%、P4暗红披风3-5%、P6灯笼2-3%、P7红衣2-3%。"
+  },
+  "figure_ratio_percent": {
+    "mean": 4.0,
+    "median": 4.0,
+    "range": [3, 5],
+    "n": 4,
+    "_note": "仅大景组P3/P4/P6/P7有可辨人物占比。全部≤5%，遵守配文规则'大景人物5%-10%或更小，先让环境说话'。"
+  },
+  "composition_proposition": {
+    "diagonal": 1,
+    "geometric_order_near_center": 1,
+    "scale_contrast": 2,
+    "profile_close_up": 1,
+    "compression_silhouette": 1,
+    "vertical_reflection": 1
+  },
+  "negative_prompt_frequency": {
+    "text_logos_watermark": 7,
+    "fantasy_CG_game": 6,
+    "heroic_pose_poster": 5,
+    "glossy_beauty_HDR": 4,
+    "giant_moon_extra_light": 3
+  },
+  "DATA_QUALITY_NOTE": [
+    "本批次为prompt-derived分析，所有数值为从英文提示词文本推断的INTERPRETATION级数据，非帧分析直采。",
+    "五方正色从各image_NNN.json的materials[].base_color/water/lighting.key_light.color提取hex后映射，hex字符串不参与数值聚合。",
+    "P5(image_005)无红色，是红黑体系对照组；红色面积统计n=6（排除P5），色彩维度n=7。",
+    "duration_seconds/fps为null（图文素材），camera.motion全部static；仅P1有motion_blur(前景红绸运动模糊)。",
+    "离群值检测：P2 temperature_k=3200K为暖光离群（次低P6=4000K），剔除后mean=6083K；P1 key_light_intensity=3.0为强度离群（次高1.5），剔除后mean=1.32；P1 fov=90为广角离群（次高P7=60），剔除后mean=49.7。",
+    "god_rays在7组中全部enabled=false（提示词均未提及丁达尔/体积光；P2格栅投影是面部光斑，非god_rays）。"
+  ]
+}

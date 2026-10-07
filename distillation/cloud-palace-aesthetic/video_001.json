@@ -1,0 +1,229 @@
+{
+  "video_id": "douyin_7677065384087850281_p01",
+  "video_title": "何为意境 / What is Artistic Conception",
+  "duration_seconds": 29.6,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": 24,
+  "rendering": {
+    "render_path": "AI-generated cinematic landscape render, qinglv shanshui (blue-green landscape) aesthetic, soft diffused daylight with misty aerial perspective",
+    "antialiasing": "TAA",
+    "tone_mapping": "filmic soft",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#2D4A3E",
+      "gamma": "#7BA88A",
+      "gain": "#F0F5EE",
+      "contrast": 0.58,
+      "saturation": 0.48,
+      "temperature_k": 6500
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "diffused sky light through mist, soft overcast",
+      "elevation_deg": 60,
+      "azimuth_deg": 0,
+      "intensity": 1.2,
+      "color_temp_k": 6500,
+      "color": "#E8EDE8"
+    },
+    "fill_ratio": 0.6,
+    "ambient_type": "misty hemispheric sky ambient",
+    "ambient_intensity": 0.6,
+    "ibl_intensity": 0.7
+  },
+  "shadows": {
+    "type": "soft diffused shadow, nearly invisible in mist",
+    "map_resolution": 1024,
+    "bias": 0.002,
+    "radius": 4.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "aerial perspective mist over layered mountains and river",
+      "density": 0.08,
+      "near": 5.0,
+      "far": 200.0,
+      "color": "#B8D4E3",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": true,
+      "technique": "soft volumetric light shafts",
+      "light_elevation_deg": 15,
+      "density": 0.05,
+      "weight": 0.3,
+      "decay": 0.6,
+      "exposure": 0.3,
+      "medium": "mist",
+      "phase_function": "henyey_greenstein",
+      "color": "#F0F0E8"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.25,
+      "radius": 0.6,
+      "threshold": 0.8,
+      "smooth_width": 0.2,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "subtle SSAO",
+      "intensity": 0.3,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 1,
+      "max_roughness": 0.1
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 0.15
+    }
+  },
+  "materials": [
+    {
+      "name": "bamboo_forest_matte",
+      "brdf": "GGX",
+      "base_color": "#3A6B4F",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "mirror_lake_water",
+      "brdf": "GGX",
+      "base_color": "#A8C8D8",
+      "metallic": 0.0,
+      "roughness": 0.05,
+      "clearcoat": 1.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.3,
+      "ior": 1.33
+    },
+    {
+      "name": "white_silk_robes_hermit",
+      "brdf": "GGX",
+      "base_color": "#F0F0E8",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.5,
+      "sss": 0.15,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "rock_cliff_rough",
+      "brdf": "GGX",
+      "base_color": "#6B5B4B",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "cherry_blossom_petal",
+      "brdf": "GGX",
+      "base_color": "#E8C8D8",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.3,
+      "transmission": 0.1,
+      "ior": 1.4
+    },
+    {
+      "name": "red_paper_lantern",
+      "brdf": "GGX",
+      "base_color": "#E85D3D",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "clearcoat": 0.0,
+      "sheen": 0.2,
+      "sss": 0.4,
+      "transmission": 0.3,
+      "ior": 1.4
+    }
+  ],
+  "water": {
+    "type": "calm mirror river and lake",
+    "color": "#A8C8D8",
+    "roughness": 0.05,
+    "reflection_strength": 0.9,
+    "ripple_density": 0.1
+  },
+  "particles": [
+    {
+      "type": "white_light_dots_firefly",
+      "density": 0.2,
+      "size": 0.02,
+      "color": "#FFFFFF",
+      "motion": "gentle_drift"
+    },
+    {
+      "type": "golden_light_particles_night",
+      "density": 0.15,
+      "size": 0.015,
+      "color": "#E8C87A",
+      "motion": "slow_rise"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "rule_of_thirds_horizontal_extension",
+      "horizon_position": 0.33,
+      "depth_layers": 4,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.38
+    },
+    "projection": "perspective",
+    "fov_deg": 50,
+    "focal_length_mm": 35,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "dolly_in",
+      "speed": 0.25,
+      "easing": "ease_in_out",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 9,
+      "jingying": 9,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.38,
+    "solid_void_ratio": 1.63,
+    "ink_levels": 6,
+    "ink_contrast": 0.58
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["SAOPass", "BloomPass"], "notes": "BloomPass for white particle halos and lantern glow; SSR via Reflector for mirror lake; fog = FogExp2 for aerial perspective"},
+    "webgl": {"shaders": ["mist_volume", "water_mirror", "petal_vertex_sway"]}
+  },
+  "keyframes_analyzed": 10,
+  "confidence": {
+    "overall": 0.85,
+    "source": "frame-analyzed",
+    "analysis_type": "keyframe-visual-analysis",
+    "notes": "10 keyframes analyzed from 29.6s video. All visual parameters from direct frame observation. resolution=1920x1080 is CONTENT resolution (横版山水场景), not the Douyin vertical 1080x1920 container. fps=24 assumed (not extractable from frame sample). Frame_007 night starry sky is a 1-frame color temperature shift to 4500K warm-cold contrast. Colors are visual estimation (hex)."
+  }
+}

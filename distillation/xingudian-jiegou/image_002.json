@@ -1,0 +1,233 @@
+{
+  "video_id": "7692139525292365157_p02",
+  "video_title": "黑红礼服女 / Black Ivory Red Ceremonial Woman",
+  "duration_seconds": null,
+  "resolution": {
+    "width": 1080,
+    "height": 1620
+  },
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing museum-display cinematic still with film grain",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#1A1410",
+      "gamma": "#8A7A60",
+      "gain": "#F0E6D2",
+      "contrast": 1.25,
+      "saturation": 0.85,
+      "temperature_k": 3400
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "warm museum spotlight from front-right with cold white face fill",
+      "elevation_deg": 40,
+      "azimuth_deg": 135,
+      "intensity": 2.5,
+      "color_temp_k": 3200,
+      "color": "#FFE8C8"
+    },
+    "fill_ratio": 0.4,
+    "ambient_type": "hemispheric sky ambient",
+    "ambient_intensity": 0.3,
+    "ibl_intensity": 0.5
+  },
+  "shadows": {
+    "type": "hard-edged museum display shadow",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 1.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "slight studio dust haze",
+      "density": 0.02,
+      "near": 3.0,
+      "far": 20.0,
+      "color": "#8A7A60",
+      "aerial_perspective": false
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": false,
+      "strength": 0.0,
+      "radius": 0.0,
+      "threshold": 1.0,
+      "smooth_width": 0.0,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.7,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "ink_black_brocade_gown",
+      "brdf": "GGX",
+      "base_color": "#1A1410",
+      "metallic": 0.0,
+      "roughness": 0.45,
+      "clearcoat": 0.1,
+      "sheen": 0.4,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "ivory_lace_layer",
+      "brdf": "GGX",
+      "base_color": "#F0E6D2",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.15,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "cinnabar_red_underlayer",
+      "brdf": "GGX",
+      "base_color": "#A02020",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.5,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "antique_gold_jewelry",
+      "brdf": "GGX",
+      "base_color": "#B8860B",
+      "metallic": 0.85,
+      "roughness": 0.3,
+      "clearcoat": 0.2,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "gemstone_ornaments",
+      "brdf": "GGX",
+      "base_color": "#8B2020",
+      "metallic": 0.0,
+      "roughness": 0.15,
+      "clearcoat": 1.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.3,
+      "ior": 1.45
+    },
+    {
+      "name": "translucent_veil",
+      "brdf": "GGX",
+      "base_color": "#E8DCC8",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.1,
+      "transmission": 0.4,
+      "ior": 1.45
+    },
+    {
+      "name": "pale_cold_skin",
+      "brdf": "GGX",
+      "base_color": "#E8D0C8",
+      "metallic": 0.0,
+      "roughness": 0.45,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.45,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "frontal_vertical_centered",
+      "horizon_position": 0.4,
+      "depth_layers": 2,
+      "symmetry_axis": "vertical_axis",
+      "negative_space_ratio": 0.1
+    },
+    "projection": "perspective",
+    "fov_deg": 55,
+    "focal_length_mm": 50,
+    "aspect_ratio": "2:3",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 7,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 7,
+      "jingying": 8,
+      "chuanyi": 6
+    },
+    "void_ratio": 0.1,
+    "solid_void_ratio": 9.0,
+    "ink_levels": 5,
+    "ink_contrast": 0.85
+  },
+  "library_mapping": {
+    "threejs": {
+      "effects": [
+        "FilmPass"
+      ],
+      "notes": "Museum spotlight setup with dual-color temperature key+fill"
+    },
+    "webgl": {
+      "shaders": [
+        "film_grain",
+        "lace_fabric_sss"
+      ]
+    }
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.6,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis",
+    "notes": "Prompt explicitly names black/ivory/deep red palette. Museum-display environment inferred from no outdoor scene description. stylize=150, hand-deform guards present."
+  }
+}

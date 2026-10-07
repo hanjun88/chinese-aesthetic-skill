@@ -1,0 +1,210 @@
+{
+  "video_id": "7691976164189365114_p04",
+  "video_title": "碧伞飞瀑 / Teal Canopy Twin Waterfalls",
+  "duration_seconds": null,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing cinematic still render with atmospheric mist and Song-dynasty blue-green landscape mood",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic cool",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#1A3A2A",
+      "gamma": "#4A90A4",
+      "gain": "#F0F8FF",
+      "contrast": 1.1,
+      "saturation": 0.65,
+      "temperature_k": 7000
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "diffused misty scatter light from waterfall spray",
+      "elevation_deg": 40,
+      "azimuth_deg": 180,
+      "intensity": 1.2,
+      "color_temp_k": 7000,
+      "color": "#F0F8FF"
+    },
+    "fill_ratio": 0.8,
+    "ambient_type": "hemispheric cool sky ambient with green bounce from leaves",
+    "ambient_intensity": 0.7,
+    "ibl_intensity": 0.85
+  },
+  "shadows": {
+    "type": "soft diffused shadow through mist",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 5.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "waterfall mist aerial perspective, layered blue-green depth",
+      "density": 0.08,
+      "near": 5.0,
+      "far": 100.0,
+      "color": "#B0C4DE",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.2,
+      "radius": 2.0,
+      "threshold": 0.85,
+      "smooth_width": 0.15,
+      "tint": "#E0F0FF"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.4,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 2,
+      "max_roughness": 0.15
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 0.35
+    }
+  },
+  "materials": [
+    {
+      "name": "giant_teal_leaf_canopy",
+      "brdf": "GGX",
+      "base_color": "#2D5A4A",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.1,
+      "sheen": 0.3,
+      "sss": 0.15,
+      "transmission": 0.1,
+      "ior": 1.45
+    },
+    {
+      "name": "cascading_white_waterfall",
+      "brdf": "GGX",
+      "base_color": "#F0F8FF",
+      "metallic": 0.0,
+      "roughness": 0.1,
+      "clearcoat": 0.5,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.6,
+      "ior": 1.33
+    },
+    {
+      "name": "calm_central_water_surface",
+      "brdf": "GGX",
+      "base_color": "#4A90A4",
+      "metallic": 0.0,
+      "roughness": 0.08,
+      "clearcoat": 0.8,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.3,
+      "ior": 1.33
+    },
+    {
+      "name": "dark_reef_leaf_mounds",
+      "brdf": "GGX",
+      "base_color": "#1A3A2A",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.05,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "straw_hat_wooden_boat",
+      "brdf": "GGX",
+      "base_color": "#8B7355",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "type": "calm shallow pond with waterfall inflow",
+    "color": "#4A90A4",
+    "roughness": 0.08,
+    "reflection_strength": 0.6,
+    "depth_fog": true
+  },
+  "particles": [
+    {
+      "type": "waterfall_spray_mist",
+      "density": 0.4,
+      "size": 0.05,
+      "color": "#F0F8FF",
+      "motion": "upward_drift"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "symmetrical_vault_frame",
+      "horizon_position": 0.15,
+      "depth_layers": 3,
+      "symmetry_axis": "vertical",
+      "negative_space_ratio": 0.25
+    },
+    "projection": "perspective",
+    "fov_deg": 75,
+    "focal_length_mm": 28,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 8,
+      "yingwu": 8,
+      "suilei": 8,
+      "jingying": 9,
+      "chuanyi": 8
+    },
+    "void_ratio": 0.25,
+    "solid_void_ratio": 3.0,
+    "ink_levels": 5,
+    "ink_contrast": 0.7
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "SSRPass"], "notes": "SSR for water reflection; subtle bloom on waterfall highlights"},
+    "webgl": {"shaders": ["waterfall_vertex_flow", "mist_volume_frag"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.63,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis-with-structured-grid",
+    "notes": "Rich 7-field structured analysis directly maps to schema. Song-dynasty blue-green landscape mood explicitly stated. Figure ratio ~5% from subject position field."
+  }
+}

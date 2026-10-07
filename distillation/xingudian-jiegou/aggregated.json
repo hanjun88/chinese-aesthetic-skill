@@ -1,0 +1,108 @@
+{
+  "batch_id": "xingudian-jiegou",
+  "batch_title": "新古典幻想 + 东方解构主义（异质批次）",
+  "source": "双笔记：抖音图文 7692139525292365157（新古典幻想）+ 7664213328496394938（东方解构主义）",
+  "author": "纸盒子的灵感（05）+ 九州_AIGC（08）",
+  "publish_date": "2026-10-03（05）/ 2026-07-19（08）",
+  "sample_count": 11,
+  "sample_type": "mixed: prompt-derived_role_portraits + caption/frame-analyzed_surreal_landscape",
+  "analysis_method": "mixed: prompt-derived(4) + caption-derived(1) + frame-analyzed(6)",
+  "group_split": {
+    "group_A_role_05": {
+      "members": ["image_001", "image_002", "image_003", "image_004"],
+      "n": 4,
+      "theme": "新古典幻想女性肖像（极繁礼服/头饰/角色主体）",
+      "aspect_ratio": "2:3 (1080x1620)",
+      "confidence_source": "prompt-derived",
+      "color_palette_clusters": ["ice_cold_blue_white", "black_ivory_cinnabar", "sand_gold_ochre_warm", "peacock_emerald_tropical"],
+      "temperature_k": {"mean": 4075, "range": [2900, 6800]},
+      "dominant_materials": ["translucent_organza", "gold_jewelry_chain", "gemstone", "feather", "embroidery_lace"]
+    },
+    "group_B_landscape_08": {
+      "members": ["image_005", "image_006", "image_007", "image_008", "image_009", "image_010", "image_011"],
+      "n": 7,
+      "theme": "东方解构主义超现实山水（玉璧/kintsugi/青铜/瀑布/云海）",
+      "aspect_ratio": "9:16 INFERRED (1080x1920)",
+      "confidence_source": "caption-derived(1) + frame-analyzed(6)",
+      "color_palette_clusters": ["celadon_jade_gold_black", "sunset_orange_bluegray", "olive_gold_brown", "golden_ridge_grayblue", "sand_ochre_cream", "deep_green_gold_vein"],
+      "temperature_k": {"mean": 3557, "range": [2600, 5000]},
+      "dominant_materials": ["celadon_jade_translucent", "kintsugi_gold_crack", "bronze_patina", "mirror_water_reflection", "weathered_sandstone"]
+    }
+  },
+  "wufang_zhengse_distribution": {
+    "qing": 0.28,
+    "chi": 0.13,
+    "huang": 0.22,
+    "hei": 0.18,
+    "bai": 0.19,
+    "_note": "∑=1.00. 从11组materials[].base_color/water/lighting.key_light.color提取主色hex后映射。青(冰蓝/孔雀蓝/青瓷/墨青)为最大类，黄(古董金/沙金/kintsugi金)次之，白(霜白/象牙/米云)第三，黑(墨黑/墨山/深棕)第四，赤(朱砂/赭红/橙红)为叙事锚点。GROUP_A角色组黑/白/赤占比偏高(服装色)，GROUP_B风景组青/黄占比偏高(山水/金缮)——双峰分布。"
+  },
+  "color_grading": {
+    "contrast": {"mean": 1.17, "median": 1.15, "range": [1.1, 1.25], "n": 11},
+    "saturation": {"mean": 0.82, "median": 0.8, "range": [0.75, 0.9], "n": 11},
+    "temperature_k": {"mean": 3745, "median": 3200, "range": [2600, 6800], "n": 11, "outlier_removed_mean": 3440, "outlier_note": "image_001 Ice Priestess=6800K为冷调离群(次高image_005=5000K)，剔除后mean=3440K。注意：GROUP_A角色组mean=4075K(含冰蓝冷调)，GROUP_B风景组mean=3557K——双峰分布，整体mean不具代表性。"}
+  },
+  "color_temperature_split": {
+    "group_A_role": {"mean_k": 4075, "median_k": 3300, "range": [2900, 6800], "note": "4条角色提示词冷暖跨度极大(冰蓝6800K→沙漠夕阳2900K)，由角色设定驱动"},
+    "group_B_landscape": {"mean_k": 3557, "median_k": 3200, "range": [2600, 5000], "note": "7张解构风景以黄昏/黄昏暖光为主，博物馆漫射光(5000K)为离群上界"}
+  },
+  "lighting": {
+    "key_light_elevation_deg": {"mean": 36.1, "median": 35, "range": [10, 60], "n": 11},
+    "key_light_intensity": {"mean": 2.2, "median": 2.0, "range": [1.5, 3.0], "n": 11},
+    "fill_ratio": {"mean": 0.31, "median": 0.3, "range": [0.2, 0.4], "n": 11}
+  },
+  "camera": {
+    "fov_deg": {"mean": 48.2, "median": 50, "range": [40, 55], "n": 11},
+    "focal_length_mm": {"mean": 52.3, "median": 50, "range": [50, 60], "n": 11},
+    "depth_layers": {"mean": 3.64, "median": 4, "range": [2, 4], "n": 11},
+    "negative_space_ratio": {"mean": 0.19, "median": 0.2, "range": [0.1, 0.3], "n": 11}
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": {"mean": 7.36, "median": 8, "range": [7, 9], "n": 11},
+      "gufa": {"mean": 6.91, "median": 7, "range": [6, 8], "n": 11},
+      "yingwu": {"mean": 7.27, "median": 7, "range": [6, 8], "n": 11},
+      "suilei": {"mean": 7.64, "median": 8, "range": [7, 9], "n": 11},
+      "jingying": {"mean": 7.73, "median": 8, "range": [7, 9], "n": 11},
+      "chuanyi": {"mean": 6.91, "median": 7, "range": [5, 8], "n": 11}
+    }
+  },
+  "confidence_source_distribution": {
+    "prompt-derived": {"count": 4, "samples": ["image_001", "image_002", "image_003", "image_004"], "overall_range": [0.6, 0.6]},
+    "caption-derived": {"count": 1, "samples": ["image_005"], "overall_range": [0.5, 0.5]},
+    "frame-analyzed": {"count": 6, "samples": ["image_006", "image_007", "image_008", "image_009", "image_010", "image_011"], "overall_range": [0.7, 0.72]}
+  },
+  "aspect_ratio_distribution": {
+    "2:3": {"count": 4, "samples": ["image_001", "image_002", "image_003", "image_004"], "resolution": "1080x1620", "note": "05笔记明示--ar 2:3"},
+    "9:16_inferred": {"count": 7, "samples": ["image_005", "image_006", "image_007", "image_008", "image_009", "image_010", "image_011"], "resolution": "1080x1920", "note": "08笔记从手机壁纸用途推断，非明示参数"}
+  },
+  "compositional_propositions": {
+    "low_angle_full_body_portrait": 4,
+    "vertical_three_part_landscape": 1,
+    "square_circle_geometric_dialogue": 1,
+    "diagonal_waterfall_vertical_crack": 1,
+    "vertical_golden_waterfall_axis": 1,
+    "central_symmetric_circular_device": 1,
+    "aerial_top_down_s_curve": 1,
+    "asymmetric_central_circular_device": 1
+  },
+  "recurring_motifs_group_B": {
+    "waterfall": 5,
+    "cloud_sea_cumulus": 4,
+    "circular_motif": 4,
+    "gold_lines_cracks_veins": 5,
+    "mirror_water_reflection": 7,
+    "chinese_architecture": 5,
+    "pine_tree": 2
+  },
+  "DATA_QUALITY_NOTE": [
+    "本批次为异质双笔记批次：GROUP_A(05新古典幻想)是4条英文MJ角色提示词(2:3全身女性肖像)，GROUP_B(08东方解构主义)是7张无图内提示词的超现实风景artwork(9:16推断)。两组题材、画幅、分析方法完全不同，色彩/色温等双峰字段已按组分别报均值，不取整体均值作为代表。",
+    "GROUP_B(08)图内0条提示词文本面板——全部7张为纯artwork展示。唯一提示词来源是抖音caption内联的MJ v8.2中文长段(对应image_005 caption-derived)，其余6张artwork为同一提示词的不同出图变体，视觉参数从转录文件的画面描述提取(frame-analyzed)。",
+    "9:16画幅为推断非明示——08笔记配文未给出--ar参数行，从全部7张统一竖版手机壁纸用途推断为9:16(1080x1920)。已在image_005/006~011的confidence.notes中标注。",
+    "frame-analyzed与prompt-derived混合——GROUP_A的4条prompt-derived基于完整英文提示词文本(含色彩清单/构图视角/环境描述)，GROUP_B的6条frame-analyzed基于画面描述转录(无原始prompt对照)。两类confidence.overall不同(prompt-derived≈0.6 vs frame-analyzed≈0.7)，frame-analyzed反而更高因为有画面描述直采。",
+    "hex颜色为估算值——所有materials[].base_color/lighting.key_light.color均为从提示词/画面描述中的色彩词汇映射到#RRGGBB的估算值，非像素取色。GROUP_A的hex来自提示词color palette短语(如icy blue→#B8D4E8)，GROUP_B的hex来自画面描述中的色彩词(如橙红→#E8784A)。",
+    "离群值检测：image_001 Ice Priestess色温6800K为冷调离群(次高image_005=5000K)，剔除后整体mean从3745K降至3440K；但因GROUP_A本身冷暖跨度极大(2900K~6800K)，该离群是题材驱动的真实差异而非噪声。",
+    "duration_seconds/fps全部为null(图文素材)，camera.motion全部static。仅部分样本有bloom/ssr启用(逆光/镜面场景)，motion_blur全部disabled(无运动物体)。",
+    "image_005(caption-derived)是唯一直接基于caption中文长段的样本，其视觉参数为caption命题的理想化重建(玉璧/kintsugi/青铜浑仪/墨山红海)，而非某一张具体artwork的描述。"
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "video_id": "7691976164189365114_p06",
+  "video_title": "云壳弈局 / Cloud Shell Go Game",
+  "duration_seconds": null,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing cinematic still render with cave-like chiaroscuro and desaturated silk-scroll tonality",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic muted",
+    "exposure_ev": -0.2,
+    "color_grading": {
+      "lift": "#5A6A5A",
+      "gamma": "#B0C4DE",
+      "gain": "#F5F0E8",
+      "contrast": 1.2,
+      "saturation": 0.55,
+      "temperature_k": 6500
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "overcast diffused light with cave-depth shadow from shell opening",
+      "elevation_deg": 45,
+      "azimuth_deg": 180,
+      "intensity": 1.0,
+      "color_temp_k": 6500,
+      "color": "#F5F0E8"
+    },
+    "fill_ratio": 0.6,
+    "ambient_type": "hemispheric overcast ambient with green bounce from rock giants",
+    "ambient_intensity": 0.5,
+    "ibl_intensity": 0.7
+  },
+  "shadows": {
+    "type": "soft shadow with deep cave interior shadow",
+    "map_resolution": 2048,
+    "bias": 0.002,
+    "radius": 3.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "shallow sandbank mist, desaturated cream atmosphere",
+      "density": 0.04,
+      "near": 2.0,
+      "far": 50.0,
+      "color": "#F5F0E8",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": false,
+      "strength": 0.0,
+      "radius": 0.0,
+      "threshold": 1.0,
+      "smooth_width": 0.0,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, moderate",
+      "intensity": 0.6,
+      "radius": 0.6
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 2,
+      "max_roughness": 0.2
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "giant_white_fibrous_seed_pod_shell",
+      "brdf": "GGX",
+      "base_color": "#F5F0E8",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.2,
+      "sss": 0.1,
+      "transmission": 0.05,
+      "ior": 1.45
+    },
+    {
+      "name": "dark_torn_shell_interior",
+      "brdf": "GGX",
+      "base_color": "#2A2A2A",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "gray_green_rock_giants",
+      "brdf": "GGX",
+      "base_color": "#8FA88F",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "white_silk_trailing_hanfu_x2",
+      "brdf": "GGX",
+      "base_color": "#FFFDD0",
+      "metallic": 0.0,
+      "roughness": 0.45,
+      "clearcoat": 0.0,
+      "sheen": 0.5,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "wet_sand_shallow_water",
+      "brdf": "GGX",
+      "base_color": "#D4C4A8",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.3,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.1,
+      "ior": 1.33
+    }
+  ],
+  "water": {
+    "type": "shallow tidal flat water with soft reflections",
+    "color": "#D4C4A8",
+    "roughness": 0.2,
+    "reflection_strength": 0.5,
+    "depth_fog": false
+  },
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "near_centered_symmetry_frame",
+      "horizon_position": 0.3,
+      "depth_layers": 3,
+      "symmetry_axis": "vertical",
+      "negative_space_ratio": 0.2
+    },
+    "projection": "perspective",
+    "fov_deg": 65,
+    "focal_length_mm": 35,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 8,
+      "yingwu": 8,
+      "suilei": 7,
+      "jingying": 9,
+      "chuanyi": 8
+    },
+    "void_ratio": 0.2,
+    "solid_void_ratio": 4.0,
+    "ink_levels": 5,
+    "ink_contrast": 0.8
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["SSRPass", "SAOPass"], "notes": "SSR for wet sand reflection; SSAO for cave depth"},
+    "webgl": {"shaders": ["fibrous_shell_frag", "wet_sand_reflection"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.63,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis-with-structured-grid",
+    "notes": "Rich 7-field structured analysis. Cave-like chiaroscuro from shell opening explicitly described. Three figures (two Go players + one observer). Desaturated cream silk-scroll tonality."
+  }
+}

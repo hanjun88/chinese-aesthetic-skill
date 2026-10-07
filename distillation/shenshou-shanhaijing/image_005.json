@@ -1,0 +1,204 @@
+{
+  "video_id": "7684127920587734196_s13",
+  "video_title": "山海经九尾狐青丘 / Nine-Tailed Fox of Qingqiu",
+  "duration_seconds": null,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline photorealistic wildlife cinematic landscape render, --style raw, hyper-realistic fur and skin texture, harsh shadows",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": -0.2,
+    "color_grading": {
+      "lift": "#14141A",
+      "gamma": "#5A5A60",
+      "gain": "#C0C0C8",
+      "contrast": 1.15,
+      "saturation": 0.55,
+      "temperature_k": 6800
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "cold gloomy natural daylight with hard shadows, heavy mist",
+      "elevation_deg": 45,
+      "azimuth_deg": 180,
+      "intensity": 1.6,
+      "color_temp_k": 7000,
+      "color": "#D0D8E0"
+    },
+    "fill_ratio": 0.35,
+    "ambient_type": "overcast gloomy mist ambient",
+    "ambient_intensity": 0.4,
+    "ibl_intensity": 0.6
+  },
+  "shadows": {
+    "type": "hard directional shadow",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 1.5
+  },
+  "volumetric": {
+    "fog": {
+      "type": "heavy gloomy desolate mountain mist over primeval range",
+      "density": 0.12,
+      "near": 10.0,
+      "far": 300.0,
+      "color": "#6A6A72",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": false,
+      "strength": 0.0,
+      "radius": 0.0,
+      "threshold": 1.0,
+      "smooth_width": 0.0,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, strong",
+      "intensity": 0.6,
+      "radius": 0.6
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "dark_ash_grey_fox_fur",
+      "brdf": "GGX",
+      "base_color": "#4A4A52",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.4,
+      "sss": 0.05,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "burnt_crimson_veins_ember_tail_edges",
+      "brdf": "GGX",
+      "base_color": "#8A2A2A",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.1,
+      "sheen": 0.3,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "smoldering_dark_mist_on_fur",
+      "brdf": "GGX",
+      "base_color": "#6A1A1A",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.1,
+      "transmission": 0.1,
+      "ior": 1.3
+    },
+    {
+      "name": "jagged_desolate_rocks",
+      "brdf": "GGX",
+      "base_color": "#5A5A5E",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "primeval_dark_forest",
+      "brdf": "GGX",
+      "base_color": "#2A2E28",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [
+    {
+      "type": "faint_dark_mist_haze",
+      "density": 0.15,
+      "size": 0.02,
+      "color": "#6A6A72",
+      "motion": "still_air"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "epic_wide_landscape_extreme_size_contrast",
+      "horizon_position": 0.45,
+      "depth_layers": 3,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.3
+    },
+    "projection": "perspective",
+    "fov_deg": 80,
+    "focal_length_mm": 24,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 7,
+      "yingwu": 9,
+      "suilei": 6,
+      "jingying": 8,
+      "chuanyi": 6
+    },
+    "void_ratio": 0.3,
+    "solid_void_ratio": 2.33,
+    "ink_levels": 5,
+    "ink_contrast": 0.8
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["FogExp2"], "notes": "FogExp2 for gloomy desolate mist; --style raw photorealistic; ant-sized human at bottom center for extreme scale contrast; low-saturated dark desaturated grade"},
+    "webgl": {"shaders": ["coarse_fur_sheen", "jagged_rock_normal"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.62,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis",
+    "notes": "All visual parameters inferred from English Midjourney v8.2 --style raw prompt text, not from frame analysis. Numeric values are INTERPRETATION-level estimates."
+  }
+}

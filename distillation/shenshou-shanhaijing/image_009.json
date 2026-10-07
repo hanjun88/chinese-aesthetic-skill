@@ -1,0 +1,216 @@
+{
+  "video_id": "7675998811990347008_s06",
+  "video_title": "鹿蜀踏月而歌 / Lushu Galloping Beneath Peach Moon",
+  "duration_seconds": null,
+  "resolution": {"width": 1080, "height": 1440},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline gilded Shan-Hai-Jing myth render, ethereal oriental surrealism, blue-and-green shanshui mood, soft cinematic bloom",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.1,
+    "color_grading": {
+      "lift": "#0E2040",
+      "gamma": "#6A7A9C",
+      "gain": "#F0E8D8",
+      "contrast": 1.1,
+      "saturation": 0.88,
+      "temperature_k": 5400
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "radiant peach-gold moon backlight, internal liquid-gold subcutaneous glow",
+      "elevation_deg": 48,
+      "azimuth_deg": 180,
+      "intensity": 1.7,
+      "color_temp_k": 5200,
+      "color": "#E8B878"
+    },
+    "fill_ratio": 0.35,
+    "ambient_type": "sapphire-blue night ambient with glowing cloud mist",
+    "ambient_intensity": 0.4,
+    "ibl_intensity": 0.6
+  },
+  "shadows": {
+    "type": "soft shadow rimmed by molten gold",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 4.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "glowing cloud mist over floating mountains",
+      "density": 0.11,
+      "near": 10.0,
+      "far": 260.0,
+      "color": "#2A4A7C",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.65,
+      "radius": 6.0,
+      "threshold": 0.62,
+      "smooth_width": 0.4,
+      "tint": "#E8A030"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.3,
+      "radius": 0.4
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "milky_jade_translucent_body",
+      "brdf": "GGX",
+      "base_color": "#F0E8D8",
+      "metallic": 0.0,
+      "roughness": 0.32,
+      "clearcoat": 0.3,
+      "sheen": 0.3,
+      "sss": 0.5,
+      "transmission": 0.35,
+      "ior": 1.5
+    },
+    {
+      "name": "molten_gold_filigree_tiger_patterns",
+      "brdf": "GGX",
+      "base_color": "#E8A030",
+      "metallic": 0.95,
+      "roughness": 0.2,
+      "clearcoat": 0.4,
+      "sheen": 0.0,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "long_crimson_silk_tail",
+      "brdf": "GGX",
+      "base_color": "#C8302A",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.1,
+      "sheen": 0.7,
+      "sss": 0.3,
+      "transmission": 0.1,
+      "ior": 1.45
+    },
+    {
+      "name": "flowing_white_mane",
+      "brdf": "GGX",
+      "base_color": "#F0ECE0",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.7,
+      "sss": 0.2,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "floating_mountain_pine_peach",
+      "brdf": "GGX",
+      "base_color": "#3A5A4A",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "color_shallow": "#6A9AC8",
+    "color_deep": "#1A3A6C",
+    "roughness": 0.2,
+    "motion": "suspended_waterfall_below_pavilions"
+  },
+  "particles": [
+    {
+      "type": "circular_gold_wave_from_hoofsteps",
+      "density": 0.25,
+      "size": 0.01,
+      "color": "#E8A030",
+      "motion": "ripple_on_cloud"
+    },
+    {
+      "type": "gold_leaf_petals_and_sparks",
+      "density": 0.3,
+      "size": 0.006,
+      "color": "#E8A030",
+      "motion": "dissolve_from_crimson_tail"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "sweeping_upward_diagonal_with_child_rooftop",
+      "horizon_position": 0.6,
+      "depth_layers": 4,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.3
+    },
+    "projection": "perspective",
+    "fov_deg": 58,
+    "focal_length_mm": 45,
+    "aspect_ratio": "3:4",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 6,
+      "yingwu": 8,
+      "suilei": 9,
+      "jingying": 9,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.3,
+    "solid_void_ratio": 2.33,
+    "ink_levels": 6,
+    "ink_contrast": 0.8
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "FogExp2", "AdditiveBlending"], "notes": "Bloom on molten-gold filigree and peach moon; circular gold hoofstep ripples as ring meshes; child on tiled rooftop as scale anchor; --no rider saddle armor solid-metal statue"},
+    "webgl": {"shaders": ["translucent_jade_sss", "gold_ripple_ring"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.62,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis",
+    "notes": "All visual parameters inferred from bilingual Chinese/English Midjourney v8.1 prompt text, not from frame analysis. Numeric values are INTERPRETATION-level estimates."
+  }
+}

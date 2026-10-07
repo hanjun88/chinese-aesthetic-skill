@@ -1,0 +1,196 @@
+{
+  "video_id": "7685783230528289531_p05",
+  "video_title": "霜草骑士 / Frost Grass Rider",
+  "duration_seconds": null,
+  "resolution": {"width": 1920, "height": 1440},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing cinematic environmental render with fine film grain and gentle atmospheric depth",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#1A1C22",
+      "gamma": "#686C78",
+      "gain": "#E0E4EA",
+      "contrast": 1.05,
+      "saturation": 0.6,
+      "temperature_k": 6000
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "soft overcast backlight",
+      "elevation_deg": 15,
+      "azimuth_deg": 0,
+      "intensity": 1.0,
+      "color_temp_k": 6000,
+      "color": "#D0D8E4"
+    },
+    "fill_ratio": 0.5,
+    "ambient_type": "hemispheric misty ambient",
+    "ambient_intensity": 0.5,
+    "ibl_intensity": 0.6
+  },
+  "shadows": {
+    "type": "PCFSoft soft shadow",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 6.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "mist and low cloud dissolving mountains",
+      "density": 0.12,
+      "near": 10.0,
+      "far": 150.0,
+      "color": "#B8C0CC",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": false,
+      "strength": 0.0,
+      "radius": 0.0,
+      "threshold": 1.0,
+      "smooth_width": 0.0,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.3,
+      "radius": 0.4
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "frost_white_reeds",
+      "brdf": "GGX",
+      "base_color": "#C8C8C0",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "weathered_dark_cloak",
+      "brdf": "GGX",
+      "base_color": "#1F1F22",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.2,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "small_black_horse",
+      "brdf": "GGX",
+      "base_color": "#151518",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "blue_grey_mountains",
+      "brdf": "GGX",
+      "base_color": "#7A8290",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "simple_broad_hat",
+      "brdf": "GGX",
+      "base_color": "#2A2520",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "compression_silhouette",
+      "horizon_position": 0.5,
+      "depth_layers": 3,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.4
+    },
+    "projection": "perspective",
+    "fov_deg": 38,
+    "focal_length_mm": 100,
+    "aspect_ratio": "4:3",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 7,
+      "gufa": 6,
+      "yingwu": 8,
+      "suilei": 5,
+      "jingying": 8,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.4,
+    "solid_void_ratio": 1.5,
+    "ink_levels": 4,
+    "ink_contrast": 0.75
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["FilmPass", "FogExp2"], "notes": "Telephoto compression via long focal length; rider+horse merged into one near-black silhouette; no red accent by design"},
+    "webgl": {"shaders": ["film_grain", "frost_reed"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.6,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis",
+    "notes": "All visual parameters inferred from English Midjourney prompt text and caption methodology, not from frame analysis. Numeric values are INTERPRETATION-level estimates. This sample is the no-red control group of the red-black system."
+  }
+}

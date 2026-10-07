@@ -1,0 +1,229 @@
+{
+  "video_id": "douyin_7672700886314271871_p02",
+  "video_title": "云阙仙宫 / Cloud Palace of the Celestials",
+  "duration_seconds": 46.4,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": 24,
+  "rendering": {
+    "render_path": "AI-generated CG celestial palace aesthetic, white-gold palette, epic to macro scale range, prompt-compilation format with lower-screen prompt text",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#6B7B8B",
+      "gamma": "#D8E8F0",
+      "gain": "#F0EDE8",
+      "contrast": 0.52,
+      "saturation": 0.36,
+      "temperature_k": 6000
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "soft celestial sky light, mixed with cloud-gap volumetric rays",
+      "elevation_deg": 70,
+      "azimuth_deg": 0,
+      "intensity": 1.4,
+      "color_temp_k": 6000,
+      "color": "#F5F0E8"
+    },
+    "fill_ratio": 0.5,
+    "ambient_type": "cloud-scattered sky ambient",
+    "ambient_intensity": 0.6,
+    "ibl_intensity": 0.8
+  },
+  "shadows": {
+    "type": "soft to mixed shadow, palace casts on cloud sea",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 3.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "volumetric sea of clouds, thick flowing like waterfalls",
+      "density": 0.15,
+      "near": 2.0,
+      "far": 300.0,
+      "color": "#D8E8F0",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": true,
+      "technique": "volumetric light shafts through cloud gaps (tyndall)",
+      "light_elevation_deg": 25,
+      "density": 0.08,
+      "weight": 0.4,
+      "decay": 0.7,
+      "exposure": 0.4,
+      "medium": "cloud_mist",
+      "phase_function": "henyey_greenstein",
+      "color": "#FFF5E0"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.35,
+      "radius": 0.7,
+      "threshold": 0.75,
+      "smooth_width": 0.25,
+      "tint": "#FFF8E8"
+    },
+    "ao": {
+      "type": "subtle SSAO",
+      "intensity": 0.4,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 1,
+      "max_roughness": 0.15
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 0.2
+    }
+  },
+  "materials": [
+    {
+      "name": "white_gold_silk_robe",
+      "brdf": "GGX",
+      "base_color": "#F0EDE8",
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "clearcoat": 0.0,
+      "sheen": 0.6,
+      "sss": 0.2,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "gilt_glazed_roof_tile",
+      "brdf": "GGX",
+      "base_color": "#D4A857",
+      "metallic": 0.8,
+      "roughness": 0.3,
+      "clearcoat": 0.6,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "white_jade_terrace",
+      "brdf": "GGX",
+      "base_color": "#E8E0D0",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.3,
+      "sheen": 0.0,
+      "sss": 0.2,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "dragon_scale_platinum",
+      "brdf": "GGX",
+      "base_color": "#D4B87A",
+      "metallic": 0.9,
+      "roughness": 0.2,
+      "clearcoat": 0.5,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "translucent_gauze_veil",
+      "brdf": "GGX",
+      "base_color": "#E8E0D0",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "clearcoat": 0.0,
+      "sheen": 0.4,
+      "sss": 0.3,
+      "transmission": 0.6,
+      "ior": 1.4
+    },
+    {
+      "name": "volumetric_cloud",
+      "brdf": "GGX",
+      "base_color": "#D8E8F0",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.85,
+      "ior": 1.0
+    }
+  ],
+  "water": {
+    "type": "mirror-like immortal spring pools",
+    "color": "#8AB8C8",
+    "roughness": 0.05,
+    "reflection_strength": 0.85,
+    "ripple_density": 0.08
+  },
+  "particles": [
+    {
+      "type": "golden_star_light_particles",
+      "density": 0.25,
+      "size": 0.015,
+      "color": "#F5E6B8",
+      "motion": "gentle_fall"
+    },
+    {
+      "type": "cloud_mist_dry_ice",
+      "density": 0.3,
+      "size": 0.1,
+      "color": "#FFFFFF",
+      "motion": "slow_flow"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "epic_scale_range",
+      "horizon_position": 0.4,
+      "depth_layers": 4,
+      "symmetry_axis": "vertical_center",
+      "negative_space_ratio": 0.3
+    },
+    "projection": "perspective",
+    "fov_deg": 55,
+    "focal_length_mm": 35,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "dolly_in",
+      "speed": 0.3,
+      "easing": "ease_in_out",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 7,
+      "gufa": 6,
+      "yingwu": 9,
+      "suilei": 7,
+      "jingying": 8,
+      "chuanyi": 8
+    },
+    "void_ratio": 0.3,
+    "solid_void_ratio": 2.33,
+    "ink_levels": 4,
+    "ink_contrast": 0.52
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "GodRaysPass", "SAOPass"], "notes": "15 distinct scenes each with different camera: Dolly In (5 frames), Orbit Shot (3), Pan Right/Tracking (4), Zoom Out (1), Static (1), Drone Forward (1). GodRaysPass for frame_004/005/014 cloud-gap tyndall. SSR for mirror pools."},
+    "webgl": {"shaders": ["cloud_volume_flow", "dragon_scale_glint", "eye_pupil_nebula"]}
+  },
+  "keyframes_analyzed": 15,
+  "confidence": {
+    "overall": 0.9,
+    "source": "frame-analyzed+prompt-derived",
+    "analysis_type": "keyframe-visual-analysis + embedded-prompt-transcription",
+    "notes": "DUAL EVIDENCE: 15 keyframes analyzed visually AND all 15 embedded Chinese prompt texts transcribed (lower-screen black panel with 'Prompt' label). Visual parameters based on upper-screen ~55% height content (crops from 16:9 to ~2.2:1 wide). resolution=1920x1080 is content resolution. fps=24 assumed. Camera motion types explicitly specified in prompts: Dolly In/Orbit Shot/Pan Right/Drone Forward/Tracking/Zoom in out/Static. All prompts emphasize '无BGM' (no BGM, ASMR sound effects only)."
+  }
+}

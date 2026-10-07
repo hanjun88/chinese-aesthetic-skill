@@ -1,0 +1,204 @@
+{
+  "video_id": "7685783230528289531_p01",
+  "video_title": "红绸动势 / Red Silk Motion",
+  "duration_seconds": null,
+  "resolution": {"width": 1920, "height": 1440},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing cinematic still render with subtle film grain and slight lens imperfection",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#1A1A1A",
+      "gamma": "#808080",
+      "gain": "#F5F5F5",
+      "contrast": 1.15,
+      "saturation": 0.9,
+      "temperature_k": 5800
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "hard natural daylight from clear blue sky",
+      "elevation_deg": 45,
+      "azimuth_deg": 180,
+      "intensity": 3.0,
+      "color_temp_k": 5800,
+      "color": "#FFF5E6"
+    },
+    "fill_ratio": 0.25,
+    "ambient_type": "hemispheric sky ambient",
+    "ambient_intensity": 0.5,
+    "ibl_intensity": 0.8
+  },
+  "shadows": {
+    "type": "hard directional shadow",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 1.5
+  },
+  "volumetric": {
+    "fog": {
+      "type": "aerial perspective haze over pale dunes",
+      "density": 0.03,
+      "near": 10.0,
+      "far": 120.0,
+      "color": "#C8C8C8",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": false,
+      "strength": 0.0,
+      "radius": 0.0,
+      "threshold": 1.0,
+      "smooth_width": 0.0,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.5,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 0.4
+    }
+  },
+  "materials": [
+    {
+      "name": "black_rough_layered_robe",
+      "brdf": "GGX",
+      "base_color": "#1A1A1A",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "worn_offwhite_underlayer",
+      "brdf": "GGX",
+      "base_color": "#D4C4A8",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.15,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "red_silk_strips",
+      "brdf": "GGX",
+      "base_color": "#C0392B",
+      "metallic": 0.0,
+      "roughness": 0.45,
+      "clearcoat": 0.0,
+      "sheen": 0.6,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "natural_skin_no_retouch",
+      "brdf": "GGX",
+      "base_color": "#D4A574",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.4,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "pale_dune_sand",
+      "brdf": "GGX",
+      "base_color": "#C8B89A",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [
+    {
+      "type": "sand_dust",
+      "density": 0.3,
+      "size": 0.01,
+      "color": "#D4C4A8",
+      "motion": "wind_lift"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "diagonal",
+      "horizon_position": 0.4,
+      "depth_layers": 3,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.15
+    },
+    "projection": "perspective",
+    "fov_deg": 90,
+    "focal_length_mm": 24,
+    "aspect_ratio": "4:3",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 8,
+      "jingying": 8,
+      "chuanyi": 6
+    },
+    "void_ratio": 0.15,
+    "solid_void_ratio": 5.67,
+    "ink_levels": 5,
+    "ink_contrast": 0.88
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["FilmPass", "MotionBlurPass"], "notes": "FilmPass for fine grain; per-object motion blur on near-camera red silk strip"},
+    "webgl": {"shaders": ["film_grain", "wind_cloth_vertex"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.6,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis",
+    "notes": "All visual parameters inferred from English Midjourney prompt text and caption methodology, not from frame analysis. Numeric values are INTERPRETATION-level estimates."
+  }
+}

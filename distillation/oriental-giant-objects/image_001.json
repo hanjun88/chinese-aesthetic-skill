@@ -1,0 +1,204 @@
+{
+  "video_id": "7691976164189365114_p03",
+  "video_title": "粉浪执伞 / Pink Petal Wave with Umbrella",
+  "duration_seconds": null,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing cinematic still render with soft dreamy bloom and subtle film grain",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic soft",
+    "exposure_ev": 0.3,
+    "color_grading": {
+      "lift": "#E8D5D5",
+      "gamma": "#F0E8E8",
+      "gain": "#FFFFFF",
+      "contrast": 1.05,
+      "saturation": 0.75,
+      "temperature_k": 6200
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "soft diffused sunlight through translucent petals",
+      "elevation_deg": 50,
+      "azimuth_deg": 180,
+      "intensity": 1.5,
+      "color_temp_k": 6200,
+      "color": "#FFF0F0"
+    },
+    "fill_ratio": 0.7,
+    "ambient_type": "hemispheric sky ambient with pink bounce from petals",
+    "ambient_intensity": 0.6,
+    "ibl_intensity": 0.9
+  },
+  "shadows": {
+    "type": "soft diffused shadow, near-umbral contact",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 4.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "light pinkish petal-dust haze",
+      "density": 0.02,
+      "near": 5.0,
+      "far": 80.0,
+      "color": "#F8E0E0",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.35,
+      "radius": 3.0,
+      "threshold": 0.8,
+      "smooth_width": 0.2,
+      "tint": "#FFE8E8"
+    },
+    "ao": {
+      "type": "SSAO, very subtle",
+      "intensity": 0.3,
+      "radius": 0.3
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 0.3
+    }
+  },
+  "materials": [
+    {
+      "name": "giant_satin_pink_white_petals",
+      "brdf": "GGX",
+      "base_color": "#F8E0E0",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "clearcoat": 0.2,
+      "sheen": 0.7,
+      "sss": 0.3,
+      "transmission": 0.25,
+      "ior": 1.42
+    },
+    {
+      "name": "jade_green_giant_branch",
+      "brdf": "GGX",
+      "base_color": "#4A7C59",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "white_silk_hanfu_ribbons",
+      "brdf": "GGX",
+      "base_color": "#FFFAFA",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.0,
+      "sheen": 0.6,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "plain_white_oil_paper_umbrella",
+      "brdf": "GGX",
+      "base_color": "#F5F0E8",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "clearcoat": 0.0,
+      "sheen": 0.2,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "natural_skin_no_retouch",
+      "brdf": "GGX",
+      "base_color": "#D4A574",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.4,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [
+    {
+      "type": "drifting_pink_petal_fragments",
+      "density": 0.5,
+      "size": 0.02,
+      "color": "#FFDAB9",
+      "motion": "swirling_wind"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "full_frame_swirl",
+      "horizon_position": 0.85,
+      "depth_layers": 3,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.12
+    },
+    "projection": "perspective",
+    "fov_deg": 80,
+    "focal_length_mm": 24,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 6,
+      "yingwu": 8,
+      "suilei": 8,
+      "jingying": 8,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.12,
+    "solid_void_ratio": 7.33,
+    "ink_levels": 4,
+    "ink_contrast": 0.65
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "FilmPass"], "notes": "Bloom for translucent petal glow; FilmPass for subtle grain"},
+    "webgl": {"shaders": ["translucent_petal_fresnel", "wind_ribbon_vertex"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.62,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis-with-structured-grid",
+    "notes": "Rich 7-field structured analysis (composition/tone/foreground/midground/background/subject position/light atmosphere) directly maps to schema fields. Numeric values are INTERPRETATION-level estimates from visual parameter extraction."
+  }
+}

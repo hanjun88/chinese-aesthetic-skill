@@ -1,0 +1,209 @@
+{
+  "video_id": "7675998811990347008_s04",
+  "video_title": "双鹤云上天门 / Twin Cranes Above the Sky Gate",
+  "duration_seconds": null,
+  "resolution": {"width": 1080, "height": 1440},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline gilded Shan-Hai-Jing myth render, painterly realism, delicate mineral-pigment textures, cinematic volumetric",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#0E2030",
+      "gamma": "#6A7A8C",
+      "gain": "#E8E4D8",
+      "contrast": 1.1,
+      "saturation": 0.82,
+      "temperature_k": 5600
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "monumental full-moon backlight behind cranes, cinematic volumetric illumination, warm temple lanterns",
+      "elevation_deg": 55,
+      "azimuth_deg": 180,
+      "intensity": 1.7,
+      "color_temp_k": 6000,
+      "color": "#F0E8D8"
+    },
+    "fill_ratio": 0.35,
+    "ambient_type": "midnight-blue atmospheric mist ambient",
+    "ambient_intensity": 0.4,
+    "ibl_intensity": 0.6
+  },
+  "shadows": {
+    "type": "soft moonlit shadow, feathered rim",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 4.5
+  },
+  "volumetric": {
+    "fog": {
+      "type": "blue cloud ocean with atmospheric mist, distant mountains fading",
+      "density": 0.11,
+      "near": 10.0,
+      "far": 280.0,
+      "color": "#3A5A7C",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": true,
+      "technique": "cinematic volumetric moonlight through floating peaks",
+      "light_elevation_deg": 55,
+      "density": 0.18,
+      "weight": 0.45,
+      "decay": 0.92,
+      "exposure": 1.08,
+      "medium": "mountain mist medium",
+      "phase_function": "henyey_greenstein",
+      "color": "#E8DCC0"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.55,
+      "radius": 5.5,
+      "threshold": 0.68,
+      "smooth_width": 0.38,
+      "tint": "#C88838"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.3,
+      "radius": 0.4
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "translucent_moonlit_porcelain_crane",
+      "brdf": "GGX",
+      "base_color": "#E0E0D8",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "clearcoat": 0.35,
+      "sheen": 0.3,
+      "sss": 0.45,
+      "transmission": 0.3,
+      "ior": 1.5
+    },
+    {
+      "name": "flowing_golden_light_feathers",
+      "brdf": "GGX",
+      "base_color": "#C88838",
+      "metallic": 0.6,
+      "roughness": 0.3,
+      "clearcoat": 0.3,
+      "sheen": 0.4,
+      "sss": 0.2,
+      "transmission": 0.15,
+      "ior": 1.45
+    },
+    {
+      "name": "pale_jade_and_silver_tones",
+      "brdf": "GGX",
+      "base_color": "#B8D0C8",
+      "metallic": 0.1,
+      "roughness": 0.4,
+      "clearcoat": 0.2,
+      "sheen": 0.2,
+      "sss": 0.2,
+      "transmission": 0.1,
+      "ior": 1.5
+    },
+    {
+      "name": "ancient_pine_and_cliff_monastery",
+      "brdf": "GGX",
+      "base_color": "#3A4A4A",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "narrow_stone_bridge",
+      "brdf": "GGX",
+      "base_color": "#8A8880",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    }
+  ],
+  "water": {
+    "color_shallow": "#5A8AB0",
+    "color_deep": "#1A3A5C",
+    "roughness": 0.2,
+    "motion": "inverted_waterfall_into_blue_cloud_ocean"
+  },
+  "particles": [
+    {
+      "type": "glowing_comet_dust_feather_streams",
+      "density": 0.3,
+      "size": 0.005,
+      "color": "#C88838",
+      "motion": "cascade_from_spiral_wings"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "elegant_spiral_vertical_with_lone_pilgrim",
+      "horizon_position": 0.65,
+      "depth_layers": 4,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.4
+    },
+    "projection": "perspective",
+    "fov_deg": 55,
+    "focal_length_mm": 50,
+    "aspect_ratio": "3:4",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 9,
+      "jingying": 9,
+      "chuanyi": 8
+    },
+    "void_ratio": 0.4,
+    "solid_void_ratio": 1.5,
+    "ink_levels": 6,
+    "ink_contrast": 0.75
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["GodRaysPass", "BloomPass", "FogExp2"], "notes": "GodRaysPass for lunar volumetric; spiral wing composition in vertical frame; lone pilgrim on stone bridge as scale anchor; painterly mineral-pigment grade"},
+    "webgl": {"shaders": ["porcelain_sss", "comet_dust_stream"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.62,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis",
+    "notes": "All visual parameters inferred from bilingual Chinese/English Midjourney v8.1 prompt text, not from frame analysis. Numeric values are INTERPRETATION-level estimates."
+  }
+}

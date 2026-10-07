@@ -1,0 +1,219 @@
+{
+  "video_id": "lighting-pvalue_s14",
+  "video_title": "掬水逆光·真人高反差 / Cup Water Backlit Realistic High-Contrast",
+  "duration_seconds": null,
+  "resolution": {"width": 1080, "height": 1920},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline realistic portrait close-up, extreme backlight with water cupped in hands",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": -0.2,
+    "color_grading": {
+      "lift": "#2A2A1A",
+      "gamma": "#8A6A3A",
+      "gain": "#FFDAB9",
+      "contrast": 1.45,
+      "saturation": 1.0,
+      "temperature_k": 4800
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "strong warm backlight from behind",
+      "elevation_deg": 25,
+      "azimuth_deg": 180,
+      "intensity": 4.5,
+      "color_temp_k": 4800,
+      "color": "#FFDAB9"
+    },
+    "fill_ratio": 0.15,
+    "ambient_type": "dark warm ambient",
+    "ambient_intensity": 0.25,
+    "ibl_intensity": 0.2
+  },
+  "shadows": {
+    "type": "deep hard shadow, high contrast",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 1.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "minimal, dark clean background",
+      "density": 0.0,
+      "near": 0.0,
+      "far": 0.0,
+      "color": "#000000",
+      "aerial_perspective": false
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.75,
+      "radius": 9.0,
+      "threshold": 0.6,
+      "smooth_width": 0.35,
+      "tint": "#FFDAB9"
+    },
+    "ao": {
+      "type": "subtle, close-up",
+      "intensity": 0.3,
+      "radius": 0.3
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "crystal_water_in_hands",
+      "brdf": "GGX",
+      "base_color": "#E8F4FF",
+      "metallic": 0.0,
+      "roughness": 0.02,
+      "clearcoat": 1.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.95,
+      "ior": 1.33
+    },
+    {
+      "name": "realistic_skin_high_sss",
+      "brdf": "GGX",
+      "base_color": "#F5D5C5",
+      "metallic": 0.0,
+      "roughness": 0.45,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.8,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "white_cotton_cloth_texture",
+      "brdf": "GGX",
+      "base_color": "#FFF8DC",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.2,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "wet_dark_hair",
+      "brdf": "GGX",
+      "base_color": "#1A1A1A",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.4,
+      "sheen": 0.1,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "dark_background_bokeh",
+      "brdf": "GGX",
+      "base_color": "#4A4A3A",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "type": "cupped water in hands",
+    "color": "#E8F4FF",
+    "roughness": 0.02,
+    "caustics": true,
+    "caustics_intensity": 0.9,
+    "reflection_strength": 0.7,
+    "transparency": 0.9
+  },
+  "particles": [
+    {
+      "type": "water_droplet_spray",
+      "density": 0.5,
+      "size": 0.01,
+      "color": "#E8F4FF",
+      "motion": "fine_spray"
+    },
+    {
+      "type": "warm_gold_bokeh",
+      "density": 0.3,
+      "size": 0.05,
+      "color": "#FFDAB9",
+      "motion": "static_dof_blur"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "extreme_closeup_hands_face",
+      "horizon_position": 0.5,
+      "depth_layers": 2,
+      "symmetry_axis": "vertical",
+      "negative_space_ratio": 0.1
+    },
+    "projection": "perspective",
+    "fov_deg": 40,
+    "focal_length_mm": 100,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 5,
+      "yingwu": 10,
+      "suilei": 6,
+      "jingying": 9,
+      "chuanyi": 5
+    },
+    "void_ratio": 0.1,
+    "solid_void_ratio": 9.0,
+    "ink_levels": 6,
+    "ink_contrast": 0.92
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass strong", "ExtremeDOF"], "notes": "Extreme close-up with 100mm lens; skin SSS 0.8 realistic; water transmission 0.95; warm golden backlight high contrast"},
+    "webgl": {"shaders": ["skin_sss_realistic", "water_crystal_caustics", "warm_backlight_rim"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.75,
+    "source": "frame-analyzed",
+    "analysis_type": "artwork-visual-analysis",
+    "notes": "p值参数代码未在画面中获取，本批为p值效果视觉反推分析。本帧为真人高反差光影代表帧，覆盖皮肤高SSS通透感、水花晶莹高光、极浅景深三类p值效果。"
+  }
+}

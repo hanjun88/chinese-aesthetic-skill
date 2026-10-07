@@ -1,0 +1,238 @@
+{
+  "video_id": "7664213328496394938_p06",
+  "video_title": "金脉山河亭阁 / Golden Vein Mountain Pavilion",
+  "duration_seconds": null,
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing aerial Eastern landscape with silk-marble terrain",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#1F3A2A",
+      "gamma": "#5A7A6A",
+      "gain": "#E8E8E0",
+      "contrast": 1.15,
+      "saturation": 0.85,
+      "temperature_k": 3500
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "dusk side light through cloud gaps with gold ridge highlights",
+      "elevation_deg": 30,
+      "azimuth_deg": 250,
+      "intensity": 2.0,
+      "color_temp_k": 3500,
+      "color": "#FFD890"
+    },
+    "fill_ratio": 0.3,
+    "ambient_type": "hemispheric sky ambient",
+    "ambient_intensity": 0.45,
+    "ibl_intensity": 0.6
+  },
+  "shadows": {
+    "type": "soft dusk aerial shadow",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 3.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "aerial cloud sea below",
+      "density": 0.05,
+      "near": 10.0,
+      "far": 300.0,
+      "color": "#E8D8B8",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.2,
+      "radius": 3.0,
+      "threshold": 0.8,
+      "smooth_width": 0.5,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.55,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "deep_green_silk_marble_mountain",
+      "brdf": "GGX",
+      "base_color": "#1F3A2A",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "clearcoat": 0.4,
+      "sheen": 0.3,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "gold_vein_ridge_lines",
+      "brdf": "GGX",
+      "base_color": "#C89848",
+      "metallic": 0.8,
+      "roughness": 0.25,
+      "clearcoat": 0.5,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "white_wave_foreground",
+      "brdf": "GGX",
+      "base_color": "#E8E8E0",
+      "metallic": 0.0,
+      "roughness": 0.2,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.3,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "brown_tile_pavilion",
+      "brdf": "GGX",
+      "base_color": "#8A5A2A",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "cyan_stone_pillar",
+      "brdf": "GGX",
+      "base_color": "#6A8A7A",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "rice_cloud_sky",
+      "brdf": "GGX",
+      "base_color": "#E8D8B8",
+      "metallic": 0.0,
+      "roughness": 0.65,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.2,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "type": "white_wave_river",
+    "base_color": "#E8E8E0",
+    "roughness": 0.15,
+    "reflection_strength": 0.6,
+    "ior": 1.33,
+    "sss": 0.0
+  },
+  "particles": [
+    {
+      "type": "cloud_sea_below",
+      "density": 0.2,
+      "size": 0.08,
+      "color": "#E8D8B8",
+      "motion": "slow_rise"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "aerial_top_down_s_curve_river",
+      "horizon_position": 0.5,
+      "depth_layers": 4,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.2
+    },
+    "projection": "perspective",
+    "fov_deg": 50,
+    "focal_length_mm": 50,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 7,
+      "yingwu": 7,
+      "suilei": 8,
+      "jingying": 8,
+      "chuanyi": 8
+    },
+    "void_ratio": 0.2,
+    "solid_void_ratio": 4.0,
+    "ink_levels": 5,
+    "ink_contrast": 0.82
+  },
+  "library_mapping": {
+    "threejs": {
+      "effects": [
+        "FilmPass",
+        "BloomPass"
+      ],
+      "notes": "Aerial top-down S-curve river; silk-marble textured mountains with gold veins; small pavilion anchor"
+    },
+    "webgl": {
+      "shaders": [
+        "silk_marble_terrain",
+        "gold_vein_glaze",
+        "white_wave_foam"
+      ]
+    }
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.7,
+    "source": "frame-analyzed",
+    "analysis_type": "visual-frame-description-analysis",
+    "notes": "Visual parameters from transcribed frame description. Aerial top-down; deep green silk-marble terrain with gold vein lines; S-curve river to white wave foreground."
+  }
+}

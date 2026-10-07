@@ -1,0 +1,204 @@
+{
+  "video_id": "lighting-pvalue_s02",
+  "video_title": "青金散景·水晶冠冕 / Teal-Gold Bokeh Crystal Crown",
+  "duration_seconds": null,
+  "resolution": {"width": 1080, "height": 1920},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline cinematic portrait still render, shallow depth of field, golden bokeh background",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.3,
+    "color_grading": {
+      "lift": "#0A2A2A",
+      "gamma": "#3A7A7A",
+      "gain": "#F0E0B0",
+      "contrast": 1.25,
+      "saturation": 1.1,
+      "temperature_k": 4500
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "soft diffused frontal beauty light",
+      "elevation_deg": 30,
+      "azimuth_deg": 180,
+      "intensity": 2.0,
+      "color_temp_k": 4500,
+      "color": "#F5D5C5"
+    },
+    "fill_ratio": 0.4,
+    "ambient_type": "warm golden ambient from bokeh",
+    "ambient_intensity": 0.6,
+    "ibl_intensity": 0.5
+  },
+  "shadows": {
+    "type": "soft shadow, very low contrast",
+    "map_resolution": 1024,
+    "bias": 0.002,
+    "radius": 8.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "none, clean portrait",
+      "density": 0.0,
+      "near": 0.0,
+      "far": 0.0,
+      "color": "#000000",
+      "aerial_perspective": false
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.6,
+      "radius": 8.0,
+      "threshold": 0.7,
+      "smooth_width": 0.3,
+      "tint": "#FFD700"
+    },
+    "ao": {
+      "type": "none, shallow DOF portrait",
+      "intensity": 0.2,
+      "radius": 0.3
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "translucent_teal_crystal_flower_crown",
+      "brdf": "GGX",
+      "base_color": "#2A7A7A",
+      "metallic": 0.1,
+      "roughness": 0.1,
+      "clearcoat": 1.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.85,
+      "ior": 1.5
+    },
+    {
+      "name": "gold_filigree_metal",
+      "brdf": "GGX",
+      "base_color": "#D4AF37",
+      "metallic": 0.95,
+      "roughness": 0.25,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "pearl_accents",
+      "brdf": "GGX",
+      "base_color": "#F5F0E0",
+      "metallic": 0.0,
+      "roughness": 0.15,
+      "clearcoat": 0.8,
+      "sheen": 0.2,
+      "sss": 0.3,
+      "transmission": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "transparent_silk_ribbon",
+      "brdf": "GGX",
+      "base_color": "#E8F0F0",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.0,
+      "sheen": 0.7,
+      "sss": 0.1,
+      "transmission": 0.3,
+      "ior": 1.45
+    },
+    {
+      "name": "porcelain_skin_high_sss",
+      "brdf": "GGX",
+      "base_color": "#F5D5C5",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.75,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [
+    {
+      "type": "golden_bokeh_circles",
+      "density": 0.7,
+      "size": 0.08,
+      "color": "#FFD700",
+      "motion": "static_dof_blur"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "centered_portrait",
+      "horizon_position": 0.5,
+      "depth_layers": 2,
+      "symmetry_axis": "vertical",
+      "negative_space_ratio": 0.1
+    },
+    "projection": "perspective",
+    "fov_deg": 50,
+    "focal_length_mm": 85,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 6,
+      "yingwu": 9,
+      "suilei": 7,
+      "jingying": 9,
+      "chuanyi": 5
+    },
+    "void_ratio": 0.1,
+    "solid_void_ratio": 9.0,
+    "ink_levels": 4,
+    "ink_contrast": 0.7
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "ShallowDOF"], "notes": "Strong golden bloom threshold 0.7; circular bokeh particles in far DOF layer; crystal material transmission 0.85"},
+    "webgl": {"shaders": ["bokeh_disc_blur", "iridescent_fresnel", "sss_approx"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.7,
+    "source": "frame-analyzed",
+    "analysis_type": "artwork-visual-analysis",
+    "notes": "p值参数代码未在画面中获取，本批为p值效果视觉反推分析。本帧覆盖金色散景光斑、虹彩水晶折射、皮肤高SSS通透感三类p值效果。"
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "video_id": "7664213328496394938_p02",
+  "video_title": "敦煌残片金月镜面 / Dunhuang Fragment Golden Moon",
+  "duration_seconds": null,
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing museum surreal archaeology still",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": -0.3,
+    "color_grading": {
+      "lift": "#2A2520",
+      "gamma": "#5A4A3A",
+      "gain": "#E8D8B8",
+      "contrast": 1.2,
+      "saturation": 0.75,
+      "temperature_k": 3000
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "self-illuminated golden moon with museum spotlight",
+      "elevation_deg": 35,
+      "azimuth_deg": 90,
+      "intensity": 1.5,
+      "color_temp_k": 3000,
+      "color": "#D8A850"
+    },
+    "fill_ratio": 0.3,
+    "ambient_type": "hemispheric sky ambient",
+    "ambient_intensity": 0.25,
+    "ibl_intensity": 0.4
+  },
+  "shadows": {
+    "type": "soft museum low-key shadow",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 3.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "museum display dust haze",
+      "density": 0.02,
+      "near": 3.0,
+      "far": 30.0,
+      "color": "#4A3A2A",
+      "aerial_perspective": false
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.4,
+      "radius": 3.0,
+      "threshold": 0.8,
+      "smooth_width": 0.5,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.7,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 3,
+      "max_roughness": 0.2
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "cracked_mural_plaster",
+      "brdf": "GGX",
+      "base_color": "#3A4A3A",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.05,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "gold_foil_moon",
+      "brdf": "GGX",
+      "base_color": "#C89850",
+      "metallic": 0.9,
+      "roughness": 0.25,
+      "clearcoat": 0.4,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "dark_brown_background",
+      "brdf": "GGX",
+      "base_color": "#2A2520",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "weathered_rock_shore",
+      "brdf": "GGX",
+      "base_color": "#4A3A2A",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "feitian_skin_paint",
+      "brdf": "GGX",
+      "base_color": "#E8D8B8",
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "glitch_strata_stripes",
+      "brdf": "GGX",
+      "base_color": "#3A2A1A",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "type": "mirror_reflection_pool",
+    "base_color": "#2A2520",
+    "roughness": 0.05,
+    "reflection_strength": 0.9,
+    "ior": 1.33,
+    "sss": 0.0
+  },
+  "particles": [
+    {
+      "type": "mural_paint_flakes",
+      "density": 0.05,
+      "size": 0.005,
+      "color": "#8A7A5A",
+      "motion": "slow_fall"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "square_circle_geometric_dialogue",
+      "horizon_position": 0.5,
+      "depth_layers": 3,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.15
+    },
+    "projection": "perspective",
+    "fov_deg": 50,
+    "focal_length_mm": 50,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 8,
+      "yingwu": 7,
+      "suilei": 7,
+      "jingying": 7,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.15,
+    "solid_void_ratio": 5.67,
+    "ink_levels": 5,
+    "ink_contrast": 0.85
+  },
+  "library_mapping": {
+    "threejs": {
+      "effects": [
+        "FilmPass",
+        "BloomPass"
+      ],
+      "notes": "Square mural panel vs circular moon geometric dialogue; mirror reflection below"
+    },
+    "webgl": {
+      "shaders": [
+        "mural_crack_texture",
+        "moon_surface",
+        "mirror_reflection"
+      ]
+    }
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.7,
+    "source": "frame-analyzed",
+    "analysis_type": "visual-frame-description-analysis",
+    "notes": "Visual parameters from transcribed frame description. Square-rectangle panel + golden moon; glitch horizontal strata; mirror pool reflection."
+  }
+}

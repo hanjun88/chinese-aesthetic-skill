@@ -1,0 +1,192 @@
+{
+  "video_id": "7691976164189365114_p05",
+  "video_title": "雨荷承露 / Rain Lotus Receiving Dew",
+  "duration_seconds": null,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing cinematic still render with wet surface sheen and rain atmosphere",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic cool",
+    "exposure_ev": -0.1,
+    "color_grading": {
+      "lift": "#3A5A3A",
+      "gamma": "#6B8E6B",
+      "gain": "#FFFAFA",
+      "contrast": 1.08,
+      "saturation": 0.6,
+      "temperature_k": 6800
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "soft overcast rain-scattered diffuse light",
+      "elevation_deg": 35,
+      "azimuth_deg": 180,
+      "intensity": 1.1,
+      "color_temp_k": 6800,
+      "color": "#E8F0FF"
+    },
+    "fill_ratio": 0.85,
+    "ambient_type": "hemispheric overcast sky ambient",
+    "ambient_intensity": 0.75,
+    "ibl_intensity": 0.9
+  },
+  "shadows": {
+    "type": "very soft near-umbra shadow, rain-diffused",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 6.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "rain mist haze, cool blue-gray atmosphere",
+      "density": 0.06,
+      "near": 3.0,
+      "far": 60.0,
+      "color": "#B0C4DE",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.15,
+      "radius": 2.5,
+      "threshold": 0.85,
+      "smooth_width": 0.1,
+      "tint": "#F0F8FF"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.35,
+      "radius": 0.4
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 0.25
+    }
+  },
+  "materials": [
+    {
+      "name": "giant_gray_green_lotus_leaves",
+      "brdf": "GGX",
+      "base_color": "#6B8E6B",
+      "metallic": 0.0,
+      "roughness": 0.45,
+      "clearcoat": 0.4,
+      "sheen": 0.2,
+      "sss": 0.1,
+      "transmission": 0.05,
+      "ior": 1.45
+    },
+    {
+      "name": "glistening_raindrops_on_leaves",
+      "brdf": "GGX",
+      "base_color": "#C0C0C0",
+      "metallic": 0.0,
+      "roughness": 0.05,
+      "clearcoat": 1.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.8,
+      "ior": 1.33
+    },
+    {
+      "name": "white_silk_trailing_hanfu",
+      "brdf": "GGX",
+      "base_color": "#FFFAFA",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.0,
+      "sheen": 0.6,
+      "sss": 0.15,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "natural_skin_no_retouch",
+      "brdf": "GGX",
+      "base_color": "#D4A574",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.4,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [
+    {
+      "type": "slanting_rain_streaks",
+      "density": 0.6,
+      "size": 0.008,
+      "color": "#E0E8F0",
+      "motion": "diagonal_fall"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "encircling_layered",
+      "horizon_position": 0.6,
+      "depth_layers": 3,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.2
+    },
+    "projection": "perspective",
+    "fov_deg": 70,
+    "focal_length_mm": 30,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 7,
+      "jingying": 8,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.2,
+    "solid_void_ratio": 4.0,
+    "ink_levels": 4,
+    "ink_contrast": 0.6
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "FilmPass"], "notes": "Subtle bloom on raindrop highlights; rain streak particle system"},
+    "webgl": {"shaders": ["rain_streak_frag", "wet_leaf_clearcoat"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.63,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis-with-structured-grid",
+    "notes": "Rich 7-field structured analysis. Figure ratio ~15% is the highest in batch (8组中最高). Rain/zen atmosphere explicitly stated."
+  }
+}

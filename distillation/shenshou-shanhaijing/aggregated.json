@@ -1,0 +1,105 @@
+{
+  "batch_id": "shenshou-shanhaijing",
+  "batch_title": "神兽主题图文蒸馏（四圣兽 + 鎏金山海经）",
+  "source": "抖音图文笔记 7684127920587734196（星辰鲸起·四圣兽）+ 7675998811990347008（X-Pem·鎏金山海经）",
+  "authors": ["星辰鲸起", "X-Pem"],
+  "publish_dates": ["2026-09-11", "2026-08-20"],
+  "sample_count": 13,
+  "sample_type": "image_carousel_prompts",
+  "analysis_method": "prompt-derived",
+  "wufang_zhengse_distribution": {
+    "qing": 0.38,
+    "chi": 0.05,
+    "huang": 0.27,
+    "hei": 0.10,
+    "bai": 0.20,
+    "_note": "∑=1.00. 从各image_NNN.json的materials[].base_color/water/lighting.key_light.color提取主色hex后映射。青(深蓝/靛青/午夜蓝夜底 #1A2A4C~#3A5A8C)主导，为03鎏金系列统一夜底；黄(鎏金/液态金/熔融琥珀 #D89530~#E8A030)是本批签名强调色；白(珍珠白/淡玉/银白 #C8D8D0~#F0E8D8)为半透明玉质兽身；黑(墨黑/苍灰 #2A2E35~#4A4A52)集中于玄武/九尾狐；赤(朱砂/朱红 #C8302A~#D85A2A)仅作点缀(朱雀焰/烛阴蛇/鹿蜀尾/帝江核心)。"
+  },
+  "color_grading": {
+    "contrast": {"mean": 1.13, "median": 1.12, "range": [1.1, 1.2], "n": 13},
+    "saturation": {"mean": 0.8, "median": 0.85, "range": [0.55, 0.92], "n": 13, "low_end_note": "image_005九尾狐 --style raw 低饱和=0.55为下限；次低image_004玄武=0.60，未达1.5×离群阈值"},
+    "temperature_k": {"mean": 5985, "median": 5700, "range": [4200, 8500], "n": 13, "bracket_note": "image_002白虎黄昏=4200K最暖；image_004玄武冷月=8500K最冷。两端为题材色温，无≥1.5×次高离群"}
+  },
+  "lighting": {
+    "key_light_elevation_deg": {"mean": 44.6, "median": 50, "range": [12, 60], "n": 13, "low_note": "image_002白虎=12°为黄昏低角度(次低image_003朱雀=15°)，未达离群阈值"},
+    "key_light_intensity": {"mean": 1.68, "median": 1.6, "range": [1.2, 2.4], "n": 13},
+    "fill_ratio": {"mean": 0.32, "median": 0.32, "range": [0.2, 0.4], "n": 13}
+  },
+  "camera": {
+    "fov_deg": {"mean": 67.1, "median": 58, "range": [55, 90], "n": 13, "wide_note": "image_001青龙与image_004玄武均=90°超广角极端仰视；次高image_003朱雀=85°，未达1.5×离群"},
+    "focal_length_mm": {"mean": 36.2, "median": 45, "range": [14, 50], "n": 13},
+    "depth_layers": {"mean": 3.85, "median": 4, "range": [3, 4], "n": 13},
+    "negative_space_ratio": {"mean": 0.31, "median": 0.3, "range": [0.2, 0.4], "n": 13}
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": {"mean": 8.77, "median": 9, "range": [8, 9], "n": 13},
+      "gufa": {"mean": 6.77, "median": 7, "range": [6, 8], "n": 13},
+      "yingwu": {"mean": 8.0, "median": 8, "range": [7, 9], "n": 13},
+      "suilei": {"mean": 8.31, "median": 8, "range": [6, 9], "n": 13},
+      "jingying": {"mean": 8.54, "median": 9, "range": [8, 9], "n": 13},
+      "chuanyi": {"mean": 7.08, "median": 7, "range": [6, 8], "n": 13}
+    }
+  },
+  "aspect_ratio_distribution": {
+    "16:9": {"count": 5, "samples": ["image_001", "image_002", "image_003", "image_004", "image_005"], "resolution": {"width": 1920, "height": 1080}, "source": "note02 星辰鲸起四圣兽系列"},
+    "3:4": {"count": 8, "samples": ["image_006", "image_007", "image_008", "image_009", "image_010", "image_011", "image_012", "image_013"], "resolution": {"width": 1080, "height": 1440}, "source": "note03 X-Pem 鎏金山海经系列"}
+  },
+  "gilded_aesthetic_occurrence": {
+    "images_with_gilded_or_golden_luminous_material": 10,
+    "total": 13,
+    "rate": 0.77,
+    "samples": ["image_001", "image_006", "image_007", "image_008", "image_009", "image_010", "image_011", "image_012", "image_013"],
+    "_note": "严格高金属度鎏金材质(metallic≥0.9)出现于 image_001青龙鎏金鳞边、image_006液态金脉、image_008鎏金云纹、image_009熔融金丝虎斑、image_010金丝云纹、image_012金箔鳞边。note03全部8张均为鎏金风格(液态金皮下流动/金箔勾边/悬浮金箔)。未命中：image_002白虎(黄昏金光非金属)、image_003朱雀(焰羽非金)、image_004玄武(仅金眼光)、image_005九尾狐(--style raw写实暗调无金)。"
+  },
+  "shousou_type_distribution": {
+    "dragon_form": {"count": 1, "samples": ["image_001"]},
+    "tiger_form": {"count": 1, "samples": ["image_002"]},
+    "bird_phoenix_crane_form": {"count": 2, "samples": ["image_003", "image_007"]},
+    "tortoise_serpent_combo": {"count": 1, "samples": ["image_004"]},
+    "fox_form": {"count": 2, "samples": ["image_005", "image_006"]},
+    "ox_single_leg": {"count": 1, "samples": ["image_008"]},
+    "horse_form": {"count": 1, "samples": ["image_009"]},
+    "serpent_human_face": {"count": 1, "samples": ["image_010"]},
+    "faceless_sack_deity": {"count": 2, "samples": ["image_011", "image_013"]},
+    "carp_bird_chimera": {"count": 1, "samples": ["image_012"]}
+  },
+  "postprocessing_signals": {
+    "bloom_enabled": {"count": 12, "note": "仅image_005九尾狐(--style raw写实)关闭bloom；03鎏金8张全部强bloom柔焦光辉"},
+    "god_rays_enabled": {"count": 4, "samples": ["image_001", "image_003", "image_006", "image_007"], "note": "青龙圣光体积光、朱雀丁达尔、青丘月晕、双鹤月光体积光"},
+    "motion_blur_enabled": {"count": 1, "samples": ["image_003"], "note": "仅朱雀翅膀尾羽动态模糊"},
+    "water_not_null": {"count": 6, "samples": ["image_001", "image_004", "image_007", "image_008", "image_009", "image_010"]}
+  },
+  "negative_prompt_frequency": {
+    "text_watermark_logo": 8,
+    "modern_buildings": 8,
+    "anatomy_deformity_limb_count_error": 8,
+    "solid_metal_statue": 3,
+    "face_eyes_mouth": 2,
+    "humanoid_torso": 1,
+    "wings_on_wingless_beast": 1,
+    "extra_legs_horns": 1,
+    "rider_saddle_armor": 1,
+    "_note": "统计自note03全部8张(每张含MJ原生--no行 + 反推负面卡片)。note02四圣兽主系列无显式负面段。text/watermark/logo与modern_buildings为8/8强制项。"
+  },
+  "excluded_from_batch": {
+    "note02_slide10_diaochan": "貂蝉角色设计(GPT-Image-2古风赛博人物)，偏离神兽主题，不纳入",
+    "note02_slide11_guanyu": "关羽Cyber-Han人物(EN)，偏离神兽主题，不纳入",
+    "note02_slide12_harbor_city": "未来海港城概念建筑(EN)，偏离神兽主题，不纳入"
+  },
+  "outlier_detection": {
+    "threshold": "≥1.5×次高值",
+    "violations": 0,
+    "_note": "无样本达到1.5×次高离群阈值。区间 bracketing 样本：色温两端 image_002白虎=4200K(暖黄昏) vs image_004玄武=8500K(冷月)；广角端 image_001青龙/image_004玄武=90°超广角；低饱和端 image_005九尾狐=0.55(raw写实)。均为题材驱动的合理区间端点，非数据错误离群。"
+  },
+  "DATA_QUALITY_NOTE": [
+    "本批次为prompt-derived分析，所有数值为从中英双语Midjourney提示词文本推断的INTERPRETATION级数据，非帧分析直采；confidence.overall=0.60~0.62。",
+    "五方正色仅在aggregated.json层计算(∑=1.00)，hex字符串不参与数值聚合；单图image_*.json无color_system/wufang_zhengse键。",
+    "note02补充图排除说明：slide_10貂蝉(GPT-Image-2人物)、slide_11关羽(Cyber-Han人物)、slide_12未来海港城(建筑)三条偏离神兽主题，按任务要求不纳入本批，仅image_005(=note02 slide_13山海经九尾狐)纳入。",
+    "画幅混合：5张16:9横版(note02四圣兽 1920×1080) + 8张3:4竖版(note03鎏金山海经 1080×1440)，跨画幅比较camera/fov时已分别记录。",
+    "双语提示词翻译一致性：note03每条均含中文正向+ENGLISH PROMPT两段，内容高度对应(中英互译)，本批以中文段为主、英文段交叉核验，未发现语义冲突。",
+    "hex颜色为基于提示词画面描述与统一色盘的估算值，非取色器实测。",
+    "03的负面提示词分两层：MJ原生--no参数行(text watermark logo + 神兽专属项)与作者反推负面卡片(非原始生成参数，解剖畸形/透视错误等)，后者已纳入taboo统计但标注为反推。",
+    "duration_seconds/fps全部为null(图文素材)，camera.motion全部static；仅image_003朱雀有motion_blur。"
+  ]
+}

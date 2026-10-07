@@ -1,0 +1,201 @@
+{
+  "video_id": "7685783230528289531_p06",
+  "video_title": "黑水红灯 / Black Water Red Lamp",
+  "duration_seconds": null,
+  "resolution": {"width": 1920, "height": 1440},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing cinematic night landscape render with fine film grain and deep textured blacks",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": -1.0,
+    "color_grading": {
+      "lift": "#0A0A12",
+      "gamma": "#404048",
+      "gain": "#C0C0C8",
+      "contrast": 1.15,
+      "saturation": 0.85,
+      "temperature_k": 4000
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "single red paper lantern as sole practical light source",
+      "elevation_deg": 10,
+      "azimuth_deg": 90,
+      "intensity": 0.9,
+      "color_temp_k": 4000,
+      "color": "#FF4444"
+    },
+    "fill_ratio": 0.15,
+    "ambient_type": "dim cool grey night ambient",
+    "ambient_intensity": 0.2,
+    "ibl_intensity": 0.2
+  },
+  "shadows": {
+    "type": "soft contact shadow",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 8.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "low drifting mist over dark lake",
+      "density": 0.1,
+      "near": 5.0,
+      "far": 100.0,
+      "color": "#2A2E38",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.4,
+      "radius": 4.0,
+      "threshold": 0.6,
+      "smooth_width": 0.15,
+      "tint": "#FF4444"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.4,
+      "radius": 0.4
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 0.6,
+      "max_roughness": 0.2
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "dark_lake_water",
+      "brdf": "GGX",
+      "base_color": "#0A0A18",
+      "metallic": 0.0,
+      "roughness": 0.08,
+      "clearcoat": 0.5,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.33
+    },
+    {
+      "name": "charcoal_karst_peaks",
+      "brdf": "GGX",
+      "base_color": "#1C1C22",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "wooden_skiff",
+      "brdf": "GGX",
+      "base_color": "#2A2018",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "black_robe_boatman",
+      "brdf": "GGX",
+      "base_color": "#141418",
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "red_paper_lantern",
+      "brdf": "GGX",
+      "base_color": "#E74C3C",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.4,
+      "transmission": 0.7,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "color_shallow": "#1A1A2E",
+    "color_deep": "#050510",
+    "roughness": 0.08,
+    "motion": "calm_with_ripples"
+  },
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "vertical_reflection_composition",
+      "horizon_position": 0.5,
+      "depth_layers": 4,
+      "symmetry_axis": "vertical_reflection_axis",
+      "negative_space_ratio": 0.35
+    },
+    "projection": "perspective",
+    "fov_deg": 50,
+    "focal_length_mm": 60,
+    "aspect_ratio": "4:3",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 8,
+      "jingying": 8,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.35,
+    "solid_void_ratio": 1.86,
+    "ink_levels": 6,
+    "ink_contrast": 0.92
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["FilmPass", "BloomPass", "Reflector"], "notes": "BloomPass on lantern halation; Reflector for vertical red reflection; very low-key exposure retaining black texture"},
+    "webgl": {"shaders": ["film_grain", "lantern_halation", "ripple_reflection"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.6,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis",
+    "notes": "All visual parameters inferred from English Midjourney prompt text and caption methodology, not from frame analysis. Numeric values are INTERPRETATION-level estimates."
+  }
+}

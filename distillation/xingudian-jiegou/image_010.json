@@ -1,0 +1,251 @@
+{
+  "video_id": "7664213328496394938_p05",
+  "video_title": "解构玉璧金缮 / Deconstructed Jade Bi Kintsugi",
+  "duration_seconds": null,
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing museum-grade surreal deconstructed jade bi render",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": -0.1,
+    "color_grading": {
+      "lift": "#1A2020",
+      "gamma": "#7A8A7A",
+      "gain": "#E8D8B8",
+      "contrast": 1.2,
+      "saturation": 0.8,
+      "temperature_k": 4800
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "overcast diffuse soft light with jade translucency and kintsugi highlights",
+      "elevation_deg": 55,
+      "azimuth_deg": 180,
+      "intensity": 1.8,
+      "color_temp_k": 5000,
+      "color": "#D8DCC8"
+    },
+    "fill_ratio": 0.4,
+    "ambient_type": "hemispheric sky ambient",
+    "ambient_intensity": 0.5,
+    "ibl_intensity": 0.8
+  },
+  "shadows": {
+    "type": "soft overcast diffuse shadow",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 4.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "thin archaeological dust over desert pool",
+      "density": 0.04,
+      "near": 5.0,
+      "far": 60.0,
+      "color": "#B8B0A0",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.15,
+      "radius": 3.0,
+      "threshold": 0.8,
+      "smooth_width": 0.5,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.7,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 3,
+      "max_roughness": 0.2
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "celadon_jade_disc_segment",
+      "brdf": "GGX",
+      "base_color": "#7A8A7A",
+      "metallic": 0.0,
+      "roughness": 0.25,
+      "clearcoat": 0.5,
+      "sheen": 0.3,
+      "sss": 0.25,
+      "transmission": 0.4,
+      "ior": 1.45
+    },
+    {
+      "name": "kintsugi_gold_crack",
+      "brdf": "GGX",
+      "base_color": "#D8A848",
+      "metallic": 0.95,
+      "roughness": 0.15,
+      "clearcoat": 0.5,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "ink_black_mountain_in_ring",
+      "brdf": "GGX",
+      "base_color": "#1A2020",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "cinnabar_palace_wall_in_ring",
+      "brdf": "GGX",
+      "base_color": "#A83828",
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "gold_bamboo_in_ring",
+      "brdf": "GGX",
+      "base_color": "#C89848",
+      "metallic": 0.6,
+      "roughness": 0.4,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "bronze_hunyi_instrument",
+      "brdf": "GGX",
+      "base_color": "#6A5A3A",
+      "metallic": 0.85,
+      "roughness": 0.55,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "sand_ochre_ground",
+      "brdf": "GGX",
+      "base_color": "#B88858",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "type": "desert_pool_reflection",
+    "base_color": "#3A4A4A",
+    "roughness": 0.1,
+    "reflection_strength": 0.85,
+    "ior": 1.33,
+    "sss": 0.0
+  },
+  "particles": [
+    {
+      "type": "floating_jade_shards",
+      "density": 0.2,
+      "size": 0.015,
+      "color": "#7A8A7A",
+      "motion": "slow_float"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "central_symmetric_circular_device",
+      "horizon_position": 0.5,
+      "depth_layers": 4,
+      "symmetry_axis": "vertical_axis",
+      "negative_space_ratio": 0.2
+    },
+    "projection": "perspective",
+    "fov_deg": 40,
+    "focal_length_mm": 60,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 8,
+      "yingwu": 8,
+      "suilei": 9,
+      "jingying": 9,
+      "chuanyi": 8
+    },
+    "void_ratio": 0.2,
+    "solid_void_ratio": 4.0,
+    "ink_levels": 6,
+    "ink_contrast": 0.88
+  },
+  "library_mapping": {
+    "threejs": {
+      "effects": [
+        "FilmPass",
+        "BloomPass"
+      ],
+      "notes": "Iconic kintsugi jade bi; 4 ring segments with mini landscapes; bronze instruments orbit; desert pool reflection"
+    },
+    "webgl": {
+      "shaders": [
+        "jade_sss",
+        "kintsugi_crack",
+        "mini_landscape_in_ring",
+        "bronze_patina"
+      ]
+    }
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.72,
+    "source": "frame-analyzed",
+    "analysis_type": "visual-frame-description-analysis",
+    "notes": "Most iconic image matching caption prompt. Visual parameters from transcribed frame description. Celadon/kintsugi/cinnabar quintessential palette."
+  }
+}

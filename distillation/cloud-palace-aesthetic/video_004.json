@@ -1,0 +1,229 @@
+{
+  "video_id": "douyin_7668672154954779938_p04",
+  "video_title": "云端惊鸿 / A Glimpse of the Cloud Palace",
+  "duration_seconds": 47.0,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": 24,
+  "rendering": {
+    "render_path": "AI-generated cinematic Chinese palace at dusk, unified warm golden hour tone, vermilion pillars and black tile roofs, framed views through moon gates and lattice windows",
+    "antialiasing": "TAA",
+    "tone_mapping": "filmic warm",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#3A2A1A",
+      "gamma": "#C8783A",
+      "gain": "#E8C87A",
+      "contrast": 0.6,
+      "saturation": 0.48,
+      "temperature_k": 4500
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "low-angle setting sun backlight, warm golden hour",
+      "elevation_deg": 15,
+      "azimuth_deg": 180,
+      "intensity": 1.8,
+      "color_temp_k": 4500,
+      "color": "#F5C878"
+    },
+    "fill_ratio": 0.35,
+    "ambient_type": "warm dusk sky ambient",
+    "ambient_intensity": 0.4,
+    "ibl_intensity": 0.6
+  },
+  "shadows": {
+    "type": "long warm backlit shadow, silhouettes against setting sun",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 2.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "volumetric cloud sea in warm dusk light",
+      "density": 0.1,
+      "near": 3.0,
+      "far": 200.0,
+      "color": "#D89858",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.3,
+      "radius": 0.6,
+      "threshold": 0.8,
+      "smooth_width": 0.2,
+      "tint": "#FFD898"
+    },
+    "ao": {
+      "type": "subtle SSAO",
+      "intensity": 0.4,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 1,
+      "max_roughness": 0.1
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 0.15
+    }
+  },
+  "materials": [
+    {
+      "name": "black_ceramic_roof_tile",
+      "brdf": "GGX",
+      "base_color": "#2A2A2A",
+      "metallic": 0.1,
+      "roughness": 0.35,
+      "clearcoat": 0.3,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "red_lacquer_wall",
+      "brdf": "GGX",
+      "base_color": "#8B2A1A",
+      "metallic": 0.0,
+      "roughness": 0.25,
+      "clearcoat": 0.4,
+      "sheen": 0.1,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "gilt_wood_carving",
+      "brdf": "GGX",
+      "base_color": "#C8783A",
+      "metallic": 0.5,
+      "roughness": 0.4,
+      "clearcoat": 0.3,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "warm_silk_robe_vermilion",
+      "brdf": "GGX",
+      "base_color": "#B83A2A",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.5,
+      "sss": 0.15,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "stone_bridge_railing_weathered",
+      "brdf": "GGX",
+      "base_color": "#4A5A6A",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "blue_white_porcelain_vase",
+      "brdf": "GGX",
+      "base_color": "#5A8AB8",
+      "metallic": 0.0,
+      "roughness": 0.2,
+      "clearcoat": 0.7,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    }
+  ],
+  "water": {
+    "type": "calm water channel and waterfall in cloud sea",
+    "color": "#4A5A6A",
+    "roughness": 0.1,
+    "reflection_strength": 0.7,
+    "ripple_density": 0.1
+  },
+  "particles": [
+    {
+      "type": "cloud_mist_warm",
+      "density": 0.25,
+      "size": 0.08,
+      "color": "#D89858",
+      "motion": "slow_flow"
+    },
+    {
+      "type": "sunset_dust_particles",
+      "density": 0.1,
+      "size": 0.01,
+      "color": "#E8C87A",
+      "motion": "gentle_drift"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "central_axis_causeway_with_framed_views",
+      "horizon_position": 0.5,
+      "depth_layers": 5,
+      "symmetry_axis": "vertical_center",
+      "negative_space_ratio": 0.28
+    },
+    "projection": "perspective",
+    "fov_deg": 55,
+    "focal_length_mm": 35,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "dolly_in",
+      "speed": 0.2,
+      "easing": "ease_in_out",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 8,
+      "yingwu": 8,
+      "suilei": 8,
+      "jingying": 9,
+      "chuanyi": 8
+    },
+    "void_ratio": 0.28,
+    "solid_void_ratio": 2.57,
+    "ink_levels": 5,
+    "ink_contrast": 0.6
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "SAOPass", "Reflector"], "notes": "6/16 frames strict central-axis one-point perspective (frame_001/002/007/008/015/016). 3/16 framed views (lattice window frame_006, moon gate frame_010/011). Dolly in along causeway/bridge (8 frames dominant). NO god_rays enabled — cloud volume only, no strong light shafts. Bloom on setting sun discs."},
+    "webgl": {"shaders": ["dusk_cloud_volume", "lacquer_pillar_brdf", "moon_gate_frame_mask"]}
+  },
+  "keyframes_analyzed": 16,
+  "confidence": {
+    "overall": 0.85,
+    "source": "frame-analyzed",
+    "analysis_type": "keyframe-visual-analysis",
+    "notes": "16 keyframes analyzed from 47.0s video. UNIFIED 4500K warm dusk tone across all frames (outlier vs other 3 videos at 5500-6500K cool). No prompt text overlays — only red seal watermark 'Yuer China' bottom-right. Poetic voiceover caption NOT burned into video (audio-only). resolution=1920x1080 content resolution. fps=24 assumed. Several keyframes are same-camera micro-animation pairs (001/002, 004/005, 007/008, 010/011, 012/013, 015/016) confirming slow continuous camera movement. Colors visual estimate."
+  }
+}

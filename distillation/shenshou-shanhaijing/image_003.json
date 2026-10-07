@@ -1,0 +1,204 @@
+{
+  "video_id": "7684127920587734196_s04",
+  "video_title": "朱雀飞越云海日出 / Vermilion Bird over Sunrise Clouds",
+  "duration_seconds": null,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing cinematic Chinese myth fantasy render, true photographic texture, epic grand scale",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#1A2A3A",
+      "gamma": "#6A6A78",
+      "gain": "#F0C890",
+      "contrast": 1.18,
+      "saturation": 0.92,
+      "temperature_k": 5200
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "early-morning sunrise golden backlight piercing clouds, Tyndall volumetric effect",
+      "elevation_deg": 15,
+      "azimuth_deg": 90,
+      "intensity": 2.4,
+      "color_temp_k": 4800,
+      "color": "#F0C070"
+    },
+    "fill_ratio": 0.2,
+    "ambient_type": "cool blue cloud ambient",
+    "ambient_intensity": 0.35,
+    "ibl_intensity": 0.7
+  },
+  "shadows": {
+    "type": "cool blue rim shadow against warm golden rim light",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 3.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "rolling churning cloud sea",
+      "density": 0.07,
+      "near": 20.0,
+      "far": 350.0,
+      "color": "#A8B8C8",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": true,
+      "technique": "Tyndall light beams through cloud breaks from left sunrise",
+      "light_elevation_deg": 15,
+      "density": 0.22,
+      "weight": 0.55,
+      "decay": 0.9,
+      "exposure": 1.15,
+      "medium": "cloud scattering medium",
+      "phase_function": "henyey_greenstein",
+      "color": "#F0C070"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.5,
+      "radius": 5.0,
+      "threshold": 0.75,
+      "smooth_width": 0.35,
+      "tint": "#E89545"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.35,
+      "radius": 0.4
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 0.5
+    }
+  },
+  "materials": [
+    {
+      "name": "flowing_flame_feathers",
+      "brdf": "GGX",
+      "base_color": "#D85A2A",
+      "metallic": 0.0,
+      "roughness": 0.45,
+      "clearcoat": 0.2,
+      "sheen": 0.7,
+      "sss": 0.3,
+      "transmission": 0.1,
+      "ior": 1.45
+    },
+    {
+      "name": "fiery_tail_plumes",
+      "brdf": "GGX",
+      "base_color": "#E89545",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.2,
+      "sheen": 0.7,
+      "sss": 0.35,
+      "transmission": 0.15,
+      "ior": 1.45
+    },
+    {
+      "name": "peacock_eye_feather_pattern",
+      "brdf": "GGX",
+      "base_color": "#3A5A7A",
+      "metallic": 0.1,
+      "roughness": 0.35,
+      "clearcoat": 0.4,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "floating_palace_cloud",
+      "brdf": "GGX",
+      "base_color": "#A8B8C8",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.3,
+      "transmission": 0.2,
+      "ior": 1.3
+    },
+    {
+      "name": "stone_pagoda_layers",
+      "brdf": "GGX",
+      "base_color": "#8A8078",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [
+    {
+      "type": "drifting_flame_embers",
+      "density": 0.25,
+      "size": 0.006,
+      "color": "#E89545",
+      "motion": "trail_behind_wings"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "rear_tracking_low_dive_central_subject",
+      "horizon_position": 0.4,
+      "depth_layers": 4,
+      "symmetry_axis": "vertical_near_center",
+      "negative_space_ratio": 0.2
+    },
+    "projection": "perspective",
+    "fov_deg": 85,
+    "focal_length_mm": 16,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 9,
+      "jingying": 8,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.2,
+    "solid_void_ratio": 4.0,
+    "ink_levels": 6,
+    "ink_contrast": 0.9
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["GodRaysPass", "BloomPass", "MotionBlurPass", "FogExp2"], "notes": "GodRaysPass for left sunrise Tyndall beams; Bloom on flame body; MotionBlurPass on wings and long tail plumes; strong warm-cool contrast grading"},
+    "webgl": {"shaders": ["flame_feather_emission", "cloud_churn"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.6,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis",
+    "notes": "All visual parameters inferred from Chinese Midjourney v8.2 prompt text, not from frame analysis. Numeric values are INTERPRETATION-level estimates."
+  }
+}

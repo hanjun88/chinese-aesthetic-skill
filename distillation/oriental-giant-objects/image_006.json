@@ -1,0 +1,192 @@
+{
+  "video_id": "7691976164189365114_p08",
+  "video_title": "蒲公英云海 / Dandelion Cloud Sea",
+  "duration_seconds": null,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing cinematic still render with high-altitude clarity and translucent seed glow",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic bright",
+    "exposure_ev": 0.4,
+    "color_grading": {
+      "lift": "#B0C4DE",
+      "gamma": "#87CEEB",
+      "gain": "#FFFFFF",
+      "contrast": 1.08,
+      "saturation": 0.8,
+      "temperature_k": 5800
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "strong high-altitude backlight, translucent seed edges glowing",
+      "elevation_deg": 55,
+      "azimuth_deg": 180,
+      "intensity": 2.0,
+      "color_temp_k": 5800,
+      "color": "#FFFFFF"
+    },
+    "fill_ratio": 0.5,
+    "ambient_type": "hemispheric bright sky ambient with cloud bounce",
+    "ambient_intensity": 0.7,
+    "ibl_intensity": 0.95
+  },
+  "shadows": {
+    "type": "soft shadow, backlit rim light on figure",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 3.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "cloud sea below, bright and voluminous",
+      "density": 0.05,
+      "near": 10.0,
+      "far": 80.0,
+      "color": "#FFFFFF",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.3,
+      "radius": 2.5,
+      "threshold": 0.8,
+      "smooth_width": 0.15,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, minimal",
+      "intensity": 0.2,
+      "radius": 0.3
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 0.3
+    }
+  },
+  "materials": [
+    {
+      "name": "giant_white_dandelion_clock",
+      "brdf": "GGX",
+      "base_color": "#FFFFFF",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.4,
+      "sss": 0.2,
+      "transmission": 0.4,
+      "ior": 1.35
+    },
+    {
+      "name": "blue_green_dandelion_core",
+      "brdf": "GGX",
+      "base_color": "#4A7C59",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "white_silk_gown_pale_pink_tint",
+      "brdf": "GGX",
+      "base_color": "#FFF0F5",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.0,
+      "sheen": 0.6,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "fluffy_cloud_sea",
+      "brdf": "GGX",
+      "base_color": "#FFFFFF",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.2,
+      "sss": 0.3,
+      "transmission": 0.1,
+      "ior": 1.3
+    }
+  ],
+  "water": null,
+  "particles": [
+    {
+      "type": "drifting_dandelion_seeds",
+      "density": 0.7,
+      "size": 0.015,
+      "color": "#FFFFFF",
+      "motion": "radial_drift_outward"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "radial_center",
+      "horizon_position": 0.7,
+      "depth_layers": 3,
+      "symmetry_axis": "vertical",
+      "negative_space_ratio": 0.3
+    },
+    "projection": "perspective",
+    "fov_deg": 80,
+    "focal_length_mm": 24,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 7,
+      "jingying": 8,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.3,
+    "solid_void_ratio": 2.33,
+    "ink_levels": 4,
+    "ink_contrast": 0.6
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass"], "notes": "Bloom on backlit seed edges; radial particle system"},
+    "webgl": {"shaders": ["dandelion_seed_vertex", "cloud_volume_frag"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.62,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis-with-structured-grid",
+    "notes": "Rich 7-field structured analysis. Radial composition with human-vs-giant narrative tension (woman pulling dandelion stem lines). Backlit translucent seeds."
+  }
+}

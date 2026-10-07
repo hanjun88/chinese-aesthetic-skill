@@ -1,0 +1,238 @@
+{
+  "video_id": "7664213328496394938_p04",
+  "video_title": "月牙石窟金瀑 / Crescent Grotto Golden Waterfall",
+  "duration_seconds": null,
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing surreal religious geography still",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#3A4A4A",
+      "gamma": "#7A8A9A",
+      "gain": "#F0E8D8",
+      "contrast": 1.1,
+      "saturation": 0.8,
+      "temperature_k": 3200
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "dusk soft side light with grotto window warm interior glow",
+      "elevation_deg": 25,
+      "azimuth_deg": 260,
+      "intensity": 1.8,
+      "color_temp_k": 3200,
+      "color": "#FFE8B8"
+    },
+    "fill_ratio": 0.35,
+    "ambient_type": "hemispheric sky ambient",
+    "ambient_intensity": 0.4,
+    "ibl_intensity": 0.5
+  },
+  "shadows": {
+    "type": "soft dusk shadow",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 3.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "desert twilight haze",
+      "density": 0.04,
+      "near": 8.0,
+      "far": 100.0,
+      "color": "#C8C0A8",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.25,
+      "radius": 3.0,
+      "threshold": 0.8,
+      "smooth_width": 0.5,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.6,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 2,
+      "max_roughness": 0.2
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "slate_blue_sky",
+      "brdf": "GGX",
+      "base_color": "#5A6A7A",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "sandstone_grotto_cliff",
+      "brdf": "GGX",
+      "base_color": "#C89868",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "white_crescent_moon",
+      "brdf": "GGX",
+      "base_color": "#F0F0E8",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.5,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "white_cumulus_cloud",
+      "brdf": "GGX",
+      "base_color": "#F0E8D8",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.3,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "golden_light_waterfall",
+      "brdf": "GGX",
+      "base_color": "#E8B868",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.3,
+      "transmission": 0.4,
+      "ior": 1.45
+    },
+    {
+      "name": "stepped_stone_pool",
+      "brdf": "GGX",
+      "base_color": "#8A7A68",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "type": "stepped_reflection_pool",
+    "base_color": "#3A4A4A",
+    "roughness": 0.1,
+    "reflection_strength": 0.8,
+    "ior": 1.33,
+    "sss": 0.0
+  },
+  "particles": [
+    {
+      "type": "desert_dust",
+      "density": 0.15,
+      "size": 0.01,
+      "color": "#C8B898",
+      "motion": "slow_drift"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "vertical_golden_waterfall_axis",
+      "horizon_position": 0.5,
+      "depth_layers": 4,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.3
+    },
+    "projection": "perspective",
+    "fov_deg": 45,
+    "focal_length_mm": 55,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 7,
+      "yingwu": 7,
+      "suilei": 7,
+      "jingying": 7,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.3,
+    "solid_void_ratio": 2.33,
+    "ink_levels": 5,
+    "ink_contrast": 0.75
+  },
+  "library_mapping": {
+    "threejs": {
+      "effects": [
+        "FilmPass",
+        "BloomPass"
+      ],
+      "notes": "Grotto cliff right side; golden light waterfall from cloud to pool; left desert blank"
+    },
+    "webgl": {
+      "shaders": [
+        "grotto_window_glow",
+        "golden_light_waterfall",
+        "desert_dust"
+      ]
+    }
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.7,
+    "source": "frame-analyzed",
+    "analysis_type": "visual-frame-description-analysis",
+    "notes": "Visual parameters from transcribed frame description. Crescent moon; Dunhuang-style grottoes; golden light waterfall; concentric halo on left desert."
+  }
+}

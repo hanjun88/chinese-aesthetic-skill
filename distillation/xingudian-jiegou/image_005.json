@@ -1,0 +1,250 @@
+{
+  "video_id": "7664213328496394938_p00",
+  "video_title": "东方解构门户 / Eastern Deconstructed Portal (caption prompt)",
+  "duration_seconds": null,
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing museum-grade surreal deconstructed wallpaper render",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#1A1A1A",
+      "gamma": "#7A8A7A",
+      "gain": "#F0E6D2",
+      "contrast": 1.2,
+      "saturation": 0.85,
+      "temperature_k": 5000
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "dramatic backlight with museum diffuse spotlight",
+      "elevation_deg": 45,
+      "azimuth_deg": 180,
+      "intensity": 2.2,
+      "color_temp_k": 5000,
+      "color": "#E8DCC0"
+    },
+    "fill_ratio": 0.35,
+    "ambient_type": "hemispheric sky ambient",
+    "ambient_intensity": 0.4,
+    "ibl_intensity": 0.7
+  },
+  "shadows": {
+    "type": "soft museum diffuse shadow",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 3.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "thin archaeological dust haze",
+      "density": 0.03,
+      "near": 5.0,
+      "far": 80.0,
+      "color": "#C8C0A8",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.2,
+      "radius": 3.0,
+      "threshold": 0.8,
+      "smooth_width": 0.5,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.65,
+      "radius": 0.5
+    },
+    "ssr": {
+      "enabled": true,
+      "quality": 2,
+      "max_roughness": 0.2
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "celadon_jade_disc",
+      "brdf": "GGX",
+      "base_color": "#7A8A7A",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.4,
+      "sheen": 0.3,
+      "sss": 0.2,
+      "transmission": 0.35,
+      "ior": 1.45
+    },
+    {
+      "name": "kintsugi_gold_crack",
+      "brdf": "GGX",
+      "base_color": "#D8A848",
+      "metallic": 0.9,
+      "roughness": 0.2,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "ink_black_mountain",
+      "brdf": "GGX",
+      "base_color": "#1A2020",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "cinnabar_palace_wall",
+      "brdf": "GGX",
+      "base_color": "#A83828",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "antique_gold_bamboo",
+      "brdf": "GGX",
+      "base_color": "#C89848",
+      "metallic": 0.6,
+      "roughness": 0.4,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "bronze_astronomical_instrument",
+      "brdf": "GGX",
+      "base_color": "#6A5A3A",
+      "metallic": 0.8,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "ivory_panel",
+      "brdf": "GGX",
+      "base_color": "#F0E6D2",
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "type": "black_sea_mirror",
+    "base_color": "#1A2530",
+    "roughness": 0.1,
+    "reflection_strength": 0.8,
+    "ior": 1.33,
+    "sss": 0.0
+  },
+  "particles": [
+    {
+      "type": "floating_jade_shards",
+      "density": 0.15,
+      "size": 0.02,
+      "color": "#7A8A7A",
+      "motion": "slow_float"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "asymmetric_central_circular_device",
+      "horizon_position": 0.5,
+      "depth_layers": 4,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.2
+    },
+    "projection": "perspective",
+    "fov_deg": 45,
+    "focal_length_mm": 55,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 7,
+      "yingwu": 7,
+      "suilei": 8,
+      "jingying": 8,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.2,
+    "solid_void_ratio": 4.0,
+    "ink_levels": 5,
+    "ink_contrast": 0.82
+  },
+  "library_mapping": {
+    "threejs": {
+      "effects": [
+        "FilmPass",
+        "BloomPass"
+      ],
+      "notes": "Jade bi disc with kintsugi crack; floating concentric ring fragments; bronze instrument orbit"
+    },
+    "webgl": {
+      "shaders": [
+        "jade_sss",
+        "kintsugi_gold_highlight",
+        "broken_ring_vertex"
+      ]
+    }
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.5,
+    "source": "caption-derived",
+    "analysis_type": "caption-text-prompt-analysis",
+    "notes": "Derived from single Chinese MJ v8.2 caption paragraph. 9:16 aspect INFERRED from wallpaper usage, not explicit. Palette (celadon/ivory/black/cinnabar/antique gold) explicitly named in caption."
+  }
+}

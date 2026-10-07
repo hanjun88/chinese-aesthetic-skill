@@ -1,0 +1,211 @@
+{
+  "video_id": "7675998811990347008_s03",
+  "video_title": "青丘鎏金九尾狐 / Gilded Nine-Tailed Fox of Qingqiu",
+  "duration_seconds": null,
+  "resolution": {"width": 1080, "height": 1440},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline gilded Shan-Hai-Jing myth illustration render, translucent jade body, soft-focus radiance, poetic oriental surrealism",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.1,
+    "color_grading": {
+      "lift": "#0E1E30",
+      "gamma": "#6A7A8C",
+      "gain": "#F0E8D8",
+      "contrast": 1.1,
+      "saturation": 0.85,
+      "temperature_k": 5500
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "huge pale full-moon backlight forming radiant halo behind fox, internal liquid-gold self-illumination",
+      "elevation_deg": 50,
+      "azimuth_deg": 180,
+      "intensity": 1.6,
+      "color_temp_k": 6200,
+      "color": "#F0E8D0"
+    },
+    "fill_ratio": 0.35,
+    "ambient_type": "deep-blue night ambient with luminous haze",
+    "ambient_intensity": 0.4,
+    "ibl_intensity": 0.6
+  },
+  "shadows": {
+    "type": "soft shadow rimmed by amber internal glow",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 5.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "luminous atmospheric haze over endless cloud sea",
+      "density": 0.12,
+      "near": 10.0,
+      "far": 300.0,
+      "color": "#2A4A6C",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": true,
+      "technique": "soft lunar halo scattering through luminous haze",
+      "light_elevation_deg": 50,
+      "density": 0.15,
+      "weight": 0.4,
+      "decay": 0.92,
+      "exposure": 1.05,
+      "medium": "luminous mist medium",
+      "phase_function": "henyey_greenstein",
+      "color": "#F0E8D0"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.65,
+      "radius": 6.0,
+      "threshold": 0.65,
+      "smooth_width": 0.4,
+      "tint": "#D89A3A"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.3,
+      "radius": 0.4
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "translucent_white_jade_body",
+      "brdf": "GGX",
+      "base_color": "#F0E8D8",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.3,
+      "sheen": 0.3,
+      "sss": 0.5,
+      "transmission": 0.35,
+      "ior": 1.5
+    },
+    {
+      "name": "liquid_gold_living_veins",
+      "brdf": "GGX",
+      "base_color": "#D89A3A",
+      "metallic": 0.95,
+      "roughness": 0.2,
+      "clearcoat": 0.4,
+      "sheen": 0.0,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "gold_filigree_face_ears_paws",
+      "brdf": "GGX",
+      "base_color": "#D89A3A",
+      "metallic": 0.9,
+      "roughness": 0.25,
+      "clearcoat": 0.3,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "luminous_silk_nine_tails",
+      "brdf": "GGX",
+      "base_color": "#C8D8D0",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "clearcoat": 0.2,
+      "sheen": 0.7,
+      "sss": 0.4,
+      "transmission": 0.3,
+      "ior": 1.45
+    },
+    {
+      "name": "ancient_temple_village",
+      "brdf": "GGX",
+      "base_color": "#6B5A48",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [
+    {
+      "type": "cascading_gold_dust_from_tail_tips",
+      "density": 0.35,
+      "size": 0.006,
+      "color": "#D89A3A",
+      "motion": "slow_fall_toward_temples"
+    },
+    {
+      "type": "floating_gold_leaf",
+      "density": 0.15,
+      "size": 0.008,
+      "color": "#D89A3A",
+      "motion": "gentle_drift"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "monumental_vertical_scale_contrast_with_micro_travelers",
+      "horizon_position": 0.6,
+      "depth_layers": 4,
+      "symmetry_axis": "vertical_near_center",
+      "negative_space_ratio": 0.35
+    },
+    "projection": "perspective",
+    "fov_deg": 55,
+    "focal_length_mm": 50,
+    "aspect_ratio": "3:4",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 6,
+      "yingwu": 8,
+      "suilei": 9,
+      "jingying": 9,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.35,
+    "solid_void_ratio": 1.86,
+    "ink_levels": 6,
+    "ink_contrast": 0.78
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "FogExp2", "AdditiveBlending"], "notes": "Strong Bloom for soft-focus radiance and lunar halo; translucent SSS jade body; additive gold-dust particles; vertical 3:4 monumental scale"},
+    "webgl": {"shaders": ["translucent_jade_sss", "liquid_gold_vein_flow"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.62,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis",
+    "notes": "All visual parameters inferred from bilingual Chinese/English Midjourney v8.1 prompt text, not from frame analysis. Numeric values are INTERPRETATION-level estimates."
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "video_id": "7691976164189365114_p07",
+  "video_title": "牡丹花蕊 / Peony Stamen Meditation",
+  "duration_seconds": null,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline path-tracing cinematic still render with velvet-satin petal translucency and soft sacred glow",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic warm soft",
+    "exposure_ev": 0.2,
+    "color_grading": {
+      "lift": "#F0E0D0",
+      "gamma": "#FFF8F0",
+      "gain": "#FFFFFF",
+      "contrast": 1.05,
+      "saturation": 0.7,
+      "temperature_k": 5900
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "soft overhead sunlight filtering through translucent petals",
+      "elevation_deg": 60,
+      "azimuth_deg": 180,
+      "intensity": 1.6,
+      "color_temp_k": 5900,
+      "color": "#FFF5E6"
+    },
+    "fill_ratio": 0.75,
+    "ambient_type": "hemispheric warm sky ambient with pink-gold bounce",
+    "ambient_intensity": 0.65,
+    "ibl_intensity": 0.9
+  },
+  "shadows": {
+    "type": "very soft diffused shadow, petal-filtered",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 4.5
+  },
+  "volumetric": {
+    "fog": {
+      "type": "warm golden petal-dust haze, light and airy",
+      "density": 0.02,
+      "near": 2.0,
+      "far": 40.0,
+      "color": "#FFDAB9",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.4,
+      "radius": 3.5,
+      "threshold": 0.75,
+      "smooth_width": 0.2,
+      "tint": "#FFE8D0"
+    },
+    "ao": {
+      "type": "SSAO, very subtle",
+      "intensity": 0.25,
+      "radius": 0.3
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "giant_velvet_satin_peony_petals",
+      "brdf": "GGX",
+      "base_color": "#FFF8F0",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.3,
+      "sheen": 0.8,
+      "sss": 0.35,
+      "transmission": 0.2,
+      "ior": 1.42
+    },
+    {
+      "name": "golden_fluffy_stamens",
+      "brdf": "GGX",
+      "base_color": "#DAA520",
+      "metallic": 0.1,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.4,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "white_silk_hanfu_merging_with_petals",
+      "brdf": "GGX",
+      "base_color": "#FFF8F0",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.0,
+      "sheen": 0.6,
+      "sss": 0.15,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "black_hair_natural",
+      "brdf": "GGX",
+      "base_color": "#1A1A1A",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "clearcoat": 0.2,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "full_frame_closeup",
+      "horizon_position": 0.9,
+      "depth_layers": 3,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.08
+    },
+    "projection": "perspective",
+    "fov_deg": 70,
+    "focal_length_mm": 35,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 6,
+      "yingwu": 9,
+      "suilei": 8,
+      "jingying": 7,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.08,
+    "solid_void_ratio": 11.5,
+    "ink_levels": 4,
+    "ink_contrast": 0.55
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass"], "notes": "Strong bloom for sacred petal glow"},
+    "webgl": {"shaders": ["velvet_petal_fresnel", "fluffy_stamens_frag"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.62,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis-with-structured-grid",
+    "notes": "Rich 7-field structured analysis. Full-frame close-up: flower IS the entire scene. Black hair as visual anchor in white sea of petals. Figure ~12% at center stamens."
+  }
+}

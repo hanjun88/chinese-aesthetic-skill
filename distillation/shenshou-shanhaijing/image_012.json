@@ -1,0 +1,211 @@
+{
+  "video_id": "7675998811990347008_s09",
+  "video_title": "文鳐鱼鎏金夜渡 / Wenyao Fish Golden Night Crossing",
+  "duration_seconds": null,
+  "resolution": {"width": 1080, "height": 1440},
+  "fps": null,
+  "rendering": {
+    "render_path": "offline gilded Shan-Hai-Jing myth illustration render, ethereal oriental fantasy, silky translucency, radiant halation",
+    "antialiasing": "TAA",
+    "tone_mapping": "ACES filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#0E1830",
+      "gamma": "#5A6A8C",
+      "gain": "#E8DCC0",
+      "contrast": 1.12,
+      "saturation": 0.85,
+      "temperature_k": 5600
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "huge peach-gold moon rising behind, internal amber light radiating outward, gold rain self-illumination",
+      "elevation_deg": 45,
+      "azimuth_deg": 180,
+      "intensity": 1.6,
+      "color_temp_k": 5000,
+      "color": "#E8B878"
+    },
+    "fill_ratio": 0.35,
+    "ambient_type": "midnight indigo luminous mist ambient",
+    "ambient_intensity": 0.4,
+    "ibl_intensity": 0.6
+  },
+  "shadows": {
+    "type": "soft shadow rimmed by molten amber wing edges",
+    "map_resolution": 2048,
+    "bias": 0.001,
+    "radius": 4.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "luminous midnight cloud sea with delicate light diffusion",
+      "density": 0.12,
+      "near": 10.0,
+      "far": 280.0,
+      "color": "#2A3A5C",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.68,
+      "radius": 6.5,
+      "threshold": 0.6,
+      "smooth_width": 0.42,
+      "tint": "#D88830"
+    },
+    "ao": {
+      "type": "SSAO, subtle",
+      "intensity": 0.3,
+      "radius": 0.4
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "pale_blue_crystal_carp_body",
+      "brdf": "GGX",
+      "base_color": "#8AB8D8",
+      "metallic": 0.0,
+      "roughness": 0.28,
+      "clearcoat": 0.4,
+      "sheen": 0.2,
+      "sss": 0.45,
+      "transmission": 0.4,
+      "ior": 1.45
+    },
+    {
+      "name": "moonlit_jade_underlayer",
+      "brdf": "GGX",
+      "base_color": "#E8E4D8",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "clearcoat": 0.25,
+      "sheen": 0.3,
+      "sss": 0.4,
+      "transmission": 0.3,
+      "ior": 1.5
+    },
+    {
+      "name": "gold_leaf_trimmed_scales",
+      "brdf": "GGX",
+      "base_color": "#D88830",
+      "metallic": 0.9,
+      "roughness": 0.22,
+      "clearcoat": 0.35,
+      "sheen": 0.0,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "weightless_silk_bird_wings",
+      "brdf": "GGX",
+      "base_color": "#B8D0E0",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "clearcoat": 0.2,
+      "sheen": 0.6,
+      "sss": 0.4,
+      "transmission": 0.35,
+      "ior": 1.45
+    },
+    {
+      "name": "floating_pavilion_mountain_island",
+      "brdf": "GGX",
+      "base_color": "#5A6A68",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [
+    {
+      "type": "slow_falling_golden_sparks",
+      "density": 0.35,
+      "size": 0.006,
+      "color": "#D88830",
+      "motion": "slow_descend_from_wings"
+    },
+    {
+      "type": "long_shimmering_gold_rain_curtain",
+      "density": 0.25,
+      "size": 0.008,
+      "color": "#E8B878",
+      "motion": "vertical_curtain_fall"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "poetic_vertical_soar_with_child_reaching",
+      "horizon_position": 0.6,
+      "depth_layers": 4,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.35
+    },
+    "projection": "perspective",
+    "fov_deg": 55,
+    "focal_length_mm": 50,
+    "aspect_ratio": "3:4",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 6,
+      "yingwu": 8,
+      "suilei": 9,
+      "jingying": 9,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.35,
+    "solid_void_ratio": 1.86,
+    "ink_levels": 6,
+    "ink_contrast": 0.78
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "FogExp2", "AdditiveBlending"], "notes": "Strong Bloom and halation on molten-amber wing edges and gold rain; translucent crystal carp SSS; child on dark rooftop reaching as emotional anchor; carp-bird-wing chimera"},
+    "webgl": {"shaders": ["crystal_fish_sss", "gold_rain_curtain"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.62,
+    "source": "prompt-derived",
+    "analysis_type": "text-prompt-analysis",
+    "notes": "All visual parameters inferred from bilingual Chinese/English Midjourney v8.1 prompt text, not from frame analysis. Numeric values are INTERPRETATION-level estimates."
+  }
+}
