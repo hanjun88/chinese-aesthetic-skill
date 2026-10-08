@@ -1,0 +1,941 @@
+{
+  "generatedBy": "showreel/series/data/extract-compiler.cts",
+  "cases": [
+    {
+      "label": "COMPLETE · neutral",
+      "status": "COMPLETE",
+      "errors": [],
+      "chain": [
+        {
+          "stage": "INPUT",
+          "hash": "sha256:0123456789abcdef000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stage": "G1_RAW_IR",
+          "hash": "sha256:ae5846fdabaf391f483cb7ad4767c7b96e965bcb9ab90c5c67101e9377ccf59c"
+        },
+        {
+          "stage": "G2_VALIDATED_IR",
+          "hash": "sha256:c7e157f139b91a9aa29cd0a425e67a4e17595c25e4117b36051e5e4036522945"
+        },
+        {
+          "stage": "G3_EXECUTION_PLAN",
+          "hash": "sha256:247396cdbd020c76e7698a702cf1f690a34c06244a6fde2b628d3aba4fe2f00c"
+        }
+      ],
+      "provenance": {
+        "inputHash": "sha256:0123456789abcdef000000000000000000000000000000000000000000000000",
+        "rawIrHash": "sha256:ae5846fdabaf391f483cb7ad4767c7b96e965bcb9ab90c5c67101e9377ccf59c",
+        "validatedIrHash": "sha256:c7e157f139b91a9aa29cd0a425e67a4e17595c25e4117b36051e5e4036522945",
+        "executionPlanHash": "sha256:247396cdbd020c76e7698a702cf1f690a34c06244a6fde2b628d3aba4fe2f00c",
+        "chain": [
+          {
+            "stage": "INPUT",
+            "hash": "sha256:0123456789abcdef000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-10-08T02:56:02.443Z"
+          },
+          {
+            "stage": "G1_RAW_IR",
+            "hash": "sha256:ae5846fdabaf391f483cb7ad4767c7b96e965bcb9ab90c5c67101e9377ccf59c",
+            "timestamp": "2026-10-08T02:56:02.446Z"
+          },
+          {
+            "stage": "G2_VALIDATED_IR",
+            "hash": "sha256:c7e157f139b91a9aa29cd0a425e67a4e17595c25e4117b36051e5e4036522945",
+            "timestamp": "2026-10-08T02:56:02.446Z"
+          },
+          {
+            "stage": "G3_EXECUTION_PLAN",
+            "hash": "sha256:247396cdbd020c76e7698a702cf1f690a34c06244a6fde2b628d3aba4fe2f00c",
+            "timestamp": "2026-10-08T02:56:02.446Z"
+          }
+        ]
+      },
+      "plan": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "negotiation": {
+          "resolutionStatus": "ACCEPTED",
+          "selectedTier": "TIER_A",
+          "requirements": {
+            "requiredCapabilities": [
+              "webgl2",
+              "floatTextures"
+            ],
+            "preferredCapabilities": [
+              "anisotropyExtension",
+              "highPrecisionFragment"
+            ]
+          },
+          "capabilities": {
+            "webgl2": true,
+            "floatTextures": true,
+            "highPrecisionFragment": true,
+            "anisotropyExtension": true
+          },
+          "downgrades": [],
+          "blockingFailures": []
+        },
+        "runtimePlan": {
+          "pipeline": {
+            "rendererType": "WebGL2Renderer",
+            "toneMapping": "AgXToneMapping",
+            "colorSpace": "srgb",
+            "postprocessing": [
+              "bloom",
+              "volumetric-fog"
+            ]
+          },
+          "sceneBindings": {
+            "cameraRig": {
+              "type": "PerspectiveCameraRig",
+              "params": {
+                "fov": 35,
+                "shotSize": "long-shot",
+                "angle": 0,
+                "height": 1.6
+              }
+            },
+            "lights": [
+              {
+                "type": "KeyLight",
+                "parameters": {
+                  "azimuth": 45,
+                  "elevation": 30,
+                  "colorTemp": 5500,
+                  "intensity": 1.2,
+                  "softness": 0.75
+                }
+              }
+            ],
+            "materials": [
+              {
+                "bindingId": "dominant-0",
+                "shaderType": "PBR",
+                "uniforms": {
+                  "baseType": "stone",
+                  "roughness": 0.85,
+                  "metalness": 0.05,
+                  "wear": 0.4
+                }
+              }
+            ]
+          }
+        },
+        "assetManifest": {
+          "shaders": [
+            "WebGL2Renderer"
+          ],
+          "geometryBuffers": [
+            "scene-geometry"
+          ],
+          "textures": [
+            "scene-textures"
+          ]
+        }
+      }
+    },
+    {
+      "label": "COMPLETE · 境",
+      "status": "COMPLETE",
+      "errors": [],
+      "chain": [
+        {
+          "stage": "INPUT",
+          "hash": "sha256:e8e4d9d4af371a1a2e0000000000000000000000000000000000000000000000"
+        },
+        {
+          "stage": "G1_RAW_IR",
+          "hash": "sha256:26381d59bfa5c0dab2ac93524e6e25487e91bf8a23d1a312b3f4cb2b8ef5aee3"
+        },
+        {
+          "stage": "G2_VALIDATED_IR",
+          "hash": "sha256:d3bee7ad81471dc5a0c28b16005a5bcaa8f224a16109875081dc335e64b02656"
+        },
+        {
+          "stage": "G3_EXECUTION_PLAN",
+          "hash": "sha256:d7dc0fb1a03f7f86261df129b40d741c14210171ce982f3985dfaed2db9f4044"
+        }
+      ],
+      "provenance": {
+        "inputHash": "sha256:e8e4d9d4af371a1a2e0000000000000000000000000000000000000000000000",
+        "rawIrHash": "sha256:26381d59bfa5c0dab2ac93524e6e25487e91bf8a23d1a312b3f4cb2b8ef5aee3",
+        "validatedIrHash": "sha256:d3bee7ad81471dc5a0c28b16005a5bcaa8f224a16109875081dc335e64b02656",
+        "executionPlanHash": "sha256:d7dc0fb1a03f7f86261df129b40d741c14210171ce982f3985dfaed2db9f4044",
+        "chain": [
+          {
+            "stage": "INPUT",
+            "hash": "sha256:e8e4d9d4af371a1a2e0000000000000000000000000000000000000000000000",
+            "timestamp": "2026-10-08T02:56:02.446Z"
+          },
+          {
+            "stage": "G1_RAW_IR",
+            "hash": "sha256:26381d59bfa5c0dab2ac93524e6e25487e91bf8a23d1a312b3f4cb2b8ef5aee3",
+            "timestamp": "2026-10-08T02:56:02.447Z"
+          },
+          {
+            "stage": "G2_VALIDATED_IR",
+            "hash": "sha256:d3bee7ad81471dc5a0c28b16005a5bcaa8f224a16109875081dc335e64b02656",
+            "timestamp": "2026-10-08T02:56:02.447Z"
+          },
+          {
+            "stage": "G3_EXECUTION_PLAN",
+            "hash": "sha256:d7dc0fb1a03f7f86261df129b40d741c14210171ce982f3985dfaed2db9f4044",
+            "timestamp": "2026-10-08T02:56:02.447Z"
+          }
+        ]
+      },
+      "plan": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "negotiation": {
+          "resolutionStatus": "ACCEPTED",
+          "selectedTier": "TIER_A",
+          "requirements": {
+            "requiredCapabilities": [
+              "webgl2",
+              "floatTextures"
+            ],
+            "preferredCapabilities": [
+              "anisotropyExtension",
+              "highPrecisionFragment"
+            ]
+          },
+          "capabilities": {
+            "webgl2": true,
+            "floatTextures": true,
+            "highPrecisionFragment": true,
+            "anisotropyExtension": true
+          },
+          "downgrades": [],
+          "blockingFailures": []
+        },
+        "runtimePlan": {
+          "pipeline": {
+            "rendererType": "WebGL2Renderer",
+            "toneMapping": "AgXToneMapping",
+            "colorSpace": "srgb",
+            "postprocessing": [
+              "bloom",
+              "volumetric-fog"
+            ]
+          },
+          "sceneBindings": {
+            "cameraRig": {
+              "type": "PerspectiveCameraRig",
+              "params": {
+                "fov": 35,
+                "shotSize": "long-shot",
+                "angle": 0,
+                "height": 1.6
+              }
+            },
+            "lights": [
+              {
+                "type": "KeyLight",
+                "parameters": {
+                  "azimuth": 160,
+                  "elevation": 18,
+                  "colorTemp": 4300,
+                  "intensity": 0.9,
+                  "softness": 0.75
+                }
+              }
+            ],
+            "materials": [
+              {
+                "bindingId": "dominant-0",
+                "shaderType": "PBR",
+                "uniforms": {
+                  "baseType": "paper",
+                  "roughness": 0.85,
+                  "metalness": 0.05,
+                  "wear": 0.4
+                }
+              }
+            ]
+          }
+        },
+        "assetManifest": {
+          "shaders": [
+            "WebGL2Renderer"
+          ],
+          "geometryBuffers": [
+            "scene-geometry"
+          ],
+          "textures": [
+            "scene-textures"
+          ]
+        }
+      }
+    },
+    {
+      "label": "BLOCKED_DATA · focal confidence 0.52",
+      "status": "BLOCKED_DATA",
+      "errors": [
+        {
+          "code": "DATA_GATE_BLOCKED",
+          "message": "G1 Data Gate blocked the pipeline.; /composition/focalPoint: required parameter is unknown after confidence rewrite; Rewritten low-confidence parameters: /composition/focalPoint"
+        }
+      ],
+      "chain": [
+        {
+          "stage": "G1_DATA_GATE",
+          "hash": "sha256:e8e4d9d4af371a1a2e0000000000000000000000000000000000000000000000"
+        }
+      ],
+      "provenance": {
+        "inputHash": "sha256:e8e4d9d4af371a1a2e0000000000000000000000000000000000000000000000",
+        "rawIrHash": "",
+        "validatedIrHash": "",
+        "executionPlanHash": "",
+        "chain": [
+          {
+            "stage": "G1_DATA_GATE",
+            "hash": "sha256:e8e4d9d4af371a1a2e0000000000000000000000000000000000000000000000",
+            "timestamp": "2026-10-08T02:56:02.448Z"
+          }
+        ]
+      },
+      "plan": null
+    },
+    {
+      "label": "BLOCKED_ENV · no WebGL2",
+      "status": "BLOCKED_ENV",
+      "errors": [
+        {
+          "code": "CAPABILITY_UNAVAILABLE",
+          "message": "G3 Capability Negotiator blocked the pipeline.; Required capability missing: webgl2"
+        }
+      ],
+      "chain": [
+        {
+          "stage": "G3_CAPABILITY_NEGOTIATOR",
+          "hash": "sha256:e8e4d9d4af371a1a2e0000000000000000000000000000000000000000000000"
+        }
+      ],
+      "provenance": {
+        "inputHash": "sha256:e8e4d9d4af371a1a2e0000000000000000000000000000000000000000000000",
+        "rawIrHash": "",
+        "validatedIrHash": "",
+        "executionPlanHash": "",
+        "chain": [
+          {
+            "stage": "G3_CAPABILITY_NEGOTIATOR",
+            "hash": "sha256:e8e4d9d4af371a1a2e0000000000000000000000000000000000000000000000",
+            "timestamp": "2026-10-08T02:56:02.449Z"
+          }
+        ]
+      },
+      "plan": null
+    }
+  ],
+  "renders": [
+    {
+      "name": "jing",
+      "width": 480,
+      "height": 270,
+      "renderHash": "sha256:0e8385ff89d29ac3526e112b057f0d2c5ea1e12cfa3d308532e8a4a1c4f92fe3",
+      "repeatHash": "sha256:0e8385ff89d29ac3526e112b057f0d2c5ea1e12cfa3d308532e8a4a1c4f92fe3",
+      "identical": true,
+      "pipeline": [
+        "clear-gradient",
+        "depth-layers",
+        "focal-glow",
+        "symmetry",
+        "contrast",
+        "tone-mapping",
+        "post-processing"
+      ],
+      "post": [
+        "bloom",
+        "volumetric-fog"
+      ]
+    },
+    {
+      "name": "neutral",
+      "width": 480,
+      "height": 270,
+      "renderHash": "sha256:9efbbaf5ec7a67b026d02ea983dbd50487344a443271208873e3a96ba2f49525",
+      "repeatHash": "sha256:9efbbaf5ec7a67b026d02ea983dbd50487344a443271208873e3a96ba2f49525",
+      "identical": true,
+      "pipeline": [
+        "clear-gradient",
+        "depth-layers",
+        "focal-glow",
+        "symmetry",
+        "contrast",
+        "tone-mapping",
+        "post-processing"
+      ],
+      "post": [
+        "bloom",
+        "volumetric-fog"
+      ]
+    }
+  ],
+  "rawIR": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "meta": {
+      "sourceType": "image",
+      "aspectRatio": "16:9",
+      "timestamp": "2026-10-08T00:00:00Z"
+    },
+    "composition": {
+      "focalPoint": {
+        "value": [
+          0.38,
+          0.42
+        ],
+        "unit": "vector2",
+        "confidence": 0.95,
+        "status": "observed",
+        "evidence": [
+          "showreel"
+        ],
+        "source": "vision-estimation"
+      },
+      "negativeSpaceRatio": {
+        "value": 0.62,
+        "unit": "ratio",
+        "confidence": 0.95,
+        "status": "observed",
+        "evidence": [
+          "showreel"
+        ],
+        "source": "vision-estimation"
+      },
+      "depthLayerCount": {
+        "value": 5,
+        "unit": "scalar",
+        "confidence": 0.95,
+        "status": "observed",
+        "evidence": [
+          "showreel"
+        ],
+        "source": "vision-estimation"
+      },
+      "symmetry": {
+        "value": 0.55,
+        "unit": "normalized",
+        "confidence": 0.95,
+        "status": "observed",
+        "evidence": [
+          "showreel"
+        ],
+        "source": "vision-estimation"
+      }
+    },
+    "camera": {
+      "fov": {
+        "value": 35,
+        "unit": "degrees",
+        "confidence": 0.95,
+        "status": "observed",
+        "evidence": [
+          "showreel"
+        ],
+        "source": "vision-estimation"
+      },
+      "shotSize": {
+        "value": "long-shot",
+        "unit": "normalized",
+        "confidence": 0.95,
+        "status": "observed",
+        "evidence": [
+          "showreel"
+        ],
+        "source": "vision-estimation"
+      },
+      "angle": {
+        "value": 0,
+        "unit": "degrees",
+        "confidence": 0.95,
+        "status": "observed",
+        "evidence": [
+          "showreel"
+        ],
+        "source": "vision-estimation"
+      },
+      "height": {
+        "value": 1.6,
+        "unit": "normalized",
+        "confidence": 0.95,
+        "status": "observed",
+        "evidence": [
+          "showreel"
+        ],
+        "source": "vision-estimation"
+      }
+    },
+    "lighting": {
+      "keyLight": {
+        "azimuth": {
+          "value": 160,
+          "unit": "degrees",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "elevation": {
+          "value": 18,
+          "unit": "degrees",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "colorTemp": {
+          "value": 4300,
+          "unit": "kelvin",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "intensity": {
+          "value": 0.9,
+          "unit": "normalized",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "softness": {
+          "value": 0.75,
+          "unit": "normalized",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        }
+      },
+      "ambientRatio": {
+        "value": 0.18,
+        "unit": "ratio",
+        "confidence": 0.95,
+        "status": "observed",
+        "evidence": [
+          "showreel"
+        ],
+        "source": "vision-estimation"
+      },
+      "rimLightPresent": {
+        "value": true,
+        "unit": "normalized",
+        "confidence": 0.95,
+        "status": "observed",
+        "evidence": [
+          "showreel"
+        ],
+        "source": "vision-estimation"
+      }
+    },
+    "materials": [
+      {
+        "role": "dominant",
+        "baseType": {
+          "value": "paper",
+          "unit": "normalized",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "roughness": {
+          "value": 0.85,
+          "unit": "normalized",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "metalness": {
+          "value": 0.05,
+          "unit": "normalized",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "wear": {
+          "value": 0.4,
+          "unit": "normalized",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        }
+      }
+    ],
+    "color": {
+      "dominant": {
+        "value": "#1a1a2e",
+        "unit": "hex",
+        "confidence": 0.95,
+        "status": "observed",
+        "evidence": [
+          "showreel"
+        ],
+        "source": "vision-estimation"
+      },
+      "secondary": {
+        "value": "#e8e4d9",
+        "unit": "hex",
+        "confidence": 0.95,
+        "status": "observed",
+        "evidence": [
+          "showreel"
+        ],
+        "source": "vision-estimation"
+      },
+      "accent": {
+        "value": "#d4af37",
+        "unit": "hex",
+        "confidence": 0.95,
+        "status": "observed",
+        "evidence": [
+          "showreel"
+        ],
+        "source": "vision-estimation"
+      },
+      "contrastRatio": {
+        "value": 9,
+        "unit": "ratio",
+        "confidence": 0.95,
+        "status": "observed",
+        "evidence": [
+          "showreel"
+        ],
+        "source": "vision-estimation"
+      },
+      "temperatureBias": {
+        "value": -0.2,
+        "unit": "normalized",
+        "confidence": 0.95,
+        "status": "observed",
+        "evidence": [
+          "showreel"
+        ],
+        "source": "vision-estimation"
+      }
+    },
+    "provenance": {
+      "extractorVersion": "1.0.0",
+      "inferenceExecutionMs": 10,
+      "rawIntegrityStatus": "READY",
+      "hashManifest": {
+        "algorithm": "SHA-256",
+        "canonicalization": "RFC8785"
+      },
+      "inputHash": "sha256:e8e4d9d4af371a1a2e0000000000000000000000000000000000000000000000",
+      "rawIRHash": "sha256:placeholder"
+    }
+  },
+  "validatedIR": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "meta": {
+      "grammarPack": "showreel",
+      "grammarVersion": "1.0.0",
+      "compiledAt": "2026-10-08T02:56:02.449Z"
+    },
+    "sourceRef": {
+      "rawIRHash": "sha256:26381d59bfa5c0dab2ac93524e6e25487e91bf8a23d1a312b3f4cb2b8ef5aee3",
+      "rawSchemaVersion": "1.0.0"
+    },
+    "patches": [],
+    "validated": {
+      "composition": {
+        "focalPoint": {
+          "value": [
+            0.38,
+            0.42
+          ],
+          "unit": "vector2",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "negativeSpaceRatio": {
+          "value": 0.62,
+          "unit": "ratio",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "depthLayerCount": {
+          "value": 5,
+          "unit": "scalar",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "symmetry": {
+          "value": 0.55,
+          "unit": "normalized",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        }
+      },
+      "camera": {
+        "fov": {
+          "value": 35,
+          "unit": "degrees",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "shotSize": {
+          "value": "long-shot",
+          "unit": "normalized",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "angle": {
+          "value": 0,
+          "unit": "degrees",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "height": {
+          "value": 1.6,
+          "unit": "normalized",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        }
+      },
+      "lighting": {
+        "keyLight": {
+          "azimuth": {
+            "value": 160,
+            "unit": "degrees",
+            "confidence": 0.95,
+            "status": "observed",
+            "evidence": [
+              "showreel"
+            ],
+            "source": "vision-estimation"
+          },
+          "elevation": {
+            "value": 18,
+            "unit": "degrees",
+            "confidence": 0.95,
+            "status": "observed",
+            "evidence": [
+              "showreel"
+            ],
+            "source": "vision-estimation"
+          },
+          "colorTemp": {
+            "value": 4300,
+            "unit": "kelvin",
+            "confidence": 0.95,
+            "status": "observed",
+            "evidence": [
+              "showreel"
+            ],
+            "source": "vision-estimation"
+          },
+          "intensity": {
+            "value": 0.9,
+            "unit": "normalized",
+            "confidence": 0.95,
+            "status": "observed",
+            "evidence": [
+              "showreel"
+            ],
+            "source": "vision-estimation"
+          },
+          "softness": {
+            "value": 0.75,
+            "unit": "normalized",
+            "confidence": 0.95,
+            "status": "observed",
+            "evidence": [
+              "showreel"
+            ],
+            "source": "vision-estimation"
+          }
+        },
+        "ambientRatio": {
+          "value": 0.18,
+          "unit": "ratio",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "rimLightPresent": {
+          "value": true,
+          "unit": "normalized",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        }
+      },
+      "materials": [
+        {
+          "role": "dominant",
+          "baseType": {
+            "value": "paper",
+            "unit": "normalized",
+            "confidence": 0.95,
+            "status": "observed",
+            "evidence": [
+              "showreel"
+            ],
+            "source": "vision-estimation"
+          },
+          "roughness": {
+            "value": 0.85,
+            "unit": "normalized",
+            "confidence": 0.95,
+            "status": "observed",
+            "evidence": [
+              "showreel"
+            ],
+            "source": "vision-estimation"
+          },
+          "metalness": {
+            "value": 0.05,
+            "unit": "normalized",
+            "confidence": 0.95,
+            "status": "observed",
+            "evidence": [
+              "showreel"
+            ],
+            "source": "vision-estimation"
+          },
+          "wear": {
+            "value": 0.4,
+            "unit": "normalized",
+            "confidence": 0.95,
+            "status": "observed",
+            "evidence": [
+              "showreel"
+            ],
+            "source": "vision-estimation"
+          }
+        }
+      ],
+      "color": {
+        "dominant": {
+          "value": "#1a1a2e",
+          "unit": "hex",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "secondary": {
+          "value": "#e8e4d9",
+          "unit": "hex",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "accent": {
+          "value": "#d4af37",
+          "unit": "hex",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "contrastRatio": {
+          "value": 9,
+          "unit": "ratio",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        },
+        "temperatureBias": {
+          "value": -0.2,
+          "unit": "normalized",
+          "confidence": 0.95,
+          "status": "observed",
+          "evidence": [
+            "showreel"
+          ],
+          "source": "vision-estimation"
+        }
+      }
+    },
+    "auditReport": {
+      "rulesEvaluated": 0,
+      "patchesEvaluated": 0,
+      "mutationsApplied": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "complianceScore": 1,
+      "violations": [],
+      "collisionResolutions": []
+    }
+  },
+  "hashChain": {
+    "inputHash": "sha256:e8e4d9d4af371a1a2e0000000000000000000000000000000000000000000000",
+    "rawIRHash": "sha256:26381d59bfa5c0dab2ac93524e6e25487e91bf8a23d1a312b3f4cb2b8ef5aee3",
+    "validatedIRHash": "sha256:cebd5b6ae05c317b213122fa9afb2ef3b17226f310fac4663aa545dd8348b5eb",
+    "executionPlanHash": "sha256:d7dc0fb1a03f7f86261df129b40d741c14210171ce982f3985dfaed2db9f4044"
+  }
+}

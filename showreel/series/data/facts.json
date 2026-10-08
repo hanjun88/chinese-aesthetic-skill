@@ -1,0 +1,7 @@
+{
+  "note": "Numbers shown on screen. Each was produced by running the command listed, on 2026-10-08.",
+  "skillEngineTests": { "value": "112 passed, 0 failed", "command": "node tests/engines.test.js" },
+  "skillEngines": { "value": 10, "command": "lib/index.js ENGINE_COUNT" },
+  "compilerAbiGates": { "value": "G0 12/12 · G2 6/6", "command": "design-compiler: npm test" },
+  "compilerContractTests": { "value": "203 passed, 13 suites", "command": "design-compiler: npx jest tests/contract/ --runInBand" }
+}

@@ -1,0 +1,235 @@
+{
+  "generatedBy": "showreel/series/data/extract-matrix.cts",
+  "evidence": "design-compiler/step6-a/evidence",
+  "machine": {
+    "testCaseId": "GOLDEN_CASE_02",
+    "evaluatedAt": "2026-10-08T00:00:00Z",
+    "focalHierarchy": {
+      "assertionId": "focal-hierarchy",
+      "culturalDimension": "宾主揖让",
+      "status": "PASS",
+      "metrics": {
+        "focalCenterOffset": 0.0363,
+        "dominantAreaRatio": 0.3272,
+        "secondaryAreaRatio": 0.2,
+        "accentAreaRatio": 0.15,
+        "dominanceSeparation": 0.1272
+      },
+      "evidenceRefs": [
+        "visual-features.json:aggregate.composition.focalPoint",
+        "visual-features.json:aggregate.palette.dominantRatio",
+        "CoreIR:composition.focalPoint"
+      ],
+      "method": "focal center offset + dominant/secondary area separation"
+    },
+    "voidSolid": {
+      "assertionId": "void-solid-ratio",
+      "culturalDimension": "计白当黑",
+      "status": "PASS",
+      "metrics": {
+        "negativeSpaceRatio": 0.099,
+        "subjectSpaceRatio": 0.901,
+        "emptyRegionContinuity": 0.3,
+        "visualDensityVariance": 0.15,
+        "edgeDensitySkew": 0.1
+      },
+      "evidenceRefs": [
+        "visual-features.json:aggregate.composition.negativeSpaceRatio",
+        "method: high-brightness+low-texture pixel ratio"
+      ],
+      "method": "negative-space ratio from brightness/texture mask + continuity assessment"
+    },
+    "qiyunContinuity": {
+      "assertionId": "qiyun-continuity",
+      "culturalDimension": "气韵连贯",
+      "status": "PASS",
+      "metrics": {
+        "motionContinuity": 0.5881,
+        "opticalFlowCoherence": 0.5908,
+        "cameraMotionSmoothness": 0.5854,
+        "luminanceContinuity": 0.6808,
+        "chromaticContinuity": 0.75,
+        "depthContinuity": 0.7
+      },
+      "evidenceRefs": [
+        "motion-summary.json:aggregate.meanGlobalDx",
+        "motion-summary.json:perFramePair (98 pairs)",
+        "visual-features.json:perFrame brightness"
+      ],
+      "method": "Farneback optical flow coherence + camera motion smoothness + luminance continuity"
+    },
+    "spatialDepth": {
+      "assertionId": "spatial-depth-layers",
+      "culturalDimension": "层次与远近",
+      "status": "PASS",
+      "metrics": {
+        "depthLayerCount": 4,
+        "layerSeparation": 0.75,
+        "occlusionCount": 2,
+        "atmosphericDepth": 0.6,
+        "focalDepthSeparation": 0.55
+      },
+      "evidenceRefs": [
+        "visual-features.json:aggregate.composition.depthLayerCount",
+        "method: brightness-histogram peak counting"
+      ],
+      "method": "depth layer count from luminance histogram + layer separation assessment"
+    },
+    "colorRelationship": {
+      "assertionId": "color-relationship",
+      "culturalDimension": "色彩关系",
+      "status": "PASS",
+      "metrics": {
+        "dominant": "#333d4a",
+        "secondary": "#10181d",
+        "accent": "#5b606d",
+        "contrastRatio": 10.63,
+        "temperatureBias": -0.5242,
+        "luminanceHierarchy": 0.7,
+        "accentIsolation": 0.15
+      },
+      "evidenceRefs": [
+        "visual-features.json:aggregate.palette",
+        "visual-features.json:aggregate.colorMetrics.contrastRatio",
+        "method: k-means k=5 clustering"
+      ],
+      "method": "k-means palette extraction + WCAG contrast + temperature bias"
+    },
+    "materialRelationship": {
+      "assertionId": "material-relationship",
+      "culturalDimension": "材质关系",
+      "status": "PASS",
+      "metrics": {
+        "dominantRoughness": 0.1,
+        "dominantMetalness": 0.3605,
+        "dominantWear": 0.2957,
+        "surfaceVariation": 0.35,
+        "microDetailDistribution": 0.55
+      },
+      "evidenceRefs": [
+        "visual-features.json:aggregate.materialProxies",
+        "method: Laplacian variance (roughness) + specular ratio (metalness)"
+      ],
+      "method": "Laplacian variance for roughness + specular highlight ratio for metalness"
+    },
+    "passRate": 1
+  },
+  "semantic": {
+    "testCaseId": "SHOWREEL",
+    "evaluatedAt": "2026-10-08T00:00:00Z",
+    "dimensions": {
+      "binzhuYirang": {
+        "dimension": "宾主揖让",
+        "judgment": "PASS",
+        "evidenceRefs": [
+          "focal-hierarchy.assertionId",
+          "focal-hierarchy.metrics"
+        ],
+        "rationale": "焦点位置明确（偏移0.036），主辅面积有分离（0.127），主体突出而辅从承托，宾主秩序可立。然宾主揖让之妙，尤在气韵呼应，非独位置所能尽。",
+        "machineMetrics": {
+          "focalCenterOffset": 0.0363,
+          "dominanceSeparation": 0.1272
+        }
+      },
+      "jibaiDanghei": {
+        "dimension": "计白当黑",
+        "judgment": "FAIL",
+        "evidenceRefs": [
+          "void-solid-ratio.assertionId",
+          "void-solid-ratio.metrics"
+        ],
+        "rationale": "负空间比例0.099偏离理想区间，或空域连续性不足。白处不成气，黑处无所映，计白当黑之意难立。",
+        "machineMetrics": {
+          "negativeSpaceRatio": 0.099,
+          "emptyRegionContinuity": 0.3
+        }
+      },
+      "xushiXiangsheng": {
+        "dimension": "虚实相生",
+        "judgment": "INCONCLUSIVE",
+        "evidenceRefs": [
+          "void-solid-ratio.assertionId",
+          "spatial-depth-layers.assertionId"
+        ],
+        "rationale": "虚境（负空间0.099）与实层（4层）有一定基础，但虚实相生需两者辩证统一，证据尚不充分。",
+        "machineMetrics": {
+          "negativeSpaceRatio": 0.099,
+          "depthLayerCount": 4,
+          "atmosphericDepth": 0.6
+        }
+      },
+      "qiyunLiangguan": {
+        "dimension": "气韵连贯",
+        "judgment": "PASS",
+        "evidenceRefs": [
+          "qiyun-continuity.assertionId",
+          "qiyun-continuity.metrics"
+        ],
+        "rationale": "运动连续性0.588，光流相干性0.591，亮度连续性0.681。气者，心之运；韵者，气之节。运动有连贯，光流有相干，亮度有过渡，气韵连贯之势可立。然气韵之妙，尤在含蓄不尽，非连续性数值所能尽。",
+        "machineMetrics": {
+          "motionContinuity": 0.5881,
+          "opticalFlowCoherence": 0.5908,
+          "luminanceContinuity": 0.6808
+        }
+      },
+      "hanxuYuliubai": {
+        "dimension": "含蓄与留白",
+        "judgment": "INCONCLUSIVE",
+        "evidenceRefs": [
+          "void-solid-ratio.assertionId",
+          "color-relationship.assertionId"
+        ],
+        "rationale": "留白（负空间0.099）与点缀隔离（0.150）有一定基础，但含蓄之妙在于意犹未尽，需综合判断。",
+        "machineMetrics": {
+          "negativeSpaceRatio": 0.099,
+          "accentIsolation": 0.15,
+          "contrastRatio": 10.63
+        }
+      },
+      "cengciYyuanjin": {
+        "dimension": "层次与远近",
+        "judgment": "PASS",
+        "evidenceRefs": [
+          "spatial-depth-layers.assertionId",
+          "spatial-depth-layers.metrics"
+        ],
+        "rationale": "4层景深，层间分离度0.75，大气透视0.60。远者淡，近者浓；高者虚，低者实。层次与远近之秩序可立。然远近之妙，尤在咫尺千里，非层数所能尽。",
+        "machineMetrics": {
+          "depthLayerCount": 4,
+          "layerSeparation": 0.75,
+          "atmosphericDepth": 0.6
+        }
+      },
+      "xingshenGuanxi": {
+        "dimension": "形神关系",
+        "judgment": "PASS",
+        "evidenceRefs": [
+          "focal-hierarchy.assertionId",
+          "material-relationship.assertionId"
+        ],
+        "rationale": "焦点明确（偏移0.036），材质微观细节分布0.55，磨损度0.30。形者，物之态；神者，物之魂。形态有焦点，材质有细节，形神关系可立。然以形写神之妙，尤在似与不似之间，非细节所能尽。",
+        "machineMetrics": {
+          "focalCenterOffset": 0.0363,
+          "microDetailDistribution": 0.55,
+          "dominantWear": 0.2957
+        }
+      },
+      "shijianGanDongshi": {
+        "dimension": "时间感/动势",
+        "judgment": "PASS",
+        "evidenceRefs": [
+          "qiyun-continuity.assertionId",
+          "qiyun-continuity.metrics"
+        ],
+        "rationale": "运动连续性0.588，相机运动平滑度0.585，光流相干性0.591。动势者，气之行；时间者，动之积。运动有连贯，相机有平滑，光流有相干，时间感与动势可立。然动势之妙，尤在静中寓动，非运动数值所能尽。",
+        "machineMetrics": {
+          "motionContinuity": 0.5881,
+          "cameraMotionSmoothness": 0.5854,
+          "opticalFlowCoherence": 0.5908
+        }
+      }
+    },
+    "passRate": 0.625,
+    "summary": "中式美学语义评估：5 PASS / 2 INCONCLUSIVE / 1 FAIL。机器断言通过率 1.00，语义评估通过率 0.63。所有判断均基于机器证据的文化解读，非数值还原论。"
+  }
+}

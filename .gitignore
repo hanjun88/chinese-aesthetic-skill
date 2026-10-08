@@ -17,3 +17,16 @@ showreel/out/*
 !showreel/out/qi-showreel.mp4
 !showreel/out/poster.jpg
 !showreel/out/contact-sheet.jpg
+
+# series: keep the compiled reel, the six new films, contact sheet and poster
+showreel/series/out/*
+!showreel/series/out/seven-studies.mp4
+!showreel/series/out/contact-sheet.jpg
+!showreel/series/out/poster.jpg
+!showreel/series/out/f2.mp4
+!showreel/series/out/f3.mp4
+!showreel/series/out/f4.mp4
+!showreel/series/out/f5.mp4
+!showreel/series/out/f6.mp4
+!showreel/series/out/f7.mp4
+showreel/series/data/*.rgba
