@@ -37,10 +37,15 @@ for (const [id, file] of PARTS) {
   const v = p.streams.find((s) => s.codec_type === 'video');
   console.log(`${id.padEnd(6)} ${Number(p.format.duration).toFixed(3)} s  ${v.width}x${v.height}  ${v.r_frame_rate}  ${v.nb_frames} frames`);
   const out = path.join(tmp, `${id}.mp4`);
-  ff(['-i', file, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000', '-ar', '48000', '-ac', '2',
+  // the series films take their soundtrack from out/<film>.wav (the latest mix); 01 keeps its own
+  const wav = { '02': 'f2', '03': 'f3', '04': 'f4', '05': 'f5', '06': 'f6', '07': 'f7', title: 'title', slate: 'slate' }[id];
+  const audioIn = wav ? ['-i', path.join(OUT, `${wav}.wav`), '-map', '0:v:0', '-map', '1:a:0'] : [];
+  ff(['-i', file, ...audioIn, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000', '-ar', '48000', '-ac', '2',
     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', out]);
   normed.push(out);
 }
+// ship each study with its final, normalised soundtrack (picture untouched — stream copy)
+for (const n of ['2', '3', '4', '5', '6', '7']) fs.copyFileSync(path.join(tmp, `0${n}.mp4`), path.join(OUT, `f${n}.mp4`));
 
 const reel = path.join(OUT, 'seven-studies.mp4');
 const inputs = normed.flatMap((f) => ['-i', f]);

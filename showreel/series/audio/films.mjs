@@ -193,6 +193,13 @@ const FILMS = {
   },
 };
 
+// silent breaths before the hits — onetake's verifier wants >= 15 % quiet, and the hits land harder for it
+FILMS.f2.gaps = [[1.5, 1.98], [3.45, 3.98], [6.95, 7.48], [12.95, 13.48], [14.6, 15]];
+FILMS.f3.gaps = [[1.45, 1.86], [5.86, 6.08], [7.0, 7.48], [10.6, 11.23], [13.6, 13.98], [14.6, 15]];
+FILMS.f4.gaps = [[0.85, 1.24], [4.6, 4.98], [12.1, 12.58], [14.6, 15]];
+FILMS.f5.gaps = [[2.2, 2.42], [3.45, 3.74], [5.18, 5.62], [7.15, 7.49], [8.88, 9.37], [10.78, 11.25], [13.7, 14.12]];
+FILMS.f6.gaps = [[2.02, 2.48], [5.86, 6.28], [10.12, 10.58], [12.62, 13.08], [14.6, 15]];
+FILMS.f7.gaps = [[1.6, 1.86], [3.4, 3.74], [5.3, 5.62], [7.1, 7.49], [8.92, 9.37], [13.0, 13.58], [14.7, 15]];
 FILMS.title.duration = 3;
 FILMS.slate.duration = 4;
 
@@ -206,7 +213,7 @@ if (ids.length) {
     if (!spec) { console.error('unknown film', id); process.exit(1); }
     const m = createMix(spec.duration || 15);
     spec(m);
-    m.write(path.join(OUT, `${id}.wav`));
-    console.log(`${id}.wav`);
+    const r = m.write(path.join(OUT, `${id}.wav`), { gaps: spec.gaps || [] });
+    console.log(`${id}.wav  quiet ${(r.quietRatio * 100).toFixed(1)} %  peak ${r.peakDb.toFixed(1)} dBFS`);
   }
 }

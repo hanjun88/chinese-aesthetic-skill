@@ -189,7 +189,7 @@ export function createMix(duration, seed = 1234567) {
     },
 
     /** Freeverb-style reverb, sum, soft-clip, normalise, write 16-bit WAV. */
-    write(file, { wet = 1.5, fadeOut = 0.3, peakDb = -3 } = {}) {
+    write(file, { wet = 1.5, fadeOut = 0.3, peakDb = -4.5, gaps = [] } = {}) {
       const reverb = (input, offset) => {
         const combs = [1116, 1188, 1277, 1356, 1422, 1491, 1557, 1617].map((d) => Math.round((d + offset) * SR / 44100));
         const aps = [556, 441, 341, 225].map((d) => Math.round((d + offset) * SR / 44100));
@@ -215,7 +215,9 @@ export function createMix(duration, seed = 1234567) {
       let peak = 1e-9;
       for (let i = 0; i < N; i++) {
         const t = i / SR;
-        const fade = Math.min(1, (duration - t) / fadeOut, t / 0.004);
+        let fade = Math.min(1, (duration - t) / fadeOut, t / 0.004);
+        // breaths: true silence before a hit, 25 ms ramps either side (onetake's 'quiet' leg wants >= 15 %)
+        for (const [g0, g1] of gaps) if (t > g0 - 0.025 && t < g1 + 0.025) fade *= Math.min(1, Math.max(0, (g0 - t) / 0.025), Math.max(0, (t - g1) / 0.025));
         L[i] = Math.tanh((dryL[i] + wl[i] * wet) * 1.1) * fade;
         R[i] = Math.tanh((dryR[i] + wr[i] * wet) * 1.1) * fade;
         peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));
@@ -232,6 +234,15 @@ export function createMix(duration, seed = 1234567) {
       hdr.writeUInt32LE(SR, 24); hdr.writeUInt32LE(SR * 4, 28); hdr.writeUInt16LE(4, 32); hdr.writeUInt16LE(16, 34);
       hdr.write('data', 36); hdr.writeUInt32LE(data.length, 40);
       fs.writeFileSync(file, Buffer.concat([hdr, data]));
+      // same measure as onetake verify_promo: 1/12 s windows below -40 dB, and the sample peak
+      const n = 4000; let quiet = 0, tot = 0, pk = 0;
+      for (let i = 0; i + n < N; i += n) {
+        let acc = 0;
+        for (let j = i; j < i + n; j++) { const a = L[j] * gain, b = R[j] * gain; acc += a * a + b * b; pk = Math.max(pk, Math.abs(a), Math.abs(b)); }
+        if (20 * Math.log10(Math.sqrt(acc / (2 * n)) + 1e-9) < -40) quiet++;
+        tot++;
+      }
+      return { quietRatio: quiet / tot, peakDb: 20 * Math.log10(pk) };
     },
   };
   return kit;
