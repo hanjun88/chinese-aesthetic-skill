@@ -1,0 +1,214 @@
+{
+  "video_id": "douyin_7503229856365284635_p01",
+  "video_title": "极氪007 GT 地表最强买菜车 汽车评测",
+  "duration_seconds": 371,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": 24,
+  "rendering": {
+    "render_path": "outdoor automotive review, drone aerial + interior driving + exterior static shots, natural daylight",
+    "antialiasing": "camera AA",
+    "tone_mapping": "sRGB natural",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#3A4A3A",
+      "gamma": "#9AB89A",
+      "gain": "#F0F5EE",
+      "contrast": 0.5,
+      "saturation": 0.55,
+      "temperature_k": 6200
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "natural daylight, partly cloudy",
+      "elevation_deg": 55,
+      "azimuth_deg": 120,
+      "intensity": 1.3,
+      "color_temp_k": 6200,
+      "color": "#F5F0E0"
+    },
+    "fill_ratio": 0.5,
+    "ambient_type": "sky hemispheric ambient",
+    "ambient_intensity": 0.5,
+    "ibl_intensity": 0.6
+  },
+  "shadows": {
+    "type": "soft outdoor daylight shadow, defined edges",
+    "map_resolution": 1024,
+    "bias": 0.002,
+    "radius": 2.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "light aerial haze in mountain valley",
+      "density": 0.02,
+      "near": 10.0,
+      "far": 300.0,
+      "color": "#C8D8E0",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#FFFFFF"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": false,
+      "strength": 0.0,
+      "radius": 0.0,
+      "threshold": 1.0,
+      "smooth_width": 0.0,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "none - live action",
+      "intensity": 0.0,
+      "radius": 0.0
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 1.0
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 0.15
+    }
+  },
+  "materials": [
+    {
+      "name": "light_blue_car_paint",
+      "brdf": "GGX",
+      "base_color": "#8AC0E0",
+      "metallic": 0.8,
+      "roughness": 0.15,
+      "clearcoat": 1.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "car_interior_leather_white",
+      "brdf": "GGX",
+      "base_color": "#E8E4DC",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.1,
+      "sheen": 0.1,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "road_asphalt",
+      "brdf": "Lambertian",
+      "base_color": "#5A5A5A",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "mountain_vegetation_green",
+      "brdf": "Lambertian",
+      "base_color": "#4A7A3A",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "smart_screen_glass",
+      "brdf": "GGX",
+      "base_color": "#2A3A4A",
+      "metallic": 0.0,
+      "roughness": 0.1,
+      "clearcoat": 0.9,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.3,
+      "ior": 1.5
+    },
+    {
+      "name": "reviewer_black_athletic",
+      "brdf": "Lambertian",
+      "base_color": "#1A1A1A",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "type": "none visible",
+    "color": "#FFFFFF",
+    "roughness": 1.0,
+    "reflection_strength": 0.0,
+    "ripple_density": 0.0
+  },
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "multi_shot_aerial_to_interior_to_exterior",
+      "horizon_position": 0.4,
+      "depth_layers": 3,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.3
+    },
+    "projection": "perspective",
+    "fov_deg": 55,
+    "focal_length_mm": 28,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "drone_orbit_plus_dolly_in",
+      "speed": 0.3,
+      "easing": "ease_in_out",
+      "shake_amplitude": 0.02
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 3,
+      "gufa": 2,
+      "yingwu": 4,
+      "suilei": 2,
+      "jingying": 4,
+      "chuanyi": 2
+    },
+    "void_ratio": 0.3,
+    "solid_void_ratio": 2.33,
+    "ink_levels": 3,
+    "ink_contrast": 0.5
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["FogExp2 for mountain aerial perspective"], "notes": "Automotive review video with multiple shot types: drone aerial of mountain road, interior cockpit driving shots, exterior static car shot. Light blue Zeekr 007 GT as main subject. Natural daylight, mountain tourism setting (siming mountain scenic area)."},
+    "webgl": {"shaders": ["car_paint_clearcoat", "aerial_haze"]}
+  },
+  "keyframes_analyzed": 4,
+  "confidence": {
+    "overall": 0.74,
+    "source": "frame-analyzed",
+    "analysis_type": "keyframe-visual-analysis",
+    "notes": "4 keyframes analyzed (frame_001, 040, 080, 124) from 371s car review video. Horizontal 16:9 format. Multi-shot sequence: drone aerial mountain road -> interior driving cockpit -> exterior car + presenter. Natural daylight outdoor setting. No intentional Chinese aesthetic composition."
+  }
+}

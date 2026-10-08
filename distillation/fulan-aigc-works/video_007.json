@@ -1,0 +1,214 @@
+{
+  "video_id": "douyin_7648959848410778890_p01",
+  "video_title": "未来三天青海多区域有降水 局部中雨 (天气预报)",
+  "duration_seconds": 11,
+  "resolution": {"width": 1080, "height": 1920},
+  "fps": 24,
+  "rendering": {
+    "render_path": "animated weather information graphic, flat vector design with gradient background",
+    "antialiasing": "digital rendering",
+    "tone_mapping": "sRGB flat",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#1A5A6A",
+      "gamma": "#3A9AB0",
+      "gain": "#B0E8E0",
+      "contrast": 0.4,
+      "saturation": 0.5,
+      "temperature_k": 6500
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "flat digital screen illumination, no physical light source",
+      "elevation_deg": 0,
+      "azimuth_deg": 0,
+      "intensity": 1.0,
+      "color_temp_k": 6500,
+      "color": "#FFFFFF"
+    },
+    "fill_ratio": 1.0,
+    "ambient_type": "flat digital ambient",
+    "ambient_intensity": 1.0,
+    "ibl_intensity": 0.0
+  },
+  "shadows": {
+    "type": "none - flat 2D graphic design",
+    "map_resolution": 0,
+    "bias": 0.0,
+    "radius": 0.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "none - flat UI",
+      "density": 0.0,
+      "near": 0.0,
+      "far": 0.0,
+      "color": "#FFFFFF",
+      "aerial_perspective": false
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#FFFFFF"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.15,
+      "radius": 0.5,
+      "threshold": 0.85,
+      "smooth_width": 0.1,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "none",
+      "intensity": 0.0,
+      "radius": 0.0
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 1.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "teal_gradient_background",
+      "brdf": "Lambertian",
+      "base_color": "#2A8AA0",
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "white_title_text",
+      "brdf": "Lambertian",
+      "base_color": "#FFFFFF",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "yellow_subtitle_text",
+      "brdf": "Lambertian",
+      "base_color": "#FFD700",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "blue_content_text",
+      "brdf": "Lambertian",
+      "base_color": "#2A6BD8",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "mountain_silhouette_decoration",
+      "brdf": "Lambertian",
+      "base_color": "#4AAAA0",
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "black_body_text",
+      "brdf": "Lambertian",
+      "base_color": "#1A1A1A",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.0
+    }
+  ],
+  "water": {
+    "type": "none",
+    "color": "#FFFFFF",
+    "roughness": 1.0,
+    "reflection_strength": 0.0,
+    "ripple_density": 0.0
+  },
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "centered_text_layout",
+      "horizon_position": 0.5,
+      "depth_layers": 1,
+      "symmetry_axis": "vertical",
+      "negative_space_ratio": 0.2
+    },
+    "projection": "orthographic",
+    "fov_deg": 0,
+    "focal_length_mm": 50,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static_text_scroll",
+      "speed": 0.2,
+      "easing": "linear",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 2,
+      "gufa": 1,
+      "yingwu": 3,
+      "suilei": 2,
+      "jingying": 3,
+      "chuanyi": 1
+    },
+    "void_ratio": 0.2,
+    "solid_void_ratio": 4.0,
+    "ink_levels": 2,
+    "ink_contrast": 0.4
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["none - 2D motion graphic"], "notes": "Weather forecast informational graphic from People's Daily Qinghai channel. Teal-to-blue gradient background with mountain silhouette decoration. Text scrolls vertically through 5 forecast frames. Yellow title, blue body text, white subtitle style."},
+    "webgl": {"shaders": ["gradient_background"]}
+  },
+  "keyframes_analyzed": 5,
+  "confidence": {
+    "overall": 0.75,
+    "source": "frame-analyzed",
+    "analysis_type": "keyframe-visual-analysis",
+    "notes": "All 5 frames analyzed from 11s weather forecast graphic. Vertical 9:16 format, flat vector design. Teal gradient background with mountain silhouette decorations. Text content scrolls through 3-day precipitation forecast for Qinghai province. No Chinese aesthetic elements beyond basic typographic layout."
+  }
+}

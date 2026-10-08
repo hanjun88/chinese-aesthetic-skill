@@ -1,0 +1,214 @@
+{
+  "video_id": "douyin_7299799383371992361_p01",
+  "video_title": "天呐！什么时候才能控制住自己这个猎奇的心 (美妆搞笑vlog)",
+  "duration_seconds": 274,
+  "resolution": {"width": 1080, "height": 1920},
+  "fps": 24,
+  "rendering": {
+    "render_path": "smartphone selfie vlog, indoor residential setting, soft ambient indoor lighting",
+    "antialiasing": "phone camera AA",
+    "tone_mapping": "sRGB natural",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#3A2A2A",
+      "gamma": "#C8A898",
+      "gain": "#F5EDE8",
+      "contrast": 0.4,
+      "saturation": 0.5,
+      "temperature_k": 5800
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "soft ambient indoor light, ceiling bounce",
+      "elevation_deg": 75,
+      "azimuth_deg": 0,
+      "intensity": 0.9,
+      "color_temp_k": 5800,
+      "color": "#F5EDE0"
+    },
+    "fill_ratio": 0.8,
+    "ambient_type": "indoor hemispheric ambient",
+    "ambient_intensity": 0.6,
+    "ibl_intensity": 0.3
+  },
+  "shadows": {
+    "type": "very soft indoor shadow, nearly invisible",
+    "map_resolution": 512,
+    "bias": 0.001,
+    "radius": 5.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "none - clear indoor air",
+      "density": 0.0,
+      "near": 0.0,
+      "far": 0.0,
+      "color": "#FFFFFF",
+      "aerial_perspective": false
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#FFFFFF"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": false,
+      "strength": 0.0,
+      "radius": 0.0,
+      "threshold": 1.0,
+      "smooth_width": 0.0,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "none - live action",
+      "intensity": 0.0,
+      "radius": 0.0
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 1.0
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 0.08
+    }
+  },
+  "materials": [
+    {
+      "name": "female_skin_natural",
+      "brdf": "Lambertian",
+      "base_color": "#E0B8A0",
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.15,
+      "transmission": 0.0,
+      "ior": 1.4
+    },
+    {
+      "name": "black_long_hair",
+      "brdf": "Lambertian",
+      "base_color": "#1A1515",
+      "metallic": 0.0,
+      "roughness": 0.45,
+      "clearcoat": 0.15,
+      "sheen": 0.25,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "beige_fuzzy_headband",
+      "brdf": "Lambertian",
+      "base_color": "#D8B898",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "black_turtleneck_sweater",
+      "brdf": "Lambertian",
+      "base_color": "#1A1A1A",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.15,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "silver_cross_pendant",
+      "brdf": "GGX",
+      "base_color": "#C8C8C8",
+      "metallic": 1.0,
+      "roughness": 0.2,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "white_subtitle_text",
+      "brdf": "Lambertian",
+      "base_color": "#FFFFFF",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.0
+    }
+  ],
+  "water": {
+    "type": "none",
+    "color": "#FFFFFF",
+    "roughness": 1.0,
+    "reflection_strength": 0.0,
+    "ripple_density": 0.0
+  },
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "close_up_face_centric",
+      "horizon_position": 0.5,
+      "depth_layers": 2,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.15
+    },
+    "projection": "perspective",
+    "fov_deg": 70,
+    "focal_length_mm": 24,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "handheld_selfie_slight_tilt",
+      "speed": 0.1,
+      "easing": "none",
+      "shake_amplitude": 0.04
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 2,
+      "gufa": 1,
+      "yingwu": 3,
+      "suilei": 1,
+      "jingying": 3,
+      "chuanyi": 1
+    },
+    "void_ratio": 0.15,
+    "solid_void_ratio": 5.67,
+    "ink_levels": 2,
+    "ink_contrast": 0.4
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["none - live action vlog"], "notes": "Beauty/comedy vlog by creator 九歌. Indoor residential setting, selfie-style close-up. Beige fuzzy cat-ear headband as key visual prop. White subtitle text overlays at bottom."},
+    "webgl": {"shaders": []}
+  },
+  "keyframes_analyzed": 4,
+  "confidence": {
+    "overall": 0.71,
+    "source": "frame-analyzed",
+    "analysis_type": "keyframe-visual-analysis",
+    "notes": "4 keyframes analyzed (frame_001, 030, 060, 091) from 274s beauty vlog. Vertical selfie format, indoor soft lighting. Content: female creator discussing false eyelashes with comedic reactions. No Chinese aesthetic elements; CAS scores intentionally low."
+  }
+}

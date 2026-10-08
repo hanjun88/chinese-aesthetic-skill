@@ -1,0 +1,93 @@
+{
+  "batch_id": "fulan-aigc-works",
+  "batch_title": "2015浮岚 AIGC作品 — 暗黑国风·极繁主义·鬼感美学",
+  "source": "抖音号76231471082（IP陕西），图文笔记+视频混合内容",
+  "author": "2015浮岚（粉丝8.4万/获赞84.4万/作品1140）",
+  "publish_date": "2026-10-08",
+  "sample_count": 28,
+  "sample_type": "mixed_image_plus_video_douyin_content",
+  "analysis_method": "frame-analyzed",
+  "wufang_zhengse_distribution": {
+    "hei": 0.28,
+    "qing": 0.22,
+    "bai": 0.18,
+    "huang": 0.17,
+    "chi": 0.15,
+    "_note": "∑=1.00. 以21个image样本为主统计。黑(hei)主导——暗黑国风底色/黑衣/黑发/深海军蓝底；青(qing)次之——冷蓝雾/蓝灰鬼面/青蓝丝绒/蓝底建筑；黄(huang)第三——装饰金/铜甲/金缕/暖光；白(bai)第四——苍白肤色/米白纸底/皮草/云雾；赤(chi)最低但分布广——红瞳/红眼/红唇/红窗/红叶/红底，多为点睛色而非主色。7个video样本因非AIGC艺术内容未纳入此分布。"
+  },
+  "color_grading": {
+    "contrast": {"mean": 1.24, "median": 1.25, "range": [1.1, 1.5], "n": 21, "_note_primary": "image_only_21"},
+    "saturation": {"mean": 0.83, "median": 0.85, "range": [0.6, 1.1], "n": 21, "_outliers": "img008狂徒1.1最高（朋克波普高饱和）；img005幽思0.6最低（极简恐怖低饱和灰蓝）"},
+    "temperature_k": {"mean": 5495, "median": 5500, "range": [4200, 7000], "n": 21, "_outliers": "img005幽思7000K最冷（蓝灰鬼面冷调）；img021余地4200K最暖（夜景暖黄中庭光）；img013巨面4500K偏暖（猩红背景）"}
+  },
+  "lighting": {
+    "key_light_elevation_deg": {"mean": 36.9, "median": 30, "range": [-20, 90], "n": 21, "_note": "两极分化：扁平插画类(img001/005/006/007/008/011)elevation=90°顶光平涂；戏剧光影类(img003侧逆光/004底光/018巴洛克逆光)elevation低至0°~40°。img010幻见录手机-20°为底部向上暖光。"},
+    "key_light_intensity": {"mean": 1.68, "median": 1.5, "range": [1.2, 3.0], "n": 21, "_outlier": "img004见诡3.0最高（巨鬼暖光球自发光）；img021余地1.2最低（夜景弱光）"},
+    "fill_ratio": {"mean": 0.62, "median": 0.7, "range": [0.1, 1.0], "n": 21, "_note": "两极分化明显：扁平插画类fill_ratio=0.8~1.0（均匀平涂）；戏剧光影类fill_ratio=0.1~0.2（强明暗对比，如见诡0.1/罗衣0.2/明日晚钟0.15）"}
+  },
+  "camera": {
+    "fov_deg": {"mean": 15.5, "median": 0, "range": [0, 80], "n": 21, "_note": "双峰分布：16/21样本为orthographic/illustrated投影（fov=0）；仅5个cinematic/perspective样本有实际fov值——img002出将60°/img003罗衣50°/img004见诡75°/img009幻见录80°/img010幻见录手机60°。"},
+    "focal_length_mm": {"mean": 10.2, "median": 0, "range": [0, 85], "n": 21, "_note": "同上双峰分布。perspective样本焦距：img004见诡20mm广角（巨物仰视）/img009幻见录24mm超广角/img010幻见录手机35mm/img002出将50mm标准/img003罗衣85mm中长焦特写。"},
+    "depth_layers": {"mean": 3.14, "median": 3, "range": [2, 5], "n": 21},
+    "negative_space_ratio": {"mean": 0.18, "median": 0.15, "range": [0.02, 0.45], "n": 21, "_note": "极繁主义作品负空间极低（img017当世界回望0.02/img006繁华0.05/img020狂徒烟0.05）；极简恐怖/巨物仰望作品负空间高（img004见诡0.45/img012幽思樱桃0.45）。"}
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": {"mean": 8.24, "median": 8, "range": [7, 10], "n": 21},
+      "gufa": {"mean": 6.95, "median": 7, "range": [6, 9], "n": 21},
+      "yingwu": {"mean": 6.62, "median": 7, "range": [5, 8], "n": 21},
+      "suilei": {"mean": 6.62, "median": 6, "range": [4, 9], "n": 21},
+      "jingying": {"mean": 7.52, "median": 7, "range": [6, 9], "n": 21},
+      "chuanyi": {"mean": 6.29, "median": 6, "range": [3, 9], "n": 21}
+    }
+  },
+  "style_tag_distribution": {
+    "极繁主义_maximalism": {"count": 6, "samples": ["image_001", "image_006", "image_007", "image_009", "image_010", "image_017"], "_note": "加藤彩浮世绘满铺/繁华时尚拼贴/幻见录悬浮寺庙群/当世界回望超密集装饰"},
+    "装饰主义_decorative": {"count": 5, "samples": ["image_001", "image_003", "image_014", "image_015", "image_016"], "_note": "金缕装饰/金饰角冠/工笔异兽花鸟环绕/艺伎几何圆/Art-Deco珠饰礼服"},
+    "暗黑国风_dark_guofeng": {"count": 5, "samples": ["image_003", "image_004", "image_005", "image_009", "image_018"], "_note": "幽鬼鬼面/浓雾巨鬼/叠透鬼面红瞳/悬浮寺庙女脸/巴洛克哥特圣女"},
+    "恐怖美学_horror_aesthetic": {"count": 5, "samples": ["image_004", "image_005", "image_012", "image_013", "image_017"], "_note": "巨鬼/红瞳鬼面/超现实樱桃/纪念碑巨面/多眼骷髅生物纹样"},
+    "时尚拼贴_fashion_collage": {"count": 6, "samples": ["image_006", "image_007", "image_008", "image_011", "image_019", "image_020"], "_note": "繁华波普时装/狂徒朋克波普/夜话复古现代主义/狂徒手枪特写/狂徒烟墨镜"},
+    "山海经_shanhaijing": {"count": 2, "samples": ["image_002", "image_014"], "_note": "白虎乘者/兔鹿杂交神兽工笔"},
+    "巴洛克_baroque": {"count": 1, "samples": ["image_018"], "_note": "明日晚钟宗教油画金色头光哥特教堂"},
+    "蒸汽朋克_steampunk": {"count": 1, "samples": ["image_018"], "_note": "明日晚钟哥特教堂+金色放射头光复古未来宗教感"}
+  },
+  "redundant_samples": [
+    {"sample": "image_007", "reason": "繁华(手机)为image_006繁华(桌面)的手机竖屏裁剪变体，同一作品不同画幅", "paired_with": "image_006"},
+    {"sample": "image_010", "reason": "幻见录(手机)为image_009幻见录(桌面)的手机竖屏裁剪变体，同一作品不同画幅", "paired_with": "image_009"}
+  ],
+  "wallpaper_pair_count": 2,
+  "wallpaper_pairs": [
+    {"pair": "繁华", "desktop": "image_006", "mobile": "image_007"},
+    {"pair": "幻见录", "desktop": "image_009", "mobile": "image_010"}
+  ],
+  "figure_scale_distribution": {
+    "giant_vs_tiny_present": {"count": 5, "samples": ["image_004", "image_009", "image_010", "image_012", "image_013"], "_note": "见诡(巨鬼vs小人)/幻见录(巨脸侧影由寺庙群构成)/幻见录手机(塔状堆叠)/幽思樱桃(巨型樱桃vs裸人)/幽思巨面(纪念碑人面vs兜帽小人)"},
+    "normal_human_scale": {"count": 16, "samples": ["image_001", "image_002", "image_003", "image_005", "image_006", "image_007", "image_008", "image_011", "image_014", "image_015", "image_016", "image_017", "image_018", "image_019", "image_020", "image_021"]}
+  },
+  "gold_usage_type": {
+    "decorative_gold": {"count": 6, "samples": ["image_001", "image_003", "image_006", "image_015", "image_016", "image_020"], "_note": "金缕珠宝/金饰角冠/金饰/金耳环/金绣/金拉链——装饰性金属物件"},
+    "self_luminous_gold": {"count": 3, "samples": ["image_004", "image_018", "image_021"], "_note": "见诡暖光球自发光/明日晚钟金色放射头光/余地暖黄中庭光——光源级金色"},
+    "rim_light_gold": {"count": 2, "samples": ["image_010", "image_018"], "_note": "幻见录手机底部向上暖金光/明日晚钟金色轮廓逆光——轮廓光级金色"}
+  },
+  "video_content_caveat": {
+    "video_sample_count": 7,
+    "video_files": ["video_001", "video_002", "video_003", "video_004", "video_005", "video_006", "video_007"],
+    "actual_content": "7个视频经实际帧分析并非2015浮岚的AIGC艺术视频，而是抖音混合内容：理发教程/数码评测/美妆vlog/舞台演出/汽车评测/产品分享/天气预报",
+    "impact": "这些视频的视觉参数（色温/饱和度/光照）不代表浮岚的暗黑国风美学。核心美学统计以21个image样本为主（primary），7个video样本仅作记录不参与美学结论。",
+    "video_statistics_separate": {
+      "_note": "video样本contrast mean约0.55（纪实/舞台低对比），saturation mean约0.6，temperature_k mean约5100K——与image样本contrast 1.24/saturation 0.83形成鲜明对比，证实video非AIGC艺术内容。"
+    }
+  },
+  "DATA_QUALITY_NOTE": [
+    "本批次全部21个image样本为frame-analyzed视觉帧分析（confidence.overall 0.65~0.74），无提示词文本可用。所有视觉参数（hex色值/材质BRDF/光照角度）为帧分析估算值，非取色器直采或3D引擎实测。",
+    "7个video样本经帧分析确认为抖音混合内容（理发教程/数码评测/美妆vlog/舞台演出/汽车评测/产品分享/天气预报），非2015浮岚的AIGC艺术视频。video样本的视觉参数不纳入核心美学统计，仅在video_content_caveat中单独记录。",
+    "image_007（繁华手机）和image_010（幻见录手机）为对应桌面版的手机竖屏裁剪变体，标为redundant。两者仍计入n=21样本数，但在redundant_samples中说明重复性质，避免壁纸对被误计为独立作品。",
+    "五方正色分布为聚合层INTERPRETATION估算：从各image_NNN.json的materials[].base_color和lighting.key_light.color提取主色hex后映射到五方（qing/chi/huang/hei/bai），权重为视觉印象主观分配，∑=1.00。",
+    "作者2015浮岚风格跨度极大：暗黑国风/鬼感概念美术/极繁主义/装饰主义/蒸汽朋克/巴洛克/时尚拼贴/朋克波普/山海经工笔/超现实油画/建筑插画——21个样本涵盖至少8种子风格，批次内部异质性高，mean值需谨慎解读。",
+    "极繁主义作品负空间极低（img017当世界回望negative_space_ratio=0.02，solid_void_ratio=49:1），与极简恐怖作品（img004见诡0.45/img012幽思樱桃0.45）形成两极分化。negative_space_ratio mean=0.18掩盖了双峰分布。",
+    "六法评分为INTERPRETATION质性评分（1-10分），由帧分析者主观判定，存在分析者间偏差风险。qiyun mean 8.24偏高反映作者气韵感染力强；chuanyi mean 6.29偏低反映跨风格统一性弱（作者多风格实验性质）。",
+    "camera.fov_deg和focal_length_mm为双峰分布：16/21样本为orthographic/illustrated投影（fov=0, focal=0），仅5个perspective样本有实际值。mean值（fov 15.5°/focal 10.2mm）不代表典型拍摄参数，应以perspective子样本为准（fov mean 65°/focal mean 42.8mm）。",
+    "key_light_elevation_deg同样双峰：扁平插画类90°顶光平涂 vs 戏剧光影类0°~40°侧逆/底光。fill_ratio两极分化：扁平类0.8~1.0均匀平涂 vs 戏剧类0.1~0.2强明暗对比。",
+    "色温离群值：img005幽思7000K（冷蓝灰鬼面极简恐怖）和img021余地4200K（夜景暖黄中庭）为两端离群点；饱和度离群值img008狂徒1.1（朋克波普高饱和）vs img005幽思0.6（极简恐怖低饱和）。"
+  ]
+}

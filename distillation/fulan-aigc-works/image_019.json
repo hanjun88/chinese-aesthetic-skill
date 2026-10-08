@@ -1,0 +1,196 @@
+{
+  "video_id": "fulan_note_019_slide_01",
+  "video_title": "狂徒 / The Reckless One",
+  "duration_seconds": null,
+  "resolution": {"width": 1632, "height": 2901},
+  "fps": null,
+  "rendering": {
+    "render_path": "fashion editorial illustration, painterly texture, diagonal tilted composition, collage of patterns",
+    "antialiasing": "painterly soft edges",
+    "tone_mapping": "high-contrast fashion",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#1A1A1A",
+      "gamma": "#B89898",
+      "gain": "#F0E8E0",
+      "contrast": 1.35,
+      "saturation": 0.7,
+      "temperature_k": 5500
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "flat illustrative light, no naturalistic shadow",
+      "elevation_deg": 0,
+      "azimuth_deg": 0,
+      "intensity": 1.5,
+      "color_temp_k": 5500,
+      "color": "#F0E8D8"
+    },
+    "fill_ratio": 0.6,
+    "ambient_type": "flat graphic ambient",
+    "ambient_intensity": 0.8,
+    "ibl_intensity": 0.2
+  },
+  "shadows": {
+    "type": "painted soft shadow, stylized",
+    "map_resolution": 0,
+    "bias": 0.0,
+    "radius": 2.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "none (collage flat)",
+      "density": 0.0,
+      "near": 0.0,
+      "far": 0.0,
+      "color": "#000000",
+      "aerial_perspective": false
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": false,
+      "strength": 0.0,
+      "radius": 0.0,
+      "threshold": 1.0,
+      "smooth_width": 0.0,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "painted subtle shading",
+      "intensity": 0.3,
+      "radius": 0.0
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "black_white_plaid_fabric",
+      "brdf": "Lambertian",
+      "base_color": "#2A2A2A",
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "clearcoat": 0.0,
+      "sheen": 0.2,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "leopard_print_fabric",
+      "brdf": "Lambertian",
+      "base_color": "#8A6A4A",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.2,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "pale_pink_skin",
+      "brdf": "GGX",
+      "base_color": "#E8B8B8",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.3,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "black_metal_revolver",
+      "brdf": "GGX",
+      "base_color": "#1A1A1A",
+      "metallic": 0.9,
+      "roughness": 0.3,
+      "clearcoat": 0.1,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "red_lipstick",
+      "brdf": "GGX",
+      "base_color": "#C83020",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.4,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "tilted_diagonal_close_up",
+      "horizon_position": null,
+      "depth_layers": 3,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.1
+    },
+    "projection": "orthographic_illustrated",
+    "fov_deg": 0,
+    "focal_length_mm": 0,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 6,
+      "yingwu": 6,
+      "suilei": 6,
+      "jingying": 7,
+      "chuanyi": 5
+    },
+    "void_ratio": 0.1,
+    "solid_void_ratio": 9.0,
+    "ink_levels": 5,
+    "ink_contrast": 0.8
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["None — 2D illustration"], "notes": "Fashion editorial style illustration"},
+    "webgl": {"shaders": ["painterly_texture", "pattern_collage"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.7,
+    "source": "frame-analyzed",
+    "analysis_type": "visual-frame-analysis",
+    "notes": "Tilted close-up composition. Woman's face partially visible, hand holding black revolver. Black/white plaid jacket, leopard print fabric underneath. Rings with dark stones, beaded hair accessories. Red lips, dark eye makeup. Collage of patterns in background. Edgy / gangster fashion aesthetic."
+  }
+}

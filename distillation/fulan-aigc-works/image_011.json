@@ -1,0 +1,196 @@
+{
+  "video_id": "fulan_note011_p01",
+  "video_title": "夜话 / Midnight Conversation",
+  "duration_seconds": null,
+  "resolution": {"width": 1600, "height": 2400},
+  "fps": null,
+  "rendering": {
+    "render_path": "retro fashion interior illustration with flat graphic color blocks, bold outlines, YSL-era aesthetic",
+    "antialiasing": "none (illustrated edges)",
+    "tone_mapping": "none (flat)",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#1A2A4A",
+      "gamma": "#C8B86A",
+      "gain": "#FFFFFF",
+      "contrast": 1.15,
+      "saturation": 0.9,
+      "temperature_k": 5200
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "even flat interior lighting, graphic illustration",
+      "elevation_deg": 90,
+      "azimuth_deg": 0,
+      "intensity": 1.5,
+      "color_temp_k": 5200,
+      "color": "#E8E0C8"
+    },
+    "fill_ratio": 0.8,
+    "ambient_type": "warm interior ambient",
+    "ambient_intensity": 0.8,
+    "ibl_intensity": 0.3
+  },
+  "shadows": {
+    "type": "hard flat graphic shadow",
+    "map_resolution": 0,
+    "bias": 0.0,
+    "radius": 0.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "none",
+      "density": 0.0,
+      "near": 0.0,
+      "far": 0.0,
+      "color": "#000000",
+      "aerial_perspective": false
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": false,
+      "strength": 0.0,
+      "radius": 0.0,
+      "threshold": 1.0,
+      "smooth_width": 0.0,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "none",
+      "intensity": 0.0,
+      "radius": 0.0
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "pale_male_skin",
+      "brdf": "GGX",
+      "base_color": "#F0D8C8",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.2,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "black_pinstripe_suit",
+      "brdf": "GGX",
+      "base_color": "#0A0A0A",
+      "metallic": 0.0,
+      "roughness": 0.65,
+      "clearcoat": 0.0,
+      "sheen": 0.2,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "cream_pinstripe_trousers",
+      "brdf": "GGX",
+      "base_color": "#E8E0D0",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "deep_blue_velvet_sofa",
+      "brdf": "GGX",
+      "base_color": "#3A4A8C",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.6,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "silver_chain_jewelry",
+      "brdf": "GGX",
+      "base_color": "#C0C0C8",
+      "metallic": 0.9,
+      "roughness": 0.25,
+      "clearcoat": 0.2,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    }
+  ],
+  "water": null,
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "interior centered portrait, layered background",
+      "horizon_position": 0.4,
+      "depth_layers": 3,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.2
+    },
+    "projection": "orthographic (illustrated)",
+    "fov_deg": 0,
+    "focal_length_mm": 0,
+    "aspect_ratio": "2:3",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 7,
+      "gufa": 8,
+      "yingwu": 7,
+      "suilei": 6,
+      "jingying": 7,
+      "chuanyi": 5
+    },
+    "void_ratio": 0.2,
+    "solid_void_ratio": 4.0,
+    "ink_levels": 5,
+    "ink_contrast": 0.65
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["OutlinePass"], "notes": "Bold graphic outlines; flat cel shading; retro modernist interior color blocks"},
+    "webgl": {"shaders": ["cel_shading", "bold_outline"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.7,
+    "source": "frame-analyzed",
+    "analysis_type": "visual-frame-analysis",
+    "notes": "Artwork visual analysis of slide_01. Stylish man in black pinstripe suit on blue velvet sofa in retro modernist interior. YSL-era fashion illustration aesthetic. No prompt text available."
+  }
+}

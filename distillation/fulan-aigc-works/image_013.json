@@ -1,0 +1,196 @@
+{
+  "video_id": "fulan_note_013_slide_01",
+  "video_title": "幽思·巨面 / Giant Visage",
+  "duration_seconds": null,
+  "resolution": {"width": 1504, "height": 3232},
+  "fps": null,
+  "rendering": {
+    "render_path": "monumental surrealist painted illustration, grainy canvas texture, high-contrast red palette",
+    "antialiasing": "none (painted grain edges)",
+    "tone_mapping": "high-contrast graphic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#3A0A0A",
+      "gamma": "#B83030",
+      "gain": "#F0E8E0",
+      "contrast": 1.5,
+      "saturation": 0.85,
+      "temperature_k": 4500
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "flat graphic illumination, no naturalistic light source",
+      "elevation_deg": 0,
+      "azimuth_deg": 0,
+      "intensity": 2.0,
+      "color_temp_k": 5000,
+      "color": "#E8C8C8"
+    },
+    "fill_ratio": 0.5,
+    "ambient_type": "flat wall ambient",
+    "ambient_intensity": 0.7,
+    "ibl_intensity": 0.2
+  },
+  "shadows": {
+    "type": "painted gradient shadow, soft",
+    "map_resolution": 0,
+    "bias": 0.0,
+    "radius": 5.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "none (flat painted ground)",
+      "density": 0.0,
+      "near": 0.0,
+      "far": 0.0,
+      "color": "#000000",
+      "aerial_perspective": false
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": false,
+      "strength": 0.0,
+      "radius": 0.0,
+      "threshold": 1.0,
+      "smooth_width": 0.0,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "painted facial shading, no computed AO",
+      "intensity": 0.4,
+      "radius": 0.0
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "pale_pink_giant_face",
+      "brdf": "Lambertian",
+      "base_color": "#E8C8C8",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.15,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "vivid_red_background",
+      "brdf": "Lambertian",
+      "base_color": "#C82020",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "black_hooded_figures",
+      "brdf": "Lambertian",
+      "base_color": "#1A1A1A",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "white_plain_ground",
+      "brdf": "Lambertian",
+      "base_color": "#E8E8E8",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "black_lips_teeth",
+      "brdf": "Lambertian",
+      "base_color": "#2A1A1A",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "monumental_profile",
+      "horizon_position": 0.88,
+      "depth_layers": 2,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.15
+    },
+    "projection": "orthographic_painterly",
+    "fov_deg": 0,
+    "focal_length_mm": 0,
+    "aspect_ratio": "9:19",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 6,
+      "yingwu": 5,
+      "suilei": 4,
+      "jingying": 7,
+      "chuanyi": 4
+    },
+    "void_ratio": 0.15,
+    "solid_void_ratio": 5.67,
+    "ink_levels": 3,
+    "ink_contrast": 0.85
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["None — 2D painted illustration"], "notes": "Monumental figure study, flat painted style"},
+    "webgl": {"shaders": ["grain_overlay"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.72,
+    "source": "frame-analyzed",
+    "analysis_type": "visual-frame-analysis",
+    "notes": "Giant pale human face in profile against vivid red gradient background. Tiny black hooded figures at bottom for scale contrast. Horror-aesthetic, monumental, oppressive mood. Grainy oil-painting texture."
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "video_id": "fulan_note_018_slide_01",
+  "video_title": "明日晚钟 / Tomorrow's Evening Bell",
+  "duration_seconds": null,
+  "resolution": {"width": 1600, "height": 2400},
+  "fps": null,
+  "rendering": {
+    "render_path": "baroque religious oil painting, ornate gilded detail, chiaroscuro, textured brushwork, steampunk cathedral elements",
+    "antialiasing": "painted brush edges",
+    "tone_mapping": "baroque chiaroscuro",
+    "exposure_ev": -0.3,
+    "color_grading": {
+      "lift": "#0A0A0A",
+      "gamma": "#5A6A8A",
+      "gain": "#F0E8D8",
+      "contrast": 1.4,
+      "saturation": 0.7,
+      "temperature_k": 4800
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "warm golden rim light from behind-left, baroque chiaroscuro",
+      "elevation_deg": 40,
+      "azimuth_deg": 300,
+      "intensity": 2.5,
+      "color_temp_k": 3200,
+      "color": "#E8B848"
+    },
+    "fill_ratio": 0.15,
+    "ambient_type": "dark void ambient",
+    "ambient_intensity": 0.2,
+    "ibl_intensity": 0.1
+  },
+  "shadows": {
+    "type": "deep painted shadow, baroque",
+    "map_resolution": 0,
+    "bias": 0.0,
+    "radius": 4.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "dark atmospheric void, subtle",
+      "density": 0.05,
+      "near": 2.0,
+      "far": 30.0,
+      "color": "#1A1A2A",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.15,
+      "radius": 2.0,
+      "threshold": 0.8,
+      "smooth_width": 0.1,
+      "tint": "#E8C888"
+    },
+    "ao": {
+      "type": "painted deep shadow, baroque chiaroscuro",
+      "intensity": 0.6,
+      "radius": 0.0
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "pale_veined_skin",
+      "brdf": "GGX",
+      "base_color": "#E8D8D0",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.4,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "blue_silk_veil",
+      "brdf": "GGX",
+      "base_color": "#5A8AAA",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "clearcoat": 0.0,
+      "sheen": 0.6,
+      "sss": 0.15,
+      "transmission": 0.1,
+      "ior": 1.45
+    },
+    {
+      "name": "gilded_ornament",
+      "brdf": "GGX",
+      "base_color": "#D4A848",
+      "metallic": 0.85,
+      "roughness": 0.25,
+      "clearcoat": 0.1,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "white_floral_crown",
+      "brdf": "Lambertian",
+      "base_color": "#F0E8D8",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.2,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "deep_black_background",
+      "brdf": "Lambertian",
+      "base_color": "#0A0A0A",
+      "metallic": 0.0,
+      "roughness": 0.98,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [
+    {
+      "type": "dust_gold_motes",
+      "density": 0.08,
+      "size": 0.005,
+      "color": "#E8C888",
+      "motion": "slow_floating"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "tilted_close_up_portrait",
+      "horizon_position": null,
+      "depth_layers": 3,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.25
+    },
+    "projection": "orthographic_painterly",
+    "fov_deg": 0,
+    "focal_length_mm": 0,
+    "aspect_ratio": "2:3",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 8,
+      "yingwu": 7,
+      "suilei": 6,
+      "jingying": 9,
+      "chuanyi": 5
+    },
+    "void_ratio": 0.25,
+    "solid_void_ratio": 3.0,
+    "ink_levels": 7,
+    "ink_contrast": 0.9
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass"], "notes": "Warm golden rim light with subtle bloom on gilded elements"},
+    "webgl": {"shaders": ["chiaroscuro_light", "gold_particle_floating"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.74,
+    "source": "frame-analyzed",
+    "analysis_type": "visual-frame-analysis",
+    "notes": "Baroque-style sacred female figure with red eyes, hands pressed in prayer. Blue veil, white floral crown, gilded jewelry. Dark spiky golden halo behind. Gothic cathedral architecture on right. Black void background. Warm golden rim light. Steampunk / retro-futuristic religious aesthetic."
+  }
+}

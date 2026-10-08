@@ -1,0 +1,180 @@
+{
+  "video_id": "fulan_note005_p01",
+  "video_title": "幽思 / Melancholy Ghosts",
+  "duration_seconds": null,
+  "resolution": {"width": 1600, "height": 2400},
+  "fps": null,
+  "rendering": {
+    "render_path": "minimalist grainy digital illustration with layered translucent faces, soft airbrush texture",
+    "antialiasing": "soft",
+    "tone_mapping": "none (flat)",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#0A0A1A",
+      "gamma": "#A8B8CC",
+      "gain": "#E8E8F0",
+      "contrast": 1.1,
+      "saturation": 0.6,
+      "temperature_k": 7000
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "even diffuse, flat and shadowless",
+      "elevation_deg": 90,
+      "azimuth_deg": 0,
+      "intensity": 1.2,
+      "color_temp_k": 7000,
+      "color": "#D8D8E8"
+    },
+    "fill_ratio": 1.0,
+    "ambient_type": "uniform cool ambient",
+    "ambient_intensity": 0.9,
+    "ibl_intensity": 0.2
+  },
+  "shadows": {
+    "type": "none (flat layered illustration)",
+    "map_resolution": 0,
+    "bias": 0.0,
+    "radius": 0.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "none",
+      "density": 0.0,
+      "near": 0.0,
+      "far": 0.0,
+      "color": "#000000",
+      "aerial_perspective": false
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.2,
+      "radius": 3.0,
+      "threshold": 0.8,
+      "smooth_width": 0.8,
+      "tint": "#FF2222"
+    },
+    "ao": {
+      "type": "none",
+      "intensity": 0.0,
+      "radius": 0.0
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "pale_blue_translucent_skin",
+      "brdf": "GGX",
+      "base_color": "#B8C8D8",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.4,
+      "transmission": 0.1,
+      "ior": 1.45
+    },
+    {
+      "name": "glowing_red_irises",
+      "brdf": "GGX",
+      "base_color": "#E60000",
+      "metallic": 0.0,
+      "roughness": 0.2,
+      "clearcoat": 0.5,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "sleek_black_hair",
+      "brdf": "GGX",
+      "base_color": "#0A0A0A",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.1,
+      "sheen": 0.4,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [
+    {
+      "type": "film_grain",
+      "density": 0.3,
+      "size": 0.002,
+      "color": "#888888",
+      "motion": "static"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "centered portrait, layered repetition",
+      "horizon_position": null,
+      "depth_layers": 3,
+      "symmetry_axis": "vertical",
+      "negative_space_ratio": 0.1
+    },
+    "projection": "orthographic (illustrated)",
+    "fov_deg": 0,
+    "focal_length_mm": 0,
+    "aspect_ratio": "2:3",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 9,
+      "gufa": 6,
+      "yingwu": 5,
+      "suilei": 5,
+      "jingying": 6,
+      "chuanyi": 7
+    },
+    "void_ratio": 0.1,
+    "solid_void_ratio": 9.0,
+    "ink_levels": 3,
+    "ink_contrast": 0.75
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "FilmPass"], "notes": "Red eye bloom; fine film grain overlay; translucent layered face sprites"},
+    "webgl": {"shaders": ["red_glow_bloom", "film_grain", "translucent_layer"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.68,
+    "source": "frame-analyzed",
+    "analysis_type": "visual-frame-analysis",
+    "notes": "Artwork visual analysis of slide_01. Multiple overlapping pale blue-grey ghost faces with glowing red eyes. Minimal grainy aesthetic. No prompt text available."
+  }
+}

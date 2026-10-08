@@ -1,0 +1,214 @@
+{
+  "video_id": "douyin_7184408753612033338_p01",
+  "video_title": "2023年性价比极高的笔记本电脑购买推荐（保姆级）",
+  "duration_seconds": 288,
+  "resolution": {"width": 1080, "height": 1920},
+  "fps": 24,
+  "rendering": {
+    "render_path": "screen-recorded tech review video with graphic overlays, dark background UI design",
+    "antialiasing": "digital rendering",
+    "tone_mapping": "sRGB flat",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#0A0E1A",
+      "gamma": "#1A2A4A",
+      "gain": "#E8E8F0",
+      "contrast": 0.65,
+      "saturation": 0.45,
+      "temperature_k": 6000
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "flat digital screen illumination, no physical light source",
+      "elevation_deg": 0,
+      "azimuth_deg": 0,
+      "intensity": 1.0,
+      "color_temp_k": 6500,
+      "color": "#FFFFFF"
+    },
+    "fill_ratio": 1.0,
+    "ambient_type": "flat digital ambient",
+    "ambient_intensity": 1.0,
+    "ibl_intensity": 0.0
+  },
+  "shadows": {
+    "type": "none - flat 2D graphic design",
+    "map_resolution": 0,
+    "bias": 0.0,
+    "radius": 0.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "none - flat UI",
+      "density": 0.0,
+      "near": 0.0,
+      "far": 0.0,
+      "color": "#FFFFFF",
+      "aerial_perspective": false
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#FFFFFF"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.1,
+      "radius": 0.3,
+      "threshold": 0.9,
+      "smooth_width": 0.1,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "none",
+      "intensity": 0.0,
+      "radius": 0.0
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 1.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "dark_background_navy",
+      "brdf": "Lambertian",
+      "base_color": "#0D1525",
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "white_text_overlay",
+      "brdf": "Lambertian",
+      "base_color": "#FFFFFF",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "yellow_highlight_text",
+      "brdf": "Lambertian",
+      "base_color": "#FFD700",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "blue_product_card",
+      "brdf": "Lambertian",
+      "base_color": "#2A6BD8",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "laptop_screen_display",
+      "brdf": "GGX",
+      "base_color": "#3A7BD5",
+      "metallic": 0.0,
+      "roughness": 0.1,
+      "clearcoat": 0.8,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "presenter_white_shirt",
+      "brdf": "Lambertian",
+      "base_color": "#F0F0F0",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.1,
+      "sss": 0.05,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "type": "none",
+    "color": "#FFFFFF",
+    "roughness": 1.0,
+    "reflection_strength": 0.0,
+    "ripple_density": 0.0
+  },
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "centered_graphic_ui_layout",
+      "horizon_position": 0.5,
+      "depth_layers": 1,
+      "symmetry_axis": "vertical",
+      "negative_space_ratio": 0.3
+    },
+    "projection": "orthographic",
+    "fov_deg": 0,
+    "focal_length_mm": 50,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static_cut_transitions",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 1,
+      "gufa": 1,
+      "yingwu": 2,
+      "suilei": 1,
+      "jingying": 3,
+      "chuanyi": 1
+    },
+    "void_ratio": 0.3,
+    "solid_void_ratio": 2.33,
+    "ink_levels": 2,
+    "ink_contrast": 0.65
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["none - screen recording"], "notes": "Tech review compilation video with graphic overlays. Dark navy background, white title text, yellow section labels. Product spec cards with blue accents. Presenter appears in final segment with blue studio backdrop."},
+    "webgl": {"shaders": []}
+  },
+  "keyframes_analyzed": 4,
+  "confidence": {
+    "overall": 0.70,
+    "source": "frame-analyzed",
+    "analysis_type": "keyframe-visual-analysis",
+    "notes": "4 keyframes analyzed (frame_001, 030, 060, 096) from 288s laptop recommendation video. Vertical format with dark UI overlay design. Content: screen-recorded product spec cards + presenter cutaway. No Chinese aesthetic elements; CAS scores intentionally low."
+  }
+}

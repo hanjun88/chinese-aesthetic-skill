@@ -1,0 +1,214 @@
+{
+  "video_id": "douyin_7582495000072621348_p01",
+  "video_title": "精选好物分享 (五菱Mini汽车配件)",
+  "duration_seconds": 289,
+  "resolution": {"width": 1080, "height": 1920},
+  "fps": 24,
+  "rendering": {
+    "render_path": "outdoor automotive accessory product showcase, natural daylight, vertical format with horizontal letterbox content",
+    "antialiasing": "camera AA",
+    "tone_mapping": "sRGB natural",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#4A4A4A",
+      "gamma": "#A8A8A8",
+      "gain": "#F0F0F0",
+      "contrast": 0.45,
+      "saturation": 0.45,
+      "temperature_k": 5800
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "diffused overcast daylight",
+      "elevation_deg": 50,
+      "azimuth_deg": 180,
+      "intensity": 1.0,
+      "color_temp_k": 5800,
+      "color": "#F0F0E8"
+    },
+    "fill_ratio": 0.8,
+    "ambient_type": "sky hemispheric diffuse ambient",
+    "ambient_intensity": 0.7,
+    "ibl_intensity": 0.5
+  },
+  "shadows": {
+    "type": "soft diffused overcast shadow, nearly edge-less",
+    "map_resolution": 512,
+    "bias": 0.001,
+    "radius": 4.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "none - clear outdoor",
+      "density": 0.0,
+      "near": 0.0,
+      "far": 0.0,
+      "color": "#FFFFFF",
+      "aerial_perspective": false
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#FFFFFF"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": false,
+      "strength": 0.0,
+      "radius": 0.0,
+      "threshold": 1.0,
+      "smooth_width": 0.0,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "none - live action",
+      "intensity": 0.0,
+      "radius": 0.0
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 1.0
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 0.1
+    }
+  },
+  "materials": [
+    {
+      "name": "white_car_paint_gloss",
+      "brdf": "GGX",
+      "base_color": "#F0F0F0",
+      "metallic": 0.3,
+      "roughness": 0.2,
+      "clearcoat": 0.9,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "beige_door_panel_plastic",
+      "brdf": "GGX",
+      "base_color": "#D8C8B8",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.1,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "gray_pavement_stone",
+      "brdf": "Lambertian",
+      "base_color": "#8A8A8A",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "black_rubber_window_seal",
+      "brdf": "Lambertian",
+      "base_color": "#1A1A1A",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "building_wall_white_classical",
+      "brdf": "Lambertian",
+      "base_color": "#E8E4DC",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "tree_trunk_brown",
+      "brdf": "Lambertian",
+      "base_color": "#6A4A3A",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    }
+  ],
+  "water": {
+    "type": "none",
+    "color": "#FFFFFF",
+    "roughness": 1.0,
+    "reflection_strength": 0.0,
+    "ripple_density": 0.0
+  },
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "close_up_detail_product_centric",
+      "horizon_position": 0.5,
+      "depth_layers": 2,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.2
+    },
+    "projection": "perspective",
+    "fov_deg": 60,
+    "focal_length_mm": 35,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "handheld_small_adjust",
+      "speed": 0.15,
+      "easing": "none",
+      "shake_amplitude": 0.03
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 1,
+      "gufa": 1,
+      "yingwu": 2,
+      "suilei": 1,
+      "jingying": 3,
+      "chuanyi": 1
+    },
+    "void_ratio": 0.2,
+    "solid_void_ratio": 4.0,
+    "ink_levels": 2,
+    "ink_contrast": 0.45
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["none - live product video"], "notes": "Car accessory showcase for Wuling Mini EV. Vertical 9:16 container with horizontal 16:9 content letterboxed (black bars top/bottom). Outdoor daytime setting, classical-style building backdrop. Focus on door seal/wind noise reduction accessories."},
+    "webgl": {"shaders": []}
+  },
+  "keyframes_analyzed": 4,
+  "confidence": {
+    "overall": 0.70,
+    "source": "frame-analyzed",
+    "analysis_type": "keyframe-visual-analysis",
+    "notes": "4 keyframes analyzed (frame_001, 030, 060, 096) from 289s car accessory product video. Vertical format with letterboxed horizontal content. Diffused overcast daylight, soft shadows. Close-up product detail shots of Wuling Mini EV door/interior. No Chinese aesthetic elements."
+  }
+}

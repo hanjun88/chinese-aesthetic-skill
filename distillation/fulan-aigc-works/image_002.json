@@ -1,0 +1,196 @@
+{
+  "video_id": "fulan_note002_p01",
+  "video_title": "出将 / White Tiger Warrior",
+  "duration_seconds": null,
+  "resolution": {"width": 1632, "height": 2901},
+  "fps": null,
+  "rendering": {
+    "render_path": "detailed illustrative painting with fine hatching and linework, anime-influenced realist style",
+    "antialiasing": "none (illustrated edges)",
+    "tone_mapping": "none (illustrated)",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#2A4A3A",
+      "gamma": "#7AB89A",
+      "gain": "#F0EDE5",
+      "contrast": 1.15,
+      "saturation": 0.8,
+      "temperature_k": 6000
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "soft diffused daylight, flat illustrative",
+      "elevation_deg": 60,
+      "azimuth_deg": 45,
+      "intensity": 1.5,
+      "color_temp_k": 6000,
+      "color": "#E8F0E8"
+    },
+    "fill_ratio": 0.7,
+    "ambient_type": "cool sage-green ambient",
+    "ambient_intensity": 0.8,
+    "ibl_intensity": 0.4
+  },
+  "shadows": {
+    "type": "soft painted shadow, minimal",
+    "map_resolution": 0,
+    "bias": 0.0,
+    "radius": 3.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "none",
+      "density": 0.0,
+      "near": 0.0,
+      "far": 0.0,
+      "color": "#000000",
+      "aerial_perspective": false
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": false,
+      "strength": 0.0,
+      "radius": 0.0,
+      "threshold": 1.0,
+      "smooth_width": 0.0,
+      "tint": "#FFFFFF"
+    },
+    "ao": {
+      "type": "none",
+      "intensity": 0.0,
+      "radius": 0.0
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "white_tiger_long_fur",
+      "brdf": "GGX",
+      "base_color": "#F0EDE5",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "clearcoat": 0.0,
+      "sheen": 0.6,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "tiger_black_stripes",
+      "brdf": "GGX",
+      "base_color": "#1A1A1A",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "pale_lavender_silk_outfit",
+      "brdf": "GGX",
+      "base_color": "#C8B8D8",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.5,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "carved_bronze_armor",
+      "brdf": "GGX",
+      "base_color": "#B8860B",
+      "metallic": 0.8,
+      "roughness": 0.35,
+      "clearcoat": 0.1,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "warrior_pale_skin",
+      "brdf": "GGX",
+      "base_color": "#F0D0C0",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.3,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [],
+  "camera": {
+    "composition": {
+      "type": "diagonal dynamic",
+      "horizon_position": null,
+      "depth_layers": 3,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.25
+    },
+    "projection": "perspective (illustrated)",
+    "fov_deg": 60,
+    "focal_length_mm": 50,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 8,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 7,
+      "jingying": 7,
+      "chuanyi": 8
+    },
+    "void_ratio": 0.25,
+    "solid_void_ratio": 3.0,
+    "ink_levels": 4,
+    "ink_contrast": 0.65
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["OutlinePass"], "notes": "Ink outline pass with cel shading; warm tone on fur shadows"},
+    "webgl": {"shaders": ["cel_shading", "fur_sheen"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.7,
+    "source": "frame-analyzed",
+    "analysis_type": "visual-frame-analysis",
+    "notes": "Artwork visual analysis of slide_01. White tiger (Byakko) with warrior rider on sage green field. Anime-influenced realist illustration. No prompt text available."
+  }
+}

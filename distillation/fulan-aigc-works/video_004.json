@@ -1,0 +1,229 @@
+{
+  "video_id": "douyin_7318415189345373449_p01",
+  "video_title": "同心聚力 明天更好 新年快乐 (迎新春元旦文艺晚会)",
+  "duration_seconds": 269,
+  "resolution": {"width": 1920, "height": 1080},
+  "fps": 24,
+  "rendering": {
+    "render_path": "audience-stage recording, indoor theater with LED screen backdrop and theatrical stage lighting",
+    "antialiasing": "camera AA",
+    "tone_mapping": "sRGB stage",
+    "exposure_ev": -0.3,
+    "color_grading": {
+      "lift": "#2A1010",
+      "gamma": "#8A3030",
+      "gain": "#F0D0C0",
+      "contrast": 0.6,
+      "saturation": 0.6,
+      "temperature_k": 4500
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "theatrical stage spotlights, colored gels (blue/red/warm white)",
+      "elevation_deg": 80,
+      "azimuth_deg": 0,
+      "intensity": 1.5,
+      "color_temp_k": 4500,
+      "color": "#F0E0D0"
+    },
+    "fill_ratio": 0.4,
+    "ambient_type": "dark theater ambient with LED screen spill",
+    "ambient_intensity": 0.3,
+    "ibl_intensity": 0.2
+  },
+  "shadows": {
+    "type": "hard stage shadow cast on floor by spotlights",
+    "map_resolution": 1024,
+    "bias": 0.003,
+    "radius": 1.5
+  },
+  "volumetric": {
+    "fog": {
+      "type": "subtle stage haze",
+      "density": 0.03,
+      "near": 3.0,
+      "far": 30.0,
+      "color": "#E0D0C0",
+      "aerial_perspective": false
+    },
+    "god_rays": {
+      "enabled": true,
+      "technique": "stage light beams through haze",
+      "light_elevation_deg": 80,
+      "density": 0.04,
+      "weight": 0.2,
+      "decay": 0.5,
+      "exposure": 0.2,
+      "medium": "stage_haze",
+      "phase_function": "henyey_greenstein",
+      "color": "#FFF0E0"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.3,
+      "radius": 0.8,
+      "threshold": 0.7,
+      "smooth_width": 0.2,
+      "tint": "#FFE8D0"
+    },
+    "ao": {
+      "type": "none - live stage recording",
+      "intensity": 0.0,
+      "radius": 0.0
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 1.0
+    },
+    "motion_blur": {
+      "enabled": true,
+      "shutter_angle_deg": 180,
+      "intensity": 0.2
+    }
+  },
+  "materials": [
+    {
+      "name": "stage_floor_blue_lit",
+      "brdf": "Lambertian",
+      "base_color": "#4A8AB8",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "clearcoat": 0.2,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "red_dancer_costume",
+      "brdf": "Lambertian",
+      "base_color": "#C82A2A",
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "clearcoat": 0.0,
+      "sheen": 0.2,
+      "sss": 0.05,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "pink_beige_folk_dress",
+      "brdf": "Lambertian",
+      "base_color": "#D8B8B8",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.25,
+      "sss": 0.05,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "led_screen_emissive",
+      "brdf": "Lambertian",
+      "base_color": "#E84040",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "clearcoat": 0.1,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "name": "red_poinsettia_flower",
+      "brdf": "Lambertian",
+      "base_color": "#D82020",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.2,
+      "transmission": 0.0,
+      "ior": 1.4
+    },
+    {
+      "name": "black_stage_curtain",
+      "brdf": "Lambertian",
+      "base_color": "#0A0A0A",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.05,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": {
+    "type": "none",
+    "color": "#FFFFFF",
+    "roughness": 1.0,
+    "reflection_strength": 0.0,
+    "ripple_density": 0.0
+  },
+  "particles": [
+    {
+      "type": "stage_haze_particles",
+      "density": 0.05,
+      "size": 0.01,
+      "color": "#E0D0C0",
+      "motion": "gentle_drift"
+    },
+    {
+      "type": "firework_spark_led_screen",
+      "density": 0.1,
+      "size": 0.02,
+      "color": "#FFD080",
+      "motion": "slow_rise"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "wide_stage_centered",
+      "horizon_position": 0.5,
+      "depth_layers": 3,
+      "symmetry_axis": "vertical",
+      "negative_space_ratio": 0.25
+    },
+    "projection": "perspective",
+    "fov_deg": 50,
+    "focal_length_mm": 35,
+    "aspect_ratio": "16:9",
+    "motion": {
+      "type": "static_tripod",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 4,
+      "gufa": 3,
+      "yingwu": 4,
+      "suilei": 3,
+      "jingying": 4,
+      "chuanyi": 5
+    },
+    "void_ratio": 0.25,
+    "solid_void_ratio": 3.0,
+    "ink_levels": 4,
+    "ink_contrast": 0.6
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass for stage light halos", "FogExp2 for stage haze"], "notes": "Indoor theater stage performance recording. LED screen backdrop changes between segments (book motif, campus sports, New Year red theme). Red poinsettia plants line stage front. Stage lighting shifts from cool blue to warm red."},
+    "webgl": {"shaders": ["stage_haze_volume", "led_screen_emissive"]}
+  },
+  "keyframes_analyzed": 4,
+  "confidence": {
+    "overall": 0.73,
+    "source": "frame-analyzed",
+    "analysis_type": "keyframe-visual-analysis",
+    "notes": "4 keyframes analyzed (frame_001, 030, 060, 090) from 269s New Year gala stage performance. Horizontal 16:9 audience perspective. Stage lighting transitions from cool blue (folk dance segment) to warm red (Chinese New Year theme). Some Chinese aesthetic elements in LED screen design (福 characters, lanterns)."
+  }
+}

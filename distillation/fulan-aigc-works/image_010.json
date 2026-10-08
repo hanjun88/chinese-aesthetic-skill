@@ -1,0 +1,209 @@
+{
+  "video_id": "fulan_note010_p01",
+  "video_title": "幻见录 (Mobile) / Phantom Visions Mobile",
+  "duration_seconds": null,
+  "resolution": {"width": 1504, "height": 3232},
+  "fps": null,
+  "rendering": {
+    "render_path": "surreal vertical digital painting with floating cloud-pagoda tower, spirit figure, warm underglow",
+    "antialiasing": "soft",
+    "tone_mapping": "soft filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#1A2A1A",
+      "gamma": "#8A9A6B",
+      "gain": "#FFD8C8",
+      "contrast": 1.15,
+      "saturation": 0.9,
+      "temperature_k": 5500
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "warm upward glow from bottom temple, cool ambient above",
+      "elevation_deg": -20,
+      "azimuth_deg": 0,
+      "intensity": 2.0,
+      "color_temp_k": 3000,
+      "color": "#FF8C40"
+    },
+    "fill_ratio": 0.4,
+    "ambient_type": "olive green overcast ambient",
+    "ambient_intensity": 0.5,
+    "ibl_intensity": 0.3
+  },
+  "shadows": {
+    "type": "soft diffuse shadow, warm-tinted",
+    "map_resolution": 1024,
+    "bias": 0.002,
+    "radius": 3.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "volumetric cloud mist around central tower",
+      "density": 0.1,
+      "near": 1.0,
+      "far": 25.0,
+      "color": "#B8C8E8",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": true,
+      "technique": "warm upward light through cloud",
+      "light_elevation_deg": -80,
+      "density": 0.06,
+      "weight": 0.5,
+      "decay": 0.9,
+      "exposure": 1.0,
+      "medium": "cloud scattering",
+      "phase_function": "henyey_greenstein",
+      "color": "#FF8C40"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.3,
+      "radius": 4.0,
+      "threshold": 0.6,
+      "smooth_width": 1.0,
+      "tint": "#FFD8A8"
+    },
+    "ao": {
+      "type": "soft",
+      "intensity": 0.4,
+      "radius": 1.0
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "red_pagoda_temple",
+      "brdf": "GGX",
+      "base_color": "#C8302A",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "blue_pink_cloud_mass",
+      "brdf": "GGX",
+      "base_color": "#B8C8E8",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.3,
+      "ior": 1.3
+    },
+    {
+      "name": "lotus_flowers",
+      "brdf": "GGX",
+      "base_color": "#F8C8D8",
+      "metallic": 0.0,
+      "roughness": 0.65,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.3,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "spirit_figure_robe",
+      "brdf": "GGX",
+      "base_color": "#E8E0D0",
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "clearcoat": 0.0,
+      "sheen": 0.4,
+      "sss": 0.1,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "black_smoke_column",
+      "brdf": "GGX",
+      "base_color": "#0A0A0A",
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.2,
+      "ior": 1.3
+    }
+  ],
+  "water": {
+    "type": "small reflecting pond at temple base",
+    "color": "#2A5A4A",
+    "roughness": 0.1,
+    "reflection": 0.6
+  },
+  "particles": [
+    {
+      "type": "floating_lotus_petals",
+      "density": 0.08,
+      "size": 0.015,
+      "color": "#F8C8D8",
+      "motion": "slow_drift"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "vertical tower, centered stack",
+      "horizon_position": 0.15,
+      "depth_layers": 5,
+      "symmetry_axis": "vertical",
+      "negative_space_ratio": 0.25
+    },
+    "projection": "perspective",
+    "fov_deg": 60,
+    "focal_length_mm": 35,
+    "aspect_ratio": "9:19",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 10,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 9,
+      "jingying": 8,
+      "chuanyi": 9
+    },
+    "void_ratio": 0.25,
+    "solid_void_ratio": 3.0,
+    "ink_levels": 6,
+    "ink_contrast": 0.7
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "GodRaysPass", "Reflector"], "notes": "Warm upward god rays; pond reflection at base; vertical cloud-pagoda tower"},
+    "webgl": {"shaders": ["warm_god_rays", "cloud_volume", "water_reflection"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.65,
+    "source": "frame-analyzed",
+    "analysis_type": "visual-frame-analysis",
+    "notes": "redundant: same artwork as image_009, mobile crop variant. Vertical cloud-pagoda spirit tower with warm underglow and lotus. No prompt text available."
+  }
+}

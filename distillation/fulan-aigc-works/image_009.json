@@ -1,0 +1,211 @@
+{
+  "video_id": "fulan_note009_p01",
+  "video_title": "幻见录 (Desktop) / Phantom Visions",
+  "duration_seconds": null,
+  "resolution": {"width": 1632, "height": 2901},
+  "fps": null,
+  "rendering": {
+    "render_path": "surreal dreamlike digital painting with floating Chinese architecture, inverted perspective, ethereal mist",
+    "antialiasing": "soft",
+    "tone_mapping": "soft filmic",
+    "exposure_ev": 0.0,
+    "color_grading": {
+      "lift": "#0A1A3A",
+      "gamma": "#8A9AC8",
+      "gain": "#F8E8F0",
+      "contrast": 1.1,
+      "saturation": 0.9,
+      "temperature_k": 6500
+    }
+  },
+  "lighting": {
+    "key_light": {
+      "type": "ethereal diffuse glow from within mist, dreamlike",
+      "elevation_deg": 45,
+      "azimuth_deg": 180,
+      "intensity": 1.5,
+      "color_temp_k": 6500,
+      "color": "#E8E8F8"
+    },
+    "fill_ratio": 0.8,
+    "ambient_type": "cool blue dream ambient",
+    "ambient_intensity": 0.6,
+    "ibl_intensity": 0.4
+  },
+  "shadows": {
+    "type": "soft diffuse shadow, mist-softened",
+    "map_resolution": 1024,
+    "bias": 0.002,
+    "radius": 4.0
+  },
+  "volumetric": {
+    "fog": {
+      "type": "ethereal dream mist, pale blue-pink",
+      "density": 0.08,
+      "near": 2.0,
+      "far": 30.0,
+      "color": "#C8D0E8",
+      "aerial_perspective": true
+    },
+    "god_rays": {
+      "enabled": false,
+      "technique": "none",
+      "light_elevation_deg": 0,
+      "density": 0.0,
+      "weight": 0.0,
+      "decay": 0.0,
+      "exposure": 0.0,
+      "medium": "none",
+      "phase_function": "none",
+      "color": "#000000"
+    }
+  },
+  "postprocessing": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.25,
+      "radius": 5.0,
+      "threshold": 0.6,
+      "smooth_width": 1.5,
+      "tint": "#F8D8E8"
+    },
+    "ao": {
+      "type": "soft",
+      "intensity": 0.3,
+      "radius": 1.0
+    },
+    "ssr": {
+      "enabled": false,
+      "quality": 0,
+      "max_roughness": 0.0
+    },
+    "motion_blur": {
+      "enabled": false,
+      "shutter_angle_deg": 0,
+      "intensity": 0.0
+    }
+  },
+  "materials": [
+    {
+      "name": "red_painted_wood_temples",
+      "brdf": "GGX",
+      "base_color": "#C8302A",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "green_tiled_roofs",
+      "brdf": "GGX",
+      "base_color": "#2A5A3A",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 0.2,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "pink_cherry_blossom",
+      "brdf": "GGX",
+      "base_color": "#F8C8D8",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "clearcoat": 0.0,
+      "sheen": 0.3,
+      "sss": 0.2,
+      "transmission": 0.0,
+      "ior": 1.45
+    },
+    {
+      "name": "ethereal_mist",
+      "brdf": "GGX",
+      "base_color": "#E8E8F0",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.3,
+      "ior": 1.3
+    },
+    {
+      "name": "starry_night_sky",
+      "brdf": "GGX",
+      "base_color": "#1A2A5C",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "clearcoat": 0.0,
+      "sheen": 0.0,
+      "sss": 0.0,
+      "transmission": 0.0,
+      "ior": 1.45
+    }
+  ],
+  "water": null,
+  "particles": [
+    {
+      "type": "floating_blossom_petals",
+      "density": 0.1,
+      "size": 0.02,
+      "color": "#F8C8D8",
+      "motion": "slow_drift"
+    },
+    {
+      "type": "star_sparkles",
+      "density": 0.05,
+      "size": 0.003,
+      "color": "#FFFFFF",
+      "motion": "twinkle"
+    }
+  ],
+  "camera": {
+    "composition": {
+      "type": "surreal inverted floating city, giant face profile",
+      "horizon_position": null,
+      "depth_layers": 5,
+      "symmetry_axis": null,
+      "negative_space_ratio": 0.3
+    },
+    "projection": "perspective",
+    "fov_deg": 80,
+    "focal_length_mm": 24,
+    "aspect_ratio": "9:16",
+    "motion": {
+      "type": "static",
+      "speed": 0.0,
+      "easing": "none",
+      "shake_amplitude": 0.0
+    }
+  },
+  "chinese_aesthetic": {
+    "six_laws": {
+      "qiyun": 10,
+      "gufa": 7,
+      "yingwu": 8,
+      "suilei": 9,
+      "jingying": 8,
+      "chuanyi": 9
+    },
+    "void_ratio": 0.3,
+    "solid_void_ratio": 2.33,
+    "ink_levels": 6,
+    "ink_contrast": 0.6
+  },
+  "library_mapping": {
+    "threejs": {"effects": ["BloomPass", "FogExp2"], "notes": "Ethereal bloom on mist and temples; floating city sprites; star particle field"},
+    "webgl": {"shaders": ["ethereal_bloom", "floating_particles", "dream_fog"]}
+  },
+  "keyframes_analyzed": 1,
+  "confidence": {
+    "overall": 0.72,
+    "source": "frame-analyzed",
+    "analysis_type": "visual-frame-analysis",
+    "notes": "Artwork visual analysis of slide_01. Surreal floating Chinese temple city forming a giant female face profile in starry mist. Dreamlike inverted perspective. No prompt text available."
+  }
+}
