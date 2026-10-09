@@ -121,7 +121,8 @@ function sceneRatio(ctx, t) {
 
 /* ── D · 7.5–13.5 s  six presets, two beats each ── */
 function scenePresets(ctx, t, presets) {
-  const starts = presets.map((_, i) => 7.5 + i * 1.0);
+  // one card holds longer (10.5 → 12.0): the film's single still breath
+  const starts = presets.map((_, i) => [7.5, 8.5, 9.5, 10.5, 12.0, 12.75][i]);
   const i = segment(t, starts);
   if (i < 0) return;
   const p = presets[i];
@@ -223,7 +224,8 @@ export default {
   render(ctx, t, env) {
     const { skill } = env.data;
     // a beat-locked camera punch keeps the flat graphics alive
-    const p = 1 + 0.012 * hit(t % G.beat, 0, 14);
+    // (the punch rests for a beat and a half mid-film — the one held breath)
+    const p = 1 + (t >= 10.0 && t < 12.0 ? 0 : 0.012 * hit(t % G.beat, 0, 14));
     ctx.save();
     ctx.translate(W / 2, H / 2);
     ctx.scale(p, p);

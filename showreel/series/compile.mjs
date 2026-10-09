@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Assemble 七则 · Seven Studies: title + 01–07 + slate → one reel.
-// Each part is loudness-normalised on its own (−16 LUFS, −1.5 dBTP) so a quiet study
+// Each part is loudness-normalised on its own (−16 LUFS, −3.5 dBTP) so a quiet study
 // doesn't sit under a loud one, then everything is joined with hard cuts on the frame.
 //
 //   node showreel/series/compile.mjs
@@ -40,7 +40,7 @@ for (const [id, file] of PARTS) {
   // the series films take their soundtrack from out/<film>.wav (the latest mix); 01 keeps its own
   const wav = { '02': 'f2', '03': 'f3', '04': 'f4', '05': 'f5', '06': 'f6', '07': 'f7', title: 'title', slate: 'slate' }[id];
   const audioIn = wav ? ['-i', path.join(OUT, `${wav}.wav`), '-map', '0:v:0', '-map', '1:a:0'] : [];
-  ff(['-i', file, ...audioIn, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000', '-ar', '48000', '-ac', '2',
+  ff(['-i', file, ...audioIn, '-af', 'loudnorm=I=-16:TP=-3.5:LRA=11,aresample=48000', '-ar', '48000', '-ac', '2',
     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', out]);
   normed.push(out);
 }

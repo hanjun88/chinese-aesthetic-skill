@@ -47,6 +47,11 @@ node showreel/series/compile.mjs                                     # 合成 �
 02–07 用 Canvas2D 逐帧绘制（无头 Chromium，约 0.25–0.45 s/帧），01 是 WebGL2 着色器管线。
 所有画面都是 `t → 画面` 的纯函数；声音同样全部程序合成（古筝 Karplus–Strong、太鼓、梆子、锣、电子鼓组），没有采样。
 
+## 校验
+
+[onetake](https://github.com/feitangyuan/onetake) 的 `verify_promo.py` 对成片逐段检查（节奏、静止、爆发、音频）：02–07 全部 PASS（音频峰值 ≤ −3 dBFS，静音占比 ≥ 15 %）。
+01《一气呵成》已定稿，不再改动，其 `rest` / `audio` 两项不达标（峰值 −2.0 dBFS，静音 2 %）；合成成片时每段统一过 loudnorm（−16 LUFS，−3.5 dBTP）。
+
 ## 字体
 
 Noto Sans SC、Noto Serif SC、Space Grotesk（fontsource 变体字体，按需切分子集）、Cormorant Garamond、JetBrains Mono —— 均为 SIL OFL 1.1，许可证见 `fonts/` 与 `../fonts/`。
