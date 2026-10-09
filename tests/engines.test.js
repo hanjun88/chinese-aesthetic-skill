@@ -299,6 +299,19 @@ test('9. fullAssessment — 一站式综合评估', () => {
   console.log(`  核心回答: ${result.coreAnswer.substring(0, 100)}...`);
 });
 
+test('9.1 fullAssessment — 子引擎失败时 overallPass 必须为 false', () => {
+  const bad = { ...act0Design, materials: [
+    { type: 'metal', variant: 'dull-gold', areaRatio: 0.5 },
+    { type: 'wood', variant: 'sandalwood', areaRatio: 0.5 },
+  ] };
+  const result = fullAssessment(bad);
+  assert(result.engines.chineseness.pass && result.engines.cliches.pass, '前提：中国性与俗套均通过');
+  assert(result.engines.material.pass === false, '前提：材质引擎 P0 失败');
+  assert(result.engines.material.p0Count === 1, '材质 P0 恰为 1 项');
+  assert(result.engines.color.pass && result.engines.proportion.pass, '前提：色彩与比例通过');
+  assert(result.overallPass === false, '材质 P0 失败时 overallPass=false');
+});
+
 // 10. antiAIArtifacts — AI生图伪影检测与消除引擎
 console.log('\n── 10. antiAIArtifacts 引擎测试 ──');
 
