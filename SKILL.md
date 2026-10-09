@@ -21,7 +21,7 @@ description: 东方空间美学决策引擎（10 个可执行引擎）。判定"
 import { fullAssessment, ENGINE_COUNT } from './lib/index.js';
 // ENGINE_COUNT === 10
 
-// 一站式：跑全部 10 个引擎
+// 一站式：跑校验类引擎（中国性/俗套/色彩/比例/材质，可选视频动势）；生成类引擎需单独调用
 const report = fullAssessment({
   colors: ['#E8E4D9', '#2C3E50', '#B8860B'],
   voidRatio: 0.65, brightnessRatio: 4, buildingToHumanRatio: 10,
