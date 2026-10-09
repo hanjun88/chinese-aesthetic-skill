@@ -307,6 +307,8 @@ test('9.1 fullAssessment — 子引擎失败时 overallPass 必须为 false', ()
   const result = fullAssessment(bad);
   assert(result.engines.chineseness.pass && result.engines.cliches.pass, '前提：中国性与俗套均通过');
   assert(result.engines.material.pass === false, '前提：材质引擎 P0 失败');
+  assert(result.engines.material.p0Count === 1, '材质 P0 恰为 1 项');
+  assert(result.engines.color.pass && result.engines.proportion.pass, '前提：色彩与比例通过');
   assert(result.overallPass === false, '材质 P0 失败时 overallPass=false');
 });
 
