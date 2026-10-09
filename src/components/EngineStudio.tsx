@@ -586,7 +586,7 @@ export const EngineStudio: React.FC = () => {
                     {assessment?.level === 'authentic' ? '正统东方 (Authentic)' : assessment?.level ?? '待评估'}
                   </span>
                   <span className="text-xs text-[#9CA3AF]">
-                    {assessment?.overallPass ? '✓ 全局综合通过' : '⚠ 触发俗套/结构警告'}
+                    {assessment?.overallPass ? '✓ 全局综合通过' : `⚠ 未通过：${Object.entries(assessment?.engines ?? {}).filter(([, r]: [string, any]) => r?.pass === false).map(([k]) => k).join('、')}`}
                   </span>
                 </div>
                 <h3 className="font-serif-sc text-xl font-bold text-[#F3E5AB] mt-2">
