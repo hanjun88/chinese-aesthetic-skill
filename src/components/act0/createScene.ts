@@ -40,7 +40,7 @@ export function createScene(canvas: HTMLCanvasElement, quality: Quality = pickQu
   Object.assign(sun.shadow.camera, { left: -36, right: 36, top: 26, bottom: -26, near: 5, far: 190 });
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05; sun.shadow.radius = 4;
   // 云海反照：左前方受光云岸的暖色漫反射，给立面一个由左向右的明暗梯度（不投影）
-  const bounce = new THREE.PointLight('#E8C9A0', 1600, 160, 1.6); bounce.position.set(-48, 9, 34); scene.add(bounce);
+  const bounce = new THREE.SpotLight('#E4D6C0', 10, 0, 0.5, 1, 0); bounce.position.set(-48, 9, 34); bounce.target.position.set(-22, 6, -4); scene.add(bounce, bounce.target);
   // 点击微光：预分配，避免着色器重编译
   const glint = new THREE.PointLight('#FFD9A0', 0, 7, 2); scene.add(glint);
 
@@ -254,8 +254,8 @@ export function createScene(canvas: HTMLCanvasElement, quality: Quality = pickQu
     const r = rectPx(), nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
     if (nx < 0.08 || nx > 0.92 || ny < 0.08 || ny > 0.92) return; // 落点离画面边缘 < 8% 不生长
     let pt = h.ground ?? null;
-    if (!pt && h.cloud) { const q = new THREE.Vector3(clamp(h.cloud.x, -20, 20), 0, clamp(h.cloud.z, 8.5, 21)); if (q.distanceTo(new THREE.Vector3(h.cloud.x, 0, h.cloud.z)) <= 12) pt = q; }
-    if (pt && pt.z > 8) startGrowth(pt); // z>8：只在踏跺前的石面，不长进台基/台阶里
+    if (!pt && h.cloud) { const q = new THREE.Vector3(clamp(h.cloud.x, -20, 20), 0, clamp(h.cloud.z, 3, 6.8)); if (q.distanceTo(new THREE.Vector3(h.cloud.x, 0, h.cloud.z)) <= 12) pt = q; }
+    if (pt && pt.z > 2.2 && (Math.abs(pt.x) > 5 || pt.z > 6.4)) startGrowth(pt); // 只在台基前的石面，避开踏跺，不长进台基/台阶里
   };
   const onLeave = () => { if (fsm.can('pointerLeave')) fsm.send('pointerLeave'); cur.lastMove = -9; };
   const onWheel = (e: WheelEvent) => {
@@ -302,6 +302,7 @@ export function createScene(canvas: HTMLCanvasElement, quality: Quality = pickQu
     doorLight = dolly >= 0 ? EASE_OUT(clamp(dolly / 1.2, 0, 1)) : 0;
     gate.mats.inner.color.set('#E8DDC8').multiplyScalar(doorLight * 1.3);
     atmos.uniforms.beam.value = Math.max(doorLight * 0.4, 0.22 * clamp((D.s / 100 - 0.8) / 0.2, 0, 1));
+    atmos.uniforms.clearK.value = clamp((D.s / 100 - 0.3) / 0.45, 0, 1);
     atmos.uniforms.swirl.value = (D.s / 100) * 1.4 + (D.s / 100) * S.t * 0.03;
     // 生长序列
     for (const c of [...clusters]) {

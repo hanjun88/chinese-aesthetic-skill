@@ -51,7 +51,7 @@ function eaveRibbon(outer: [number, number][], inner: [number, number][], yOuter
 
 /** 云台下的山体：倒锥形岩体，带噪声起伏；上缘贴着压沿石，下部没入云海。 */
 function rockPlinth(mat: THREE.Material) {
-  const H = 34, g = new THREE.BoxGeometry(44, H, 36, 22, 24, 18), p = g.attributes.position as THREE.BufferAttribute;
+  const H = 34, g = new THREE.BoxGeometry(44, H, 21, 22, 24, 11), p = g.attributes.position as THREE.BufferAttribute;
   const h = (x: number, y: number, z: number) => { const v = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453; return v - Math.floor(v); };
   const vn = (x: number, y: number, z: number) => { const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), fx = x - xi, fy = y - yi, fz = z - zi, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), w = fz * fz * (3 - 2 * fz), l = (a: number, b: number, t: number) => a + (b - a) * t;
     return l(l(l(h(xi, yi, zi), h(xi + 1, yi, zi), u), l(h(xi, yi + 1, zi), h(xi + 1, yi + 1, zi), u), v), l(l(h(xi, yi, zi + 1), h(xi + 1, yi, zi + 1), u), l(h(xi, yi + 1, zi + 1), h(xi + 1, yi + 1, zi + 1), u), v), w); };
@@ -61,7 +61,7 @@ function rockPlinth(mat: THREE.Material) {
     p.setXYZ(i, x * k + (Math.abs(x) > 0.1 ? Math.sign(x) * n : 0), y, z * k + (Math.abs(z) > 0.1 ? Math.sign(z) * n : 0));
   }
   g.computeVertexNormals();
-  const m = new THREE.Mesh(g, mat); m.position.set(0, -1.1 - H / 2, 4); m.castShadow = m.receiveShadow = true; return m;
+  const m = new THREE.Mesh(g, mat); m.position.set(0, -1.1 - H / 2, -3.5); m.castShadow = m.receiveShadow = true; return m;
 }
 
 export function buildGate() {
@@ -98,10 +98,11 @@ export function buildGate() {
   };
 
   // ── 云台：青石地面（顶面单独铺满石板）+ 悬崖式基座
-  const topMap = TX.stoneSlabs([10, 8]); // 每块石板约 1.1 m 见方
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(44, 36), Object.assign(mats.stone.clone(), { map: topMap.map, bumpMap: topMap.bump, roughnessMap: topMap.rough, bumpScale: 2.2 }));
-  ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, 4); ground.receiveShadow = true; root.add(ground); root.userData.ground = ground;
-  add(box(44.6, 1.1, 36.6), mats.stone, 0, -0.62, 4); // 压沿石
+  const topMap = TX.stoneSlabs([10, 6]); // 每块石板约 1.1 m 见方
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(44, 21), Object.assign(mats.stone.clone(), { map: topMap.map, bumpMap: topMap.bump, roughnessMap: topMap.rough, bumpScale: 2.2 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, -3.5); ground.receiveShadow = true; root.add(ground); root.userData.ground = ground;
+  const cm = TX.stoneSlabs([20, 1], 512, 1); // 压沿石：每块约 2.2×1.1 m
+  add(box(44.6, 1.1, 21.6), Object.assign(mats.stone.clone(), { map: cm.map, bumpMap: cm.bump, roughnessMap: cm.rough, bumpScale: 2.2, color: new THREE.Color(0xc4c4c4) }), 0, -0.62, -3.5);
   root.add(rockPlinth(mats.cliff));
 
   // ── 台基（须弥座式两层 + 白玉腰线）

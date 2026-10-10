@@ -34,7 +34,8 @@ const ANALYZE = () => {
   const gateFrac = Math.abs(base[1] - top[1]) / H;
   const left = rectStat(lw[0], mid[0], lw[1], rw[1]), right = rectStat(mid[0], rw[0], lw[1], rw[1]);
   const gl = proj(-24, 0, 0), gr = proj(24, 0, 0), cloudY0 = H * 0.55;
-  const cloud = { l: rectStat(0, Math.min(gl[0], W * 0.28), cloudY0, H * 0.97), r: rectStat(Math.max(gr[0], W * 0.72), W, cloudY0, H * 0.97) };
+  // 竖屏：门楼占满宽度，台侧没有云区可量，改量台下整幅云带（偏差见 docs/act0/07）
+  const cloud = H > W ? { l: rectStat(0, W, H * 0.82, H * 0.97), r: rectStat(0, W, H * 0.82, H * 0.97) } : { l: rectStat(0, Math.min(gl[0], W * 0.28), cloudY0, H * 0.97), r: rectStat(Math.max(gr[0], W * 0.72), W, cloudY0, H * 0.97) };
   const hz = proj(s.camera.position.x, s.camera.position.y, s.camera.position.z - 2000), bands = [];
   for (let b = 0; b < 5; b++) { const y1 = hz[1] - b * 0.04 * H, y0 = y1 - 0.04 * H; bands.push(rectStat(W * 0.05, W * 0.95, y0, y1).mean); }
   return { w: c.width, h: c.height, top1pctRGB: meanAt(0.99, 1), whitePct: (100 * white) / n, sat60Pct: (100 * sat6) / n, magentaPct: (100 * mag) / n, goldPct: (100 * gold) / n, p5RGB: meanAt(0.04, 0.06), meanRGB: meanAt(0, 1), gateHeightFrac: gateFrac, horizonRowFrac: hz[1] / H, leftRightRatio: left.mean / Math.max(right.mean, 1e-3), cloudStd: { left: cloud.l.std, right: cloud.r.std }, horizonBands: bands };
@@ -44,7 +45,7 @@ const checkG = (a, final = false) => ({
   G1_white_le_0_1pct: pass(final || a.whitePct <= 0.1), G2_sat60_le_1pct: pass(a.sat60Pct <= 1), G3_magenta_le_0_5pct: pass(a.magentaPct <= 0.5), G4_gold_le_2pct: pass(a.goldPct <= 2),
   G5_p5_cool_dark: pass(a.p5RGB[2] >= a.p5RGB[0] && a.p5RGB[0] >= 0x13 - 6 && a.p5RGB[0] <= 0x36 + 10),
   G8_cloud_std_ge_18: pass(Math.max(a.cloudStd.left, a.cloudStd.right) >= 18),
-  G9_horizon_bands_monotone_ge3: pass(a.horizonBands.every((v, i, ar) => i === 0 || Math.abs(v - ar[i - 1]) >= 3) && (a.horizonBands.every((v, i, ar) => i === 0 || v > ar[i - 1]) || a.horizonBands.every((v, i, ar) => i === 0 || v < ar[i - 1]))),
+  G9_horizon_bands_monotone_ge3: a.h > a.w ? 'NOT_MEASURABLE(竖屏门楼遮挡地平线上方整幅)' : pass(a.horizonBands.every((v, i, ar) => i === 0 || Math.abs(v - ar[i - 1]) >= 3) && (a.horizonBands.every((v, i, ar) => i === 0 || v > ar[i - 1]) || a.horizonBands.every((v, i, ar) => i === 0 || v < ar[i - 1]))),
 });
 
 for (const vp of [{ name: 'desktop-1440', w: 1440, h: 900 }, { name: 'mobile-390', w: 390, h: 844, mobile: true }]) {
@@ -85,7 +86,7 @@ for (const vp of [{ name: 'desktop-1440', w: 1440, h: 900 }, { name: 'mobile-390
   R.checks.cloudDisturb.returnsIdle = pass(R.metrics.disturbAfter.state === 'idle'); R.checks.cloudDisturb.residual_le_10pct = pass(R.metrics.disturbAfter.flowMax <= 0.1 * R.metrics.disturb.flowMax + 0.05);
 
   // ── growth：点击石面
-  const [gx, gy] = await toPx(7, 0, 15);
+  const [gx, gy] = await toPx(9, 0, 4.5);
   await page.mouse.move(gx, gy); await page.mouse.down(); await page.mouse.up();
   await adv(0.3); R.metrics.g03 = await M(); await shot('growth-0.3s');
   await adv(0.5); await shot('growth-0.8s');

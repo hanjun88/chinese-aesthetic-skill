@@ -52,11 +52,11 @@ vec3 skyColor(vec3 d){
   for (int i = 0; i < 3; i++) {
     float k = float(2 - i);
     float e = ridge(az, k);
-    float a = smoothstep(e + 0.0012, e - 0.0012, el) * (0.30 + 0.20*(1.0-k*0.5));
+    float a = smoothstep(e + 0.0012, e - 0.0012, el) * (0.17 + 0.11*(1.0-k*0.5));
     vec3 mc = mix(hor, uMtn, 0.25 + 0.28*(2.0 - k));
     c = mix(c, mc, a * step(-0.02, h));
   }
-  return c * (1.0 + 0.18*exp(-max(el, 0.)/0.02)); // 地平线辉光：空气透视越近地平越亮
+  return c * (1.0 + 0.45*exp(-max(el, 0.)/0.02)); // 地平线辉光：空气透视越近地平越亮
 }`;
 
 export function createSky(noise: THREE.Data3DTexture) {
@@ -80,7 +80,7 @@ precision highp float; precision highp sampler3D;
 ${common}
 uniform sampler2D tDepth; uniform sampler3D tNoise; uniform sampler2D tFlow;
 uniform vec3 uSunCol, uAmbTop, uAmbBot, uHorCool, uHorWarm;
-uniform float time, swirl, beam, sigma, hazeK, uScale;
+uniform float time, swirl, beam, clearK, sigma, hazeK, uScale;
 uniform vec2 wind, flowCenter; uniform float flowSize;
 uniform int steps;
 varying vec2 vUv;
@@ -93,7 +93,7 @@ float density(vec3 p, bool detail, float lod){
   float cover = texture(tNoise, vec3(c*0.0034, 0.1)).r, mid = texture(tNoise, vec3(c*0.012, 0.55)).a;
   float top = -6. + 28.*(cover - 0.42) + 10.*(mid - 0.5);
   top = min(top, mix(top, -2., smoothstep(28., 0., sdBox2(p.xz - vec2(0., 70.), vec2(40., 55.))))); // 机位上空留净
-  float sb = sdBox2(p.xz - vec2(0., 4.), vec2(23., 20.)); // 云台范围内云顶压低，露出石面
+  float sb = sdBox2(p.xz - vec2(0., -3.5), vec2(23., 12.)); // 云台范围内云顶压低，露出石面
   // 云台范围内不起云；台沿外一圈云顶抬到石面之上，云海「漫」到台边与台前（sb 为到云台矩形的有向距离）
   float bank = mix(top, 2.2 + 4.*(mid - 0.5), smoothstep(26., 6., sb));
   top = mix(-3.5, bank, smoothstep(-1., 4., sb));
@@ -101,9 +101,10 @@ float density(vec3 p, bool detail, float lod){
   float prof = smoothstep(0., 8., h) * smoothstep(-38., -16., p.y);
   if (prof <= 0.) return 0.;
   float bill = mix(texture(tNoise, vec3(c*0.028, p.y*0.028 + time*0.0021)).g, 0.5, lod);
-  float dd = prof*1.35 - (1. - bill)*0.85 + 0.08;
-  if (detail && lod < 0.5) dd -= (1. - texture(tNoise, vec3(c*0.1, p.y*0.1 + time*0.008)).b) * 0.3;
-  return smoothstep(0.08, 0.55, dd);
+  float dd = prof*1.35 - (1. - bill)*1.2 + 0.12;
+  if (detail && lod < 0.5) dd -= (1. - texture(tNoise, vec3(c*0.1, p.y*0.1 + time*0.008)).b) * 0.5;
+  // 下潜深处：机位走廊（门前中轴）的云退开，仰视时看得见门楼（03 §2.5「云退到画面边缘」）
+  return smoothstep(0.08, 0.55, dd) * mix(1., smoothstep(0., 16., sdBox2(p.xz - vec2(0., 58.), vec2(16., 44.))), clearK);
 }
 float hgN(float c, float g){ float g2 = g*g; return (1.-g2) / pow(1. + g2 - 2.*g*c, 1.5); }
 void main(){
@@ -118,8 +119,8 @@ void main(){
   t1 = min(t1, min(dist, 2600.));
   vec3 L = vec3(0.); float T = 1.;
   if (t1 > t0) {
-    float jit = fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
-    float t = t0 + 2.0*jit;
+    float jit = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233)))*43758.5453);
+    float t = t0 + max(2.0, t0*0.09)*jit;
     float cosS = dot(rd, uSun);
     float phase = 0.55*hgN(cosS, 0.62) + 0.35*hgN(cosS, -0.18) + 0.25;
     float prevD = 0.;
@@ -139,7 +140,7 @@ void main(){
         float od = 0.; vec3 q = p; float sl = 5.;
         for (int j = 0; j < 4; j++) { q += uSun*sl; od += density(q, false, lod)*sl; sl *= 1.9; }
         float odU = density(p + vec3(0.,5.,0.), false, lod)*5. + density(p + vec3(0.,14.,0.), false, lod)*9.;
-        float sunT = exp(-od*sigma*0.9) + 0.12*exp(-od*sigma*0.15);
+        float sunT = exp(-od*sigma*1.3) + 0.08*exp(-od*sigma*0.15);
         float aoU = exp(-odU*sigma*0.8);
         vec3 amb = mix(uAmbBot, uAmbTop, aoU) * (0.45 + 0.55*smoothstep(-30., 2., p.y));
         vec3 lit = uSunCol*sunT*phase*0.5 + amb;
@@ -152,7 +153,7 @@ void main(){
     }
   }
   // 远处云海：步进没走到的部分（天穹射线贴近地平线向下）按雾色补满，避免地平线下出现一条空带
-  if (depth >= 0.99999) { float w = smoothstep(0.014, -0.004, rd.y) * T; L += w * mix(uHorCool, uHorWarm, smoothstep(0.25, 0.92, dot(rd, uSun))) * 1.16; T *= 1. - w; }
+  if (depth >= 0.99999) { float w = smoothstep(0.014, -0.004, rd.y) * T; L += w * mix(uHorCool, uHorWarm, smoothstep(0.25, 0.92, dot(rd, uSun))) * 1.3; T *= 1. - w; }
   gl_FragColor = vec4(L, T);
 }`;
 
@@ -170,7 +171,7 @@ void main(){
     col = col*tf + fc*(1.-tf);
   }
   vec2 px = uTexel * 0.8; // 半分辨率云通道的 5 点平滑，去掉步进抖动留下的网点
-  vec4 at = 0.4*texture2D(tAtmos, vUv) + 0.15*(texture2D(tAtmos, vUv+vec2(px.x,px.y)) + texture2D(tAtmos, vUv+vec2(-px.x,px.y)) + texture2D(tAtmos, vUv+vec2(px.x,-px.y)) + texture2D(tAtmos, vUv+vec2(-px.x,-px.y)));
+  vec4 at = 0.25*texture2D(tAtmos, vUv); for (int i = 0; i < 8; i++) { float a = 0.7853982*float(i); at += 0.09375*texture2D(tAtmos, vUv + vec2(cos(a), sin(a))*px*(i % 2 == 0 ? 1.0 : 1.9)); }
   gl_FragColor = vec4(col*at.a + at.rgb, 1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -226,9 +227,9 @@ export function createAtmosphere(quality: 'high' | 'lite', renderer: THREE.WebGL
   const uniforms: Record<string, THREE.IUniform> = {
     tDepth: { value: null }, tNoise: { value: noise }, tFlow: { value: flow.tex },
     invViewProj: { value: new THREE.Matrix4() }, camPos: { value: new THREE.Vector3() }, uSun: { value: SUN_DIR },
-    uSunCol: { value: C('#FFE0B8').multiplyScalar(1.15) }, uAmbTop: { value: C('#8E9DA6') }, uAmbBot: { value: C('#3E5263') },
+    uSunCol: { value: C('#FFE6C8').multiplyScalar(1.15) }, uAmbTop: { value: C('#8E9DA6') }, uAmbBot: { value: C('#2C3F52') },
     uHorCool: { value: C('#9EA5A9') }, uHorWarm: { value: C('#D9C4A8') },
-    time: { value: 0 }, swirl: { value: 0 }, beam: { value: 0 }, sigma: { value: 0.11 }, hazeK: { value: 0.0009 }, uScale: { value: 1 },
+    time: { value: 0 }, swirl: { value: 0 }, beam: { value: 0 }, clearK: { value: 0 }, sigma: { value: 0.11 }, hazeK: { value: 0.0009 }, uScale: { value: 1 },
     wind: { value: new THREE.Vector2() }, flowCenter: { value: flow.center }, flowSize: { value: flow.size },
     steps: { value: quality === 'high' ? 90 : 44 },
   };
