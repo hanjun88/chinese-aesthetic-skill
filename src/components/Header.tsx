@@ -4,15 +4,15 @@ import { Compass, BookOpen, Layers, ShieldCheck, Sparkles, Terminal } from 'luci
 interface HeaderProps {
   activeTab: 'studio' | 'terms' | 'act0' | 'diagnostics';
   setActiveTab: (tab: 'studio' | 'terms' | 'act0' | 'diagnostics') => void;
-  overallScore?: number;
+  overallScore?: number | null;
   overallPass?: boolean;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   activeTab,
   setActiveTab,
-  overallScore = 91,
-  overallPass = true,
+  overallScore = null,
+  overallPass = false,
 }) => {
   return (
     <header className="border-b border-[#2A2E38] bg-[#14171D]/90 backdrop-blur-md sticky top-0 z-50">
@@ -98,9 +98,9 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="text-right">
               <div className="text-[10px] text-[#8E95A5] uppercase tracking-wider">综合东方性评分</div>
               <div className="flex items-center space-x-1.5 justify-end">
-                <span className="text-sm font-bold font-mono text-[#F3E5AB]">{overallScore}</span>
+                <span className="text-sm font-bold font-mono text-[#F3E5AB]">{overallScore ?? '—'}</span>
                 <span className="text-[10px] text-[#6B7280]">/100</span>
-                <span className={`inline-block w-2 h-2 rounded-full ${overallPass ? 'bg-emerald-400' : 'bg-amber-400'}`}></span>
+                <span className={`inline-block w-2 h-2 rounded-full ${overallScore == null ? 'bg-[#6B7280]' : overallPass ? 'bg-emerald-400' : 'bg-amber-400'}`}></span>
               </div>
             </div>
           </div>

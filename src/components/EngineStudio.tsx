@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   chineseness,
   clicheDetector,
@@ -178,7 +178,7 @@ const TRADITIONAL_COLORS = [
   { name: '亮金 [俗套]', hex: '#FFD700', role: '高危P0' },
 ];
 
-export const EngineStudio: React.FC = () => {
+export const EngineStudio: React.FC<{ onScoreChange?: (s: { value: number; pass: boolean }) => void }> = ({ onScoreChange }) => {
   const [currentPresetKey, setCurrentPresetKey] = useState<string>('act0');
   const [design, setDesign] = useState<DesignParams>(PRESETS.act0.data);
   const [copied, setCopied] = useState(false);
@@ -192,6 +192,11 @@ export const EngineStudio: React.FC = () => {
       return null;
     }
   }, [design]);
+
+  // 顶栏与主评分卡共用同一个综合分
+  useEffect(() => {
+    if (assessment) onScoreChange?.({ value: assessment.overallScore, pass: assessment.overallPass });
+  }, [assessment, onScoreChange]);
 
   // Spatial engine calculation
   const spatialInfo = useMemo(() => {
@@ -707,7 +712,7 @@ export const EngineStudio: React.FC = () => {
                   <span>10维东方性判定引擎分解报告</span>
                 </span>
                 <span className="text-xs text-[#D4AF37] font-mono">
-                  得分: {assessment.engines.chineseness.score}/100
+                  中国性得分(仅10维): {assessment.engines.chineseness.score}/100
                 </span>
               </h3>
 
