@@ -19,16 +19,16 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Brand & Identity */}
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-3 min-w-0">
             <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#B8860B] to-[#8B4513] flex items-center justify-center shadow-md shadow-[#B8860B]/10 border border-[#DAA520]/30">
               <span className="font-serif-sc text-lg font-bold text-[#FBF6E9] select-none">东</span>
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center space-x-2">
-                <h1 className="font-serif-sc text-lg font-semibold tracking-wide text-[#E8E6E3]">
+                <h1 className="font-serif-sc text-lg font-semibold tracking-wide text-[#E8E6E3] truncate">
                   东方空间美学决策引擎
                 </h1>
-                <span className="text-[11px] px-1.5 py-0.5 rounded border border-[#B8860B]/40 bg-[#B8860B]/10 text-[#D4AF37] font-mono">
+                <span className="hidden sm:inline-block text-[11px] px-1.5 py-0.5 rounded border border-[#B8860B]/40 bg-[#B8860B]/10 text-[#D4AF37] font-mono">
                   v1.0.0
                 </span>
               </div>
@@ -50,7 +50,7 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               <Compass className="w-4 h-4 text-[#D4AF37]" />
-              <span>决策工作台</span>
+              <span className="sr-only md:not-sr-only">决策工作台</span>
             </button>
 
             <button
@@ -63,7 +63,7 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               <BookOpen className="w-4 h-4 text-[#60A5FA]" />
-              <span>美学术语库</span>
+              <span className="sr-only md:not-sr-only">美学术语库</span>
             </button>
 
             <button
@@ -76,7 +76,7 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               <Layers className="w-4 h-4 text-[#34D399]" />
-              <span>ACT0 云海资产</span>
+              <span className="sr-only md:not-sr-only">ACT0 云海资产</span>
             </button>
 
             <button
@@ -89,7 +89,7 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               <Terminal className="w-4 h-4 text-[#F87171]" />
-              <span>Gate 检验基准</span>
+              <span className="sr-only md:not-sr-only">Gate 检验基准</span>
             </button>
           </nav>
 
