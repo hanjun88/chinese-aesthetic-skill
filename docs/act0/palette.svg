@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260"><rect width="720" height="260" fill="#F4F1EA"/>
+<rect x="20" y="20" width="100" height="70" fill="#758E9E"/><text x="20" y="108" font-size="13" fill="#222" font-family="sans-serif">天顶</text><text x="20" y="124" font-size="12" fill="#555" font-family="monospace">#758E9E</text>
+<rect x="135" y="20" width="100" height="70" fill="#9EA5A9"/><text x="135" y="108" font-size="13" fill="#222" font-family="sans-serif">地平雾</text><text x="135" y="124" font-size="12" fill="#555" font-family="monospace">#9EA5A9</text>
+<rect x="250" y="20" width="100" height="70" fill="#E8DDC8"/><text x="250" y="108" font-size="13" fill="#222" font-family="sans-serif">高光云</text><text x="250" y="124" font-size="12" fill="#555" font-family="monospace">#E8DDC8</text>
+<rect x="365" y="20" width="100" height="70" fill="#7C7F86"/><text x="365" y="108" font-size="13" fill="#222" font-family="sans-serif">云中调</text><text x="365" y="124" font-size="12" fill="#555" font-family="monospace">#7C7F86</text>
+<rect x="480" y="20" width="100" height="70" fill="#55697B"/><text x="480" y="108" font-size="13" fill="#222" font-family="sans-serif">云谷</text><text x="480" y="124" font-size="12" fill="#555" font-family="monospace">#55697B</text>
+<rect x="595" y="20" width="100" height="70" fill="#1F3037"/><text x="595" y="108" font-size="13" fill="#222" font-family="sans-serif">深影冷</text><text x="595" y="124" font-size="12" fill="#555" font-family="monospace">#1F3037</text>
+<rect x="20" y="140" width="100" height="70" fill="#2A2622"/><text x="20" y="228" font-size="13" fill="#222" font-family="sans-serif">深影暖</text><text x="20" y="244" font-size="12" fill="#555" font-family="monospace">#2A2622</text>
+<rect x="135" y="140" width="100" height="70" fill="#C2A275"/><text x="135" y="228" font-size="13" fill="#222" font-family="sans-serif">哑金</text><text x="135" y="244" font-size="12" fill="#555" font-family="monospace">#C2A275</text>
+<rect x="250" y="140" width="100" height="70" fill="#4A3A30"/><text x="250" y="228" font-size="13" fill="#222" font-family="sans-serif">乌木</text><text x="250" y="244" font-size="12" fill="#555" font-family="monospace">#4A3A30</text>
+<rect x="365" y="140" width="100" height="70" fill="#5F6668"/><text x="365" y="228" font-size="13" fill="#222" font-family="sans-serif">青石板</text><text x="365" y="244" font-size="12" fill="#555" font-family="monospace">#5F6668</text>
+<rect x="480" y="140" width="100" height="70" fill="#D8D0C2"/><text x="480" y="228" font-size="13" fill="#222" font-family="sans-serif">白玉</text><text x="480" y="244" font-size="12" fill="#555" font-family="monospace">#D8D0C2</text>
+<rect x="595" y="140" width="100" height="70" fill="#4F5B3A"/><text x="595" y="228" font-size="13" fill="#222" font-family="sans-serif">苔藓</text><text x="595" y="244" font-size="12" fill="#555" font-family="monospace">#4F5B3A</text>
+</svg>
