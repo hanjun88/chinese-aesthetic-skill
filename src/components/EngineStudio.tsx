@@ -28,6 +28,8 @@ import {
   Zap,
 } from 'lucide-react';
 
+import { ACT0_DESIGN_FLAGS } from './act0/interactions.js';
+
 const PRESETS: Record<string, { label: string; desc: string; data: DesignParams }> = {
   act0: {
     label: 'ACT0 云海单门',
@@ -48,15 +50,8 @@ const PRESETS: Record<string, { label: string; desc: string; data: DesignParams 
       hasSoftShadow: true,
       darkPartHasColor: true,
       hasPatina: true,
-      // 交互语义：与 assets/ACT0/interaction-timeline.md 的五项交互一致（触发→意象）
-      interactions: [
-        { trigger: 'mousemove', effect: 'cloud-disturb' },
-        { trigger: 'click', effect: 'moss-grow' },
-        { trigger: 'drag', effect: 'door-rotate' },
-        { trigger: 'scroll', effect: 'dive-swirl' },
-      ],
-      hasProgressiveReveal: true,
-      sceneElementInteraction: true,
+      // 交互语义：来自 ACT0 场景的真实交互注册表（src/components/act0/interactions.js），tests/act0 核对其与 createScene.ts 的监听/处理函数一致
+      ...ACT0_DESIGN_FLAGS,
       spatialLayers: 2,
       axisOffsetPercent: 5,
       materials: [

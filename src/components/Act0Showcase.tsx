@@ -21,7 +21,7 @@ const MATERIAL_PRESETS = [
 
 export const Act0Showcase: React.FC = () => {
   const [activeFsm, setActiveFsm] = useState<string>('idle');
-  const [activeTab, setActiveTab] = useState<'master' | 'fsm' | 'materials' | 'distillation' | 'spike'>('master');
+  const [activeTab, setActiveTab] = useState<'scene' | 'master' | 'fsm' | 'materials' | 'distillation'>('scene');
 
   const currentState = FSM_STATES.find((s) => s.id === activeFsm) || FSM_STATES[0];
 
@@ -46,6 +46,14 @@ export const Act0Showcase: React.FC = () => {
 
           {/* Sub Navigation */}
           <div className="flex items-center space-x-1.5 bg-[#1F242E] p-1 rounded-lg border border-[#2A2E38]">
+            <button
+              onClick={() => setActiveTab('scene')}
+              className={`px-3 py-1.5 rounded text-xs font-medium transition-all ${
+                activeTab === 'scene' ? 'bg-[#2D3342] text-[#F3E5AB] shadow-sm' : 'text-[#9CA3AF] hover:text-[#E5E7EB]'
+              }`}
+            >
+              场景
+            </button>
             <button
               onClick={() => setActiveTab('master')}
               className={`px-3 py-1.5 rounded text-xs font-medium transition-all ${
@@ -78,20 +86,12 @@ export const Act0Showcase: React.FC = () => {
             >
               美学蒸馏报告
             </button>
-            <button
-              onClick={() => setActiveTab('spike')}
-              className={`px-3 py-1.5 rounded text-xs font-medium transition-all ${
-                activeTab === 'spike' ? 'bg-[#2D3342] text-[#F3E5AB] shadow-sm' : 'text-[#9CA3AF] hover:text-[#E5E7EB]'
-              }`}
-            >
-              3D 样机 (spike)
-            </button>
           </div>
         </div>
       </div>
 
-      {activeTab === 'spike' && (
-        <Suspense fallback={<div className="text-xs text-[#9CA3AF]">加载 3D 样机…</div>}>
+      {activeTab === 'scene' && (
+        <Suspense fallback={<div className="text-xs text-[#9CA3AF]">加载 3D 场景…</div>}>
           <Act0Scene />
         </Suspense>
       )}
