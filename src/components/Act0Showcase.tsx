@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { Layers, Activity, Sparkles, Box, Wind, Compass, ChevronRight, Info } from 'lucide-react';
+
+const Act0Scene = lazy(() => import('./Act0Scene'));
 
 const FSM_STATES = [
   { id: 'idle', name: '静止 (Idle)', desc: '云海基础慢速对流，门体悬浮，空灵留白', trigger: '初始/空闲状态' },
@@ -19,7 +21,7 @@ const MATERIAL_PRESETS = [
 
 export const Act0Showcase: React.FC = () => {
   const [activeFsm, setActiveFsm] = useState<string>('idle');
-  const [activeTab, setActiveTab] = useState<'master' | 'fsm' | 'materials' | 'distillation'>('master');
+  const [activeTab, setActiveTab] = useState<'master' | 'fsm' | 'materials' | 'distillation' | 'spike'>('master');
 
   const currentState = FSM_STATES.find((s) => s.id === activeFsm) || FSM_STATES[0];
 
@@ -76,9 +78,23 @@ export const Act0Showcase: React.FC = () => {
             >
               美学蒸馏报告
             </button>
+            <button
+              onClick={() => setActiveTab('spike')}
+              className={`px-3 py-1.5 rounded text-xs font-medium transition-all ${
+                activeTab === 'spike' ? 'bg-[#2D3342] text-[#F3E5AB] shadow-sm' : 'text-[#9CA3AF] hover:text-[#E5E7EB]'
+              }`}
+            >
+              3D 样机 (spike)
+            </button>
           </div>
         </div>
       </div>
+
+      {activeTab === 'spike' && (
+        <Suspense fallback={<div className="text-xs text-[#9CA3AF]">加载 3D 样机…</div>}>
+          <Act0Scene />
+        </Suspense>
+      )}
 
       {/* Tab: Master Plate */}
       {activeTab === 'master' && (
