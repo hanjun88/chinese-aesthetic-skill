@@ -7,6 +7,7 @@ import { GateDiagnostics } from './components/GateDiagnostics';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<'studio' | 'terms' | 'act0' | 'diagnostics'>('studio');
+  const [studioScore, setStudioScore] = useState<{ value: number; pass: boolean } | null>(null);
 
   return (
     <div className="min-h-screen bg-[#0F1115] text-[#E5E3DF] flex flex-col selection:bg-[#B8860B]/30 selection:text-[#F3E5AB]">
@@ -14,13 +15,13 @@ export function App() {
       <Header
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-        overallScore={91}
-        overallPass={true}
+        overallScore={studioScore?.value ?? null}
+        overallPass={studioScore?.pass ?? false}
       />
 
       {/* Main Content Area */}
       <main className="flex-1 pb-12">
-        {activeTab === 'studio' && <EngineStudio />}
+        {activeTab === 'studio' && <EngineStudio onScoreChange={setStudioScore} />}
         {activeTab === 'terms' && <TermsExplorer />}
         {activeTab === 'act0' && <Act0Showcase />}
         {activeTab === 'diagnostics' && <GateDiagnostics />}
