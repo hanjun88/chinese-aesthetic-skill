@@ -19,6 +19,10 @@ export interface DesignParams {
   hasSoftShadow: boolean;
   darkPartHasColor: boolean;
   hasPatina: boolean;
+  // 交互语义（依据 assets/ACT0/interaction-timeline.md）
+  interactions?: Array<{ trigger: string; effect: string }>;
+  hasProgressiveReveal?: boolean;
+  sceneElementInteraction?: boolean;
   spatialLayers: number;
   axisOffsetPercent: number; // e.g. 5
   materials: Array<{
