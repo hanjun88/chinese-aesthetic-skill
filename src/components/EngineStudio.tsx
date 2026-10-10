@@ -48,6 +48,15 @@ const PRESETS: Record<string, { label: string; desc: string; data: DesignParams 
       hasSoftShadow: true,
       darkPartHasColor: true,
       hasPatina: true,
+      // 交互语义：与 assets/ACT0/interaction-timeline.md 的五项交互一致（触发→意象）
+      interactions: [
+        { trigger: 'mousemove', effect: 'cloud-disturb' },
+        { trigger: 'click', effect: 'moss-grow' },
+        { trigger: 'drag', effect: 'door-rotate' },
+        { trigger: 'scroll', effect: 'dive-swirl' },
+      ],
+      hasProgressiveReveal: true,
+      sceneElementInteraction: true,
       spatialLayers: 2,
       axisOffsetPercent: 5,
       materials: [
