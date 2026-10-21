@@ -3,7 +3,16 @@ import * as TX from './textures';
 
 // 歇山顶门楼 + 台基 + 青石云台（docs/act0/02 §4–5、03 §0 坐标：+x 右、+y 上、+z 朝镜头，原点在台基前沿地面中心）。
 // 总高 16 m = 台基 4 + 屋身 8 + 屋顶 4；宽 32 m；门扇一对 6 m × 6.5 m。
-const box = (w: number, h: number, d: number) => new THREE.BoxGeometry(w, h, d);
+// 世界米制贴图尺度（一张贴图覆盖的真实边长，米）：石板 4×4 块 × 1.2 m；岩体 6 m；柱身圆周 3 m × 高 3.5 m。
+const SLAB_TILE = 4.8, ROCK_TILE = 6;
+/** BoxGeometry 面序 +x -x +y -y +z -z，每面 4 顶点；UV 改为「该面真实米数 / tile」，贴图尺度不随盒子大小变化。 */
+const metricUV = (g: THREE.BoxGeometry, w: number, h: number, d: number, tile: number) => {
+  const uv = g.attributes.uv as THREE.BufferAttribute, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+  dims.forEach(([a, b], f) => { for (let i = 0; i < 4; i++) uv.setXY(f * 4 + i, uv.getX(f * 4 + i) * a / tile, uv.getY(f * 4 + i) * b / tile); });
+  return g;
+};
+const box = (w: number, h: number, d: number, tile = 0) => { const g = new THREE.BoxGeometry(w, h, d); return tile ? metricUV(g, w, h, d, tile) : g; };
+const sbox = (w: number, h: number, d: number) => box(w, h, d, SLAB_TILE);
 
 /** 屋面一侧：外轮廓（含飞檐翘角）到内轮廓的曲面网格，沿坡向做「举折」（上陡下缓）。 */
 function roofSkirt(outer: [number, number][], inner: [number, number][], yOuter: number, yInner: number, lift: number) {
@@ -51,7 +60,7 @@ function eaveRibbon(outer: [number, number][], inner: [number, number][], yOuter
 
 /** 云台下的山体：倒锥形岩体，带噪声起伏；上缘贴着压沿石，下部没入云海。 */
 function rockPlinth(mat: THREE.Material) {
-  const H = 34, g = new THREE.BoxGeometry(44, H, 21, 22, 24, 11), p = g.attributes.position as THREE.BufferAttribute;
+  const H = 34, g = metricUV(new THREE.BoxGeometry(44, H, 21, 22, 24, 11), 44, H, 21, ROCK_TILE), p = g.attributes.position as THREE.BufferAttribute;
   const h = (x: number, y: number, z: number) => { const v = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453; return v - Math.floor(v); };
   const vn = (x: number, y: number, z: number) => { const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), fx = x - xi, fy = y - yi, fz = z - zi, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), w = fz * fz * (3 - 2 * fz), l = (a: number, b: number, t: number) => a + (b - a) * t;
     return l(l(l(h(xi, yi, zi), h(xi + 1, yi, zi), u), l(h(xi, yi + 1, zi), h(xi + 1, yi + 1, zi), u), v), l(l(h(xi, yi, zi + 1), h(xi + 1, yi, zi + 1), u), l(h(xi, yi + 1, zi + 1), h(xi + 1, yi + 1, zi + 1), u), v), w); };
@@ -69,6 +78,7 @@ export function buildGate() {
   root.name = 'gate';
   const mats = {
     ebony: new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 1, metalness: 0, clearcoat: 0.15, clearcoatRoughness: 0.5, bumpScale: 1.2 }),
+    pillar: new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 1, metalness: 0, clearcoat: 0.1, clearcoatRoughness: 0.6, bumpScale: 1.2 }),
     wood: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0, bumpScale: 1.0 }),
     stone: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0, bumpScale: 2.2 }),
     cliff: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0, bumpScale: 4 }),
@@ -86,7 +96,8 @@ export function buildGate() {
   apply(mats.ebony, TX.woodDoor());
   apply(mats.wood, TX.woodOld('#6B5A48', [1, 3]));
   apply(mats.stone, TX.stoneSlabs([1, 1]));
-  apply(mats.cliff, TX.rock([3, 2]));
+  apply(mats.cliff, TX.rock([1, 1]));
+  apply(mats.pillar, TX.woodColumn('#52402F', [1, 2]));
   apply(mats.stone2, TX.stoneSlabs([14, 1]));
   apply(mats.tile, TX.roofTiles([1, 1]));
   apply(mats.tileUp, TX.roofTiles([9, 2]));
@@ -98,19 +109,19 @@ export function buildGate() {
   };
 
   // ── 云台：青石地面（顶面单独铺满石板）+ 悬崖式基座
-  const topMap = TX.stoneSlabs([10, 6]); // 每块石板约 1.1 m 见方
+  const topMap = TX.stoneSlabs([44 / SLAB_TILE, 21 / SLAB_TILE]); // 每块石板 1.2 m 见方，台面 44×21 m
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(44, 21), Object.assign(mats.stone.clone(), { map: topMap.map, bumpMap: topMap.bump, roughnessMap: topMap.rough, bumpScale: 2.2 }));
   ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, -3.5); ground.receiveShadow = true; root.add(ground); root.userData.ground = ground;
-  const cm = TX.stoneSlabs([20, 1], 512, 1); // 压沿石：每块约 2.2×1.1 m
-  add(box(44.6, 1.1, 21.6), Object.assign(mats.stone.clone(), { map: cm.map, bumpMap: cm.bump, roughnessMap: cm.rough, bumpScale: 2.2, color: new THREE.Color(0xc4c4c4) }), 0, -0.62, -3.5);
+  const cm = TX.stoneSlabs([1, 1], 512, 1); // 压沿石：一张 = 4.8 m 长整石，经 UV 按米铺
+  add(sbox(44.6, 1.1, 21.6), Object.assign(mats.stone.clone(), { map: cm.map, bumpMap: cm.bump, roughnessMap: cm.rough, bumpScale: 2.2, color: new THREE.Color(0xc4c4c4) }), 0, -0.62, -3.5);
   root.add(rockPlinth(mats.cliff));
 
   // ── 台基（须弥座式两层 + 白玉腰线）
-  add(box(34, 1.3, 16.2), mats.stone, 0, 0.65, -6.9);
-  add(box(32, 2.1, 14.4), mats.stone, 0, 2.35, -7.2);
+  add(sbox(34, 1.3, 16.2), mats.stone, 0, 0.65, -6.9);
+  add(sbox(32, 2.1, 14.4), mats.stone, 0, 2.35, -7.2);
   add(box(32.6, 0.6, 15), mats.jade, 0, 3.7, -7.2);
   // 踏跺 8 级
-  for (let i = 0; i < 8; i++) add(box(7.8, 0.5 * (i + 1), 0.7 * (8 - i)), mats.stone, 0, 0.25 * (i + 1), 0.7 * (8 - i) / 2 + 0.5);
+  for (let i = 0; i < 8; i++) add(sbox(7.8, 0.5 * (i + 1), 0.7 * (8 - i)), mats.stone, 0, 0.25 * (i + 1), 0.7 * (8 - i) / 2 + 0.5);
 
   // ── 栏杆（白玉，实例化）：沿台基前沿（避开踏跺）与两侧
   const posts: THREE.Vector3[] = [];
@@ -125,11 +136,11 @@ export function buildGate() {
 
   // ── 屋身：柱、墙、额枋
   const zc = -2.3, colX = [-14, -9, -3.6, 3.6, 9, 14];
-  for (const x of colX) add(new THREE.CylinderGeometry(0.46, 0.5, 7, 20), mats.ebony, x, 7.5, zc);
+  for (const x of colX) add(new THREE.CylinderGeometry(0.46, 0.5, 7, 20), mats.pillar, x, 7.5, zc);
   for (const x of colX) add(new THREE.CylinderGeometry(0.62, 0.62, 0.35, 20), mats.stone, x, 4.18, zc); // 柱础
   for (const [x0, x1] of [[-14, -3.6], [3.6, 14]]) {
     add(box(x1 - x0, 5.9, 0.5), mats.plaster, (x0 + x1) / 2, 7.55, zc - 0.05);
-    add(box(x1 - x0, 0.7, 0.62), mats.stone, (x0 + x1) / 2, 4.35, zc - 0.02);
+    add(sbox(x1 - x0, 0.7, 0.62), mats.stone, (x0 + x1) / 2, 4.35, zc - 0.02);
   }
   add(box(31.6, 0.7, 0.6), mats.wood, 0, 10.95, -1.9); // 额枋
   add(box(31.6, 0.3, 0.72), mats.ebony, 0, 10.5, -1.85); // 门楣
@@ -191,7 +202,7 @@ export function buildGate() {
   hall.position.set(0, 7.3, zc - 4.2); root.add(hall);
   const inner2 = new THREE.Group(); inner2.position.set(0, 0, zc - 6.4); root.add(inner2);
   for (const sx of [-1, 1]) add(box(0.3, 3.8, 0.4), mats.ebony, sx * 1.35, 6.1, 0, inner2);
-  add(box(3.0, 0.3, 0.4), mats.ebony, 0, 8.1, 0, inner2); add(box(3.0, 0.2, 0.4), mats.stone, 0, 4.25, 0, inner2);
+  add(box(3.0, 0.3, 0.4), mats.ebony, 0, 8.1, 0, inner2); add(sbox(3.0, 0.2, 0.4), mats.stone, 0, 4.25, 0, inner2);
   add(box(2.4, 3.7, 0.05), mats.inner, 0, 6.1, -0.45, inner2);
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 6.4), mats.inner); glow.position.set(0, 7.3, zc - 8.1); root.add(glow);
   mats.inner.color.set('#E8DDC8').multiplyScalar(0.0); // 初始关闭：门缝黑；heartOpen 时升到 1
