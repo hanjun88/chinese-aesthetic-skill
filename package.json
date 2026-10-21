@@ -9,8 +9,9 @@
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0 --port 3000",
     "lint": "tsc --noEmit",
-    "test": "node tests/engines.test.js && npm run test:rules && npm run test:docs && npm run lint:rules && npm run lint:docs && npm run lint:conflicts",
+    "test": "node tests/engines.test.js && npm run test:act0 && npm run test:rules && npm run test:docs && npm run lint:rules && npm run lint:docs && npm run lint:conflicts",
     "test:engines": "node tests/engines.test.js",
+    "test:act0": "node --test tests/act0/*.test.js",
     "test:rules": "node --test tests/rules/*.test.js",
     "test:docs": "node --test tests/docs/*.test.js",
     "lint:rules": "node scripts/lint-rules.mjs",
@@ -46,8 +47,10 @@
     "@tailwindcss/vite": "^4.3.3",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.186.0",
     "@vitejs/plugin-react": "^6.1.1",
     "tailwindcss": "^4.3.3",
+    "three": "^0.186.1",
     "typescript": "^5.9.3",
     "vite": "^8.3.0"
   }
