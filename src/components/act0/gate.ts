@@ -92,6 +92,13 @@ export function buildGate() {
   apply(mats.tileUp, TX.roofTiles([9, 2]));
   apply(mats.plaster, TX.plaster([6, 3]));
   apply(mats.jade, TX.jade([2, 1]));
+  // 摄影 PBR 覆盖（门板、玉栏杆无合格真实素材，保持程序化）
+  TX.photo(mats.stone, 'medieval_blocks_03', [6, 2]);
+  TX.photo(mats.stone2, 'medieval_blocks_03', [14, 1]);
+  TX.photo(mats.cliff, 'rock_face_03', [12, 4], 0x9aa2ae);
+  TX.photo(mats.tile, 'grey_roof_tiles', [4, 4]);
+  TX.photo(mats.tileUp, 'grey_roof_tiles', [6, 2]);
+  TX.photo(mats.wood, 'rough_wood', [1, 3]);
 
   const add = (g: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, parent: THREE.Object3D = root) => {
     const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
@@ -100,9 +107,12 @@ export function buildGate() {
   // ── 云台：青石地面（顶面单独铺满石板）+ 悬崖式基座
   const topMap = TX.stoneSlabs([10, 6]); // 每块石板约 1.1 m 见方
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(44, 21), Object.assign(mats.stone.clone(), { map: topMap.map, bumpMap: topMap.bump, roughnessMap: topMap.rough, bumpScale: 2.2 }));
+  TX.photo(ground.material as THREE.MeshStandardMaterial, 'large_grey_tiles', [15, 7]);
   ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, -3.5); ground.receiveShadow = true; root.add(ground); root.userData.ground = ground;
   const cm = TX.stoneSlabs([20, 1], 512, 1); // 压沿石：每块约 2.2×1.1 m
-  add(box(44.6, 1.1, 21.6), Object.assign(mats.stone.clone(), { map: cm.map, bumpMap: cm.bump, roughnessMap: cm.rough, bumpScale: 2.2, color: new THREE.Color(0xc4c4c4) }), 0, -0.62, -3.5);
+  const cmMat = Object.assign(mats.stone.clone(), { map: cm.map, bumpMap: cm.bump, roughnessMap: cm.rough, bumpScale: 2.2, color: new THREE.Color(0xc4c4c4) });
+  TX.photo(cmMat, 'medieval_blocks_03', [20, 1], 0xc4c4c4);
+  add(box(44.6, 1.1, 21.6), cmMat, 0, -0.62, -3.5);
   root.add(rockPlinth(mats.cliff));
 
   // ── 台基（须弥座式两层 + 白玉腰线）

@@ -120,3 +120,16 @@ export function rock(repeat: [number, number]) {
     return { c: [0, 1, 2].map((i) => (a[i] * (1 - t) + b[i] * t) * k), h: 0.4 + 0.5 * n + 0.2 * strata, r: 0.9 + 0.08 * noise(x / 7, y / 7) };
   }, repeat);
 }
+
+/** CC0 摄影 PBR（public/act0/tex，来源见 LICENSE-textures.md）：加载成功后覆盖程序化贴图，失败则保留替身。 */
+export function photo(m: THREE.MeshStandardMaterial, name: string, repeat: [number, number], tint?: number) {
+  const base = `${import.meta.env.BASE_URL}act0/tex/${name}`, L = new THREE.TextureLoader();
+  const load = (suffix: string, srgb: boolean) => new Promise<THREE.Texture>((ok, no) => L.load(`${base}_${suffix}.jpg`, (t) => {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); t.anisotropy = 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace; ok(t);
+  }, undefined, no));
+  Promise.all([load('diff', true), load('nor_gl', false), load('rough', false)]).then(([map, normalMap, roughnessMap]) => {
+    m.map = map; m.normalMap = normalMap; m.roughnessMap = roughnessMap; m.bumpMap = null;
+    if (tint !== undefined) m.color.setHex(tint);
+    m.needsUpdate = true;
+  }).catch(() => { /* 保留程序化替身 */ });
+}
