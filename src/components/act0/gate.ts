@@ -5,6 +5,8 @@ import * as TX from './textures';
 // 总高 16 m = 台基 4 + 屋身 8 + 屋顶 4；宽 32 m；门扇一对 6 m × 6.5 m。
 // 世界米制贴图尺度（一张贴图覆盖的真实边长，米）：石板 4×4 块 × 1.2 m；岩体 6 m；柱身圆周 3 m × 高 3.5 m。
 const SLAB_TILE = 4.8, ROCK_TILE = 6;
+// 摄影贴图一张覆盖的真实边长（米，估计值）：台面石板约 1.2 m/块，岩体约 3 m，旧木柱 3 m 周长。
+const PHOTO_DECK = 4, PHOTO_BLOCKS = 3, PHOTO_ROCK = 4;
 /** BoxGeometry 面序 +x -x +y -y +z -z，每面 4 顶点；UV 改为「该面真实米数 / tile」，贴图尺度不随盒子大小变化。 */
 const metricUV = (g: THREE.BoxGeometry, w: number, h: number, d: number, tile: number) => {
   const uv = g.attributes.uv as THREE.BufferAttribute, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
@@ -108,12 +110,21 @@ export function buildGate() {
     const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
   };
 
+  // 摄影 PBR 覆盖（门板/玉栏杆无合格素材，保持程序化）：台基踏跺、悬崖、屋面、柱枋
+  TX.photo(mats.stone, 'stn_blocks', [SLAB_TILE / PHOTO_BLOCKS, SLAB_TILE / PHOTO_BLOCKS]);
+  TX.photo(mats.cliff, 'rok_a', [ROCK_TILE / PHOTO_ROCK, ROCK_TILE / PHOTO_ROCK], 0x93a3ba, 1.4);
+  TX.photo(mats.tile, 'til_roof', [1, 1], 0x8a9aa6); TX.photo(mats.tileUp, 'til_roof', [9, 2], 0x8a9aa6);
+  TX.photo(mats.pillar, 'wod_column', [1, 2], 0xcfc8c0); TX.photo(mats.wood, 'wod_beam', [1, 3], 0xcfc8c0);
+
   // ── 云台：青石地面（顶面单独铺满石板）+ 悬崖式基座
   const topMap = TX.stoneSlabs([44 / SLAB_TILE, 21 / SLAB_TILE]); // 每块石板 1.2 m 见方，台面 44×21 m
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(44, 21), Object.assign(mats.stone.clone(), { map: topMap.map, bumpMap: topMap.bump, roughnessMap: topMap.rough, bumpScale: 2.2 }));
+  TX.photo(ground.material as THREE.MeshStandardMaterial, 'stn_deck', [44 / PHOTO_DECK, 21 / PHOTO_DECK], 0xd8dce0);
   ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, -3.5); ground.receiveShadow = true; root.add(ground); root.userData.ground = ground;
   const cm = TX.stoneSlabs([1, 1], 512, 1); // 压沿石：一张 = 4.8 m 长整石，经 UV 按米铺
-  add(sbox(44.6, 1.1, 21.6), Object.assign(mats.stone.clone(), { map: cm.map, bumpMap: cm.bump, roughnessMap: cm.rough, bumpScale: 2.2, color: new THREE.Color(0xc4c4c4) }), 0, -0.62, -3.5);
+  const cmMat = Object.assign(mats.stone.clone(), { map: cm.map, bumpMap: cm.bump, roughnessMap: cm.rough, bumpScale: 2.2, color: new THREE.Color(0xc4c4c4) });
+  TX.photo(cmMat, 'stn_blocks', [SLAB_TILE / PHOTO_BLOCKS, SLAB_TILE / PHOTO_BLOCKS], 0xc4c4c4);
+  add(sbox(44.6, 1.1, 21.6), cmMat, 0, -0.62, -3.5);
   root.add(rockPlinth(mats.cliff));
 
   // ── 台基（须弥座式两层 + 白玉腰线）

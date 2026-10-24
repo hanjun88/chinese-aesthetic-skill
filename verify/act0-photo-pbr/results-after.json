@@ -1,0 +1,1091 @@
+{
+ "url": "http://127.0.0.1:4173/?act0debug",
+ "viewports": {
+  "desktop-1440": {
+   "checks": {
+    "idle": {
+     "G1_top1pct_le_EDE7D1": "PASS",
+     "G1_white_le_0_1pct": "PASS",
+     "G2_sat60_le_1pct": "PASS",
+     "G3_magenta_le_0_5pct": "PASS",
+     "G4_gold_le_2pct": "PASS",
+     "G5_p5_cool_dark": "PASS",
+     "G8_cloud_std_ge_18": "PASS",
+     "G9_horizon_bands_monotone_ge3": "PASS",
+     "gateHeight": "PASS",
+     "horizonBelowMid": 0.5621487872800738,
+     "leftRight_ge_1_25": "PASS"
+    },
+    "cloudDisturb": {
+     "stateIsCloudDisturb": "PASS",
+     "flowDisplacedM": 0.5707032084465027,
+     "flow_gt_0_3m": "PASS",
+     "returnsIdle": "PASS",
+     "residual_le_10pct": "PASS"
+    },
+    "growth": {
+     "stateAtStart": "growth",
+     "clusters": 1,
+     "finalState": "idle",
+     "saved_le_6": "PASS",
+     "mossComplete": "PASS"
+    },
+    "doorRotate": {
+     "plus90": 45,
+     "minus90": -45,
+     "plus200": 45,
+     "stateWhileDrag": "doorRotate",
+     "ok_angles": "PASS",
+     "settledAfter0_6s": "PASS",
+     "stateAfter": "idle"
+    },
+    "doorClickIdle": {
+     "state": "idle",
+     "noTransition": "PASS",
+     "shaking": "PASS"
+    },
+    "dive": {
+     "d35": 34.90606972223278,
+     "d35_dust": 0,
+     "d80": 79.89779255019418,
+     "d80_dust": 400,
+     "d80_cam": [
+      0.15577808530361661,
+      -8.58262473353301,
+      47.045993352412616
+     ],
+     "fovConstant30": "PASS",
+     "state": "idle",
+     "d80GateFrac": 0.5353474016616399
+    },
+    "heartOpen": {
+     "state": "heartOpen",
+     "dTanConstant": "PASS",
+     "kExpected10_18": 10.182069312382662,
+     "fovEnd": 48,
+     "fovEnd48": "PASS",
+     "leafOpen8": 8,
+     "gateFracSpread": 0.11641559598786927
+    },
+    "newRealm": {
+     "startState": "newRealm",
+     "camZ_end": -6,
+     "crossedDoor": "PASS",
+     "exposure_end": 5.999999999999999,
+     "completeEvents": 1,
+     "once": "PASS",
+     "finalMeanRGB": [
+      237,
+      231,
+      209
+     ],
+     "finalNear_EFE6D2": "PASS",
+     "cloudPassOff": "PASS"
+    },
+    "mossReload": {
+     "clusters": 1,
+     "completeNoAnimation": "PASS"
+    }
+   },
+   "metrics": {
+    "idle2": {
+     "w": 1216,
+     "h": 684,
+     "top1pctRGB": [
+      210,
+      193,
+      155
+     ],
+     "whitePct": 0,
+     "sat60Pct": 0,
+     "magentaPct": 0,
+     "goldPct": 1.650462962962963,
+     "p5RGB": [
+      37,
+      40,
+      37
+     ],
+     "meanRGB": [
+      119,
+      123,
+      114
+     ],
+     "gateHeightFrac": 0.380544396660065,
+     "horizonRowFrac": 0.5621487872800738,
+     "leftRightRatio": 1.4991414530485714,
+     "cloudStd": {
+      "left": 19.213928298670012,
+      "right": 16.530434246207268
+     },
+     "horizonBands": [
+      137.36072072938637,
+      133.55155937559275,
+      124.50836559578225,
+      97.49916592718643,
+      87.12077074470344
+     ]
+    },
+    "idle8": {
+     "w": 1216,
+     "h": 684,
+     "top1pctRGB": [
+      214,
+      198,
+      164
+     ],
+     "whitePct": 0,
+     "sat60Pct": 0,
+     "magentaPct": 0,
+     "goldPct": 1.8850308641975309,
+     "p5RGB": [
+      38,
+      42,
+      38
+     ],
+     "meanRGB": [
+      119,
+      123,
+      114
+     ],
+     "gateHeightFrac": 0.38050719688663426,
+     "horizonRowFrac": 0.5626283225067296,
+     "leftRightRatio": 1.5248643545587532,
+     "cloudStd": {
+      "left": 19.033877694117713,
+      "right": 15.730366809184872
+     },
+     "horizonBands": [
+      137.07460106743707,
+      133.20300794273248,
+      124.19115647563228,
+      97.11480666273906,
+      86.91531955018456
+     ]
+    },
+    "disturb": {
+     "state": "cloudDisturb",
+     "depth": 0,
+     "depthTarget": 0,
+     "dolly": -1,
+     "enter": -1,
+     "doorAngle": 0,
+     "leafOpen": 0,
+     "doorLight": 0,
+     "cam": {
+      "pos": [
+       -0.5978909331731134,
+       5.237543581935427,
+       83
+      ],
+      "fov": 30,
+      "dTanHalf": null
+     },
+     "exposure": 1,
+     "moss": [],
+     "dust": 0,
+     "completed": false,
+     "flowMax": 0.5707032084465027,
+     "fps": 1.5790304752881725,
+     "calls": 1,
+     "tris": 2
+    },
+    "disturbAfter": {
+     "state": "idle",
+     "depth": 0,
+     "depthTarget": 0,
+     "dolly": -1,
+     "enter": -1,
+     "doorAngle": 0,
+     "leafOpen": 0,
+     "doorLight": 0,
+     "cam": {
+      "pos": [
+       -0.32048264932252774,
+       5.10573364927132,
+       83
+      ],
+      "fov": 30,
+      "dTanHalf": null
+     },
+     "exposure": 1,
+     "moss": [],
+     "dust": 0,
+     "completed": false,
+     "flowMax": 0.05867750570178032,
+     "fps": 1.5790304752881725,
+     "calls": 1,
+     "tris": 2
+    },
+    "g03": {
+     "state": "growth",
+     "depth": 0,
+     "depthTarget": 0,
+     "dolly": -1,
+     "enter": -1,
+     "doorAngle": 0,
+     "leafOpen": 0,
+     "doorLight": 0,
+     "cam": {
+      "pos": [
+       -0.22929339072610033,
+       5.041655310047063,
+       83
+      ],
+      "fov": 30,
+      "dTanHalf": null
+     },
+     "exposure": 1,
+     "moss": [
+      {
+       "x": 9.000001860780182,
+       "z": 4.499980920584036,
+       "t": 0.3,
+       "fade": 0
+      }
+     ],
+     "dust": 0,
+     "completed": false,
+     "flowMax": 0.06874686479568481,
+     "fps": 1.5790304752881725,
+     "calls": 1,
+     "tris": 2
+    },
+    "g23": {
+     "state": "idle",
+     "depth": 0,
+     "depthTarget": 0,
+     "dolly": -1,
+     "enter": -1,
+     "doorAngle": 0,
+     "leafOpen": 0,
+     "doorLight": 0,
+     "cam": {
+      "pos": [
+       0.41738357057269215,
+       4.750943734876769,
+       83
+      ],
+      "fov": 30,
+      "dTanHalf": null
+     },
+     "exposure": 1,
+     "moss": [
+      {
+       "x": 9.000001860780182,
+       "z": 4.499980920584036,
+       "t": 2.33333333333333,
+       "fade": 0
+      }
+     ],
+     "dust": 0,
+     "completed": false,
+     "flowMax": 0.001321027404628694,
+     "fps": 1.5790304752881725,
+     "calls": 1,
+     "tris": 2
+    },
+    "d35": {
+     "state": "idle",
+     "depth": 34.90606972223278,
+     "depthTarget": 35,
+     "dolly": -1,
+     "enter": -1,
+     "doorAngle": 0,
+     "leafOpen": 0,
+     "doorLight": 0,
+     "cam": {
+      "pos": [
+       3.7794699441076953,
+       -0.9340318527795723,
+       67.29226862499524
+      ],
+      "fov": 30,
+      "dTanHalf": null
+     },
+     "exposure": 1,
+     "moss": [
+      {
+       "x": 9.000001860780182,
+       "z": 4.499980920584036,
+       "t": 2.366666666666663,
+       "fade": 0
+      }
+     ],
+     "dust": 0,
+     "completed": false,
+     "flowMax": 9.532162614789286e-9,
+     "fps": 1.5790304752881725,
+     "calls": 1,
+     "tris": 2
+    },
+    "d80": {
+     "state": "idle",
+     "depth": 79.89779255019418,
+     "depthTarget": 80,
+     "dolly": -1,
+     "enter": -1,
+     "doorAngle": 0,
+     "leafOpen": 0,
+     "doorLight": 0,
+     "cam": {
+      "pos": [
+       0.15577808530361661,
+       -8.58262473353301,
+       47.045993352412616
+      ],
+      "fov": 30,
+      "dTanHalf": null
+     },
+     "exposure": 1,
+     "moss": [
+      {
+       "x": 9.000001860780182,
+       "z": 4.499980920584036,
+       "t": 2.366666666666663,
+       "fade": 0
+      }
+     ],
+     "dust": 400,
+     "completed": false,
+     "flowMax": 3.5262945341507645e-10,
+     "fps": 1.5790304752881725,
+     "calls": 1,
+     "tris": 2
+    },
+    "d80a": {
+     "w": 1216,
+     "h": 684,
+     "top1pctRGB": [
+      219,
+      197,
+      150
+     ],
+     "whitePct": 0,
+     "sat60Pct": 0.026234567901234566,
+     "magentaPct": 0,
+     "goldPct": 3.8171296296296298,
+     "p5RGB": [
+      16,
+      21,
+      23
+     ],
+     "meanRGB": [
+      75,
+      84,
+      79
+     ],
+     "gateHeightFrac": 0.5353474016616399,
+     "horizonRowFrac": 1.1577290383722154,
+     "leftRightRatio": 1.571517401884437,
+     "cloudStd": {
+      "left": 0,
+      "right": 0
+     },
+     "horizonBands": [
+      0,
+      0,
+      0,
+      34.808937191963196,
+      34.52964967342071
+     ]
+    },
+    "dolly": [
+     {
+      "t": 0,
+      "fov": 35.982385644697665,
+      "dTan": 10.182069312382662,
+      "gateFrac": 0.49075061580646395,
+      "leafOpen": 7.847836442802331,
+      "doorLight": 0.9809795553502914
+     },
+     {
+      "t": 0.4,
+      "fov": 45.93997647159384,
+      "dTan": 10.182069312382662,
+      "gateFrac": 0.392856847529879,
+      "leafOpen": 7.999586951111762,
+      "doorLight": 0.9999483688889702
+     },
+     {
+      "t": 0.8,
+      "fov": 47.97408826251724,
+      "dTan": 10.182069312382662,
+      "gateFrac": 0.37456426121432884,
+      "leafOpen": 8,
+      "doorLight": 1
+     },
+     {
+      "t": 1.2,
+      "fov": 48,
+      "dTan": 10.182069312382662,
+      "gateFrac": 0.3743350198185947,
+      "leafOpen": 8,
+      "doorLight": 1
+     },
+     {
+      "t": 1.6,
+      "fov": 48,
+      "dTan": 10.182069312382662,
+      "gateFrac": 0.3743350198185947,
+      "leafOpen": 8,
+      "doorLight": 1
+     }
+    ],
+    "newRealm": {
+     "e0": {
+      "state": "newRealm",
+      "depth": 99.9999999999882,
+      "depthTarget": 100,
+      "dolly": 3.26666666666666,
+      "enter": 0.016666666666666666,
+      "doorAngle": 0,
+      "leafOpen": 8,
+      "doorLight": 1,
+      "cam": {
+       "pos": [
+        0,
+        -12,
+        22.867328206427068
+       ],
+       "fov": 48,
+       "dTanHalf": 10.182069312382662
+      },
+      "exposure": 1,
+      "moss": [
+       {
+        "x": 9.000001860780182,
+        "z": 4.499980920584036,
+        "t": 2.366666666666663,
+        "fade": 0
+       }
+      ],
+      "dust": 0,
+      "completed": false,
+      "flowMax": 5.344931633654562e-15,
+      "fps": 1.5790304752881725,
+      "calls": 1,
+      "tris": 2
+     },
+     "e9": {
+      "state": "newRealm",
+      "depth": 99.99999999999996,
+      "depthTarget": 100,
+      "dolly": 4.166666666666657,
+      "enter": 0.9166666666666679,
+      "doorAngle": 0,
+      "leafOpen": 8,
+      "doorLight": 1,
+      "cam": {
+       "pos": [
+        0,
+        -12,
+        7.672085449168346
+       ],
+       "fov": 48,
+       "dTanHalf": 10.182069312382662
+      },
+      "exposure": 1,
+      "moss": [
+       {
+        "x": 9.000001860780182,
+        "z": 4.499980920584036,
+        "t": 2.366666666666663,
+        "fade": 0
+       }
+      ],
+      "dust": 0,
+      "completed": false,
+      "flowMax": 4.421746506914719e-16,
+      "fps": 1.5790304752881725,
+      "calls": 1,
+      "tris": 2
+     },
+     "e18": {
+      "state": "newRealm",
+      "depth": 99.99999999999996,
+      "depthTarget": 100,
+      "dolly": 5.116666666666654,
+      "enter": 1.816666666666665,
+      "doorAngle": 0,
+      "leafOpen": 8,
+      "doorLight": 1,
+      "cam": {
+       "pos": [
+        0,
+        -12,
+        -6
+       ],
+       "fov": 48,
+       "dTanHalf": 10.182069312382662
+      },
+      "exposure": 5.999999999999999,
+      "moss": [
+       {
+        "x": 9.000001860780182,
+        "z": 4.499980920584036,
+        "t": 2.366666666666663,
+        "fade": 0
+       }
+      ],
+      "dust": 0,
+      "completed": true,
+      "flowMax": 3.181920294519162e-17,
+      "fps": 1.5790304752881725,
+      "calls": 1,
+      "tris": 2
+     }
+    }
+   },
+   "console": [],
+   "box": {
+    "x": 112,
+    "y": 203,
+    "width": 1216,
+    "height": 684
+   }
+  },
+  "mobile-390": {
+   "checks": {
+    "idle": {
+     "G1_top1pct_le_EDE7D1": "PASS",
+     "G1_white_le_0_1pct": "PASS",
+     "G2_sat60_le_1pct": "PASS",
+     "G3_magenta_le_0_5pct": "PASS",
+     "G4_gold_le_2pct": "PASS",
+     "G5_p5_cool_dark": "PASS",
+     "G8_cloud_std_ge_18": "PASS",
+     "G9_horizon_bands_monotone_ge3": "NOT_MEASURABLE(竖屏门楼遮挡地平线上方整幅)",
+     "gateHeight": "PASS",
+     "horizonBelowMid": 0.5621016446023392,
+     "leftRight_ge_1_25": "PASS"
+    },
+    "cloudDisturb": {
+     "stateIsCloudDisturb": "PASS",
+     "flowDisplacedM": 0.5844993591308594,
+     "flow_gt_0_3m": "PASS",
+     "returnsIdle": "PASS",
+     "residual_le_10pct": "PASS"
+    },
+    "growth": {
+     "stateAtStart": "growth",
+     "clusters": 1,
+     "finalState": "idle",
+     "saved_le_6": "PASS",
+     "mossComplete": "PASS"
+    },
+    "doorRotate": {
+     "plus90": 45,
+     "minus90": -45,
+     "plus200": 45,
+     "stateWhileDrag": "doorRotate",
+     "ok_angles": "PASS",
+     "settledAfter0_6s": "PASS",
+     "stateAfter": "idle"
+    },
+    "doorClickIdle": {
+     "state": "idle",
+     "noTransition": "PASS",
+     "shaking": "PASS"
+    },
+    "dive": {
+     "d35": 34.90606972223278,
+     "d35_dust": 0,
+     "d80": 79.89779255019418,
+     "d80_dust": 150,
+     "d80_cam": [
+      0.23439568264540528,
+      -16.951491969447204,
+      70.78901827607672
+     ],
+     "fovConstant30": "PASS",
+     "state": "idle",
+     "d80GateFrac": 0.36001003317673747
+    },
+    "heartOpen": {
+     "state": "heartOpen",
+     "dTanConstant": "PASS",
+     "kExpected10_18": 10.18206931238266,
+     "fovEnd": 48,
+     "fovEnd48": "PASS",
+     "leafOpen8": 8,
+     "gateFracSpread": 0.0824498353260921
+    },
+    "newRealm": {
+     "startState": "newRealm",
+     "camZ_end": -9.028061252206061,
+     "crossedDoor": "PASS",
+     "exposure_end": 5.999999999999999,
+     "completeEvents": 1,
+     "once": "PASS",
+     "finalMeanRGB": [
+      237,
+      231,
+      209
+     ],
+     "finalNear_EFE6D2": "PASS",
+     "cloudPassOff": "PASS"
+    },
+    "mossReload": {
+     "clusters": 1,
+     "completeNoAnimation": "PASS"
+    }
+   },
+   "metrics": {
+    "idle2": {
+     "w": 358,
+     "h": 636,
+     "top1pctRGB": [
+      212,
+      192,
+      147
+     ],
+     "whitePct": 0,
+     "sat60Pct": 0,
+     "magentaPct": 0,
+     "goldPct": 1.9645304100347845,
+     "p5RGB": [
+      40,
+      44,
+      42
+     ],
+     "meanRGB": [
+      109,
+      115,
+      107
+     ],
+     "gateHeightFrac": 0.25567258163980516,
+     "horizonRowFrac": 0.5621016446023392,
+     "leftRightRatio": 1.4717219068546128,
+     "cloudStd": {
+      "left": 32.72875189528722,
+      "right": 32.72875189528722
+     },
+     "horizonBands": [
+      124.16349868194783,
+      119.52132933773186,
+      88.04659254304138,
+      54.32027282941598,
+      90.27020013071986
+     ]
+    },
+    "idle8": {
+     "w": 358,
+     "h": 636,
+     "top1pctRGB": [
+      212,
+      192,
+      147
+     ],
+     "whitePct": 0,
+     "sat60Pct": 0.005270369979972594,
+     "magentaPct": 0,
+     "goldPct": 1.97111837250975,
+     "p5RGB": [
+      41,
+      45,
+      42
+     ],
+     "meanRGB": [
+      110,
+      116,
+      108
+     ],
+     "gateHeightFrac": 0.2556411104823418,
+     "horizonRowFrac": 0.5627053438329143,
+     "leftRightRatio": 1.4679291166641473,
+     "cloudStd": {
+      "left": 28.96192272490454,
+      "right": 28.96192272490454
+     },
+     "horizonBands": [
+      123.95793343360154,
+      119.12703953396108,
+      88.9336562878365,
+      53.796993866265666,
+      89.33704698429186
+     ]
+    },
+    "disturb": {
+     "state": "cloudDisturb",
+     "depth": 0,
+     "depthTarget": 0,
+     "dolly": -1,
+     "enter": -1,
+     "doorAngle": 0,
+     "leafOpen": 0,
+     "doorLight": 0,
+     "cam": {
+      "pos": [
+       -0.900761982392762,
+       3.840222673700685,
+       124.88818065551719
+      ],
+      "fov": 30,
+      "dTanHalf": null
+     },
+     "exposure": 1,
+     "moss": [],
+     "dust": 0,
+     "completed": false,
+     "flowMax": 0.5844993591308594,
+     "fps": 0.9523809523809523,
+     "calls": 1,
+     "tris": 2
+    },
+    "disturbAfter": {
+     "state": "idle",
+     "depth": 0,
+     "depthTarget": 0,
+     "dolly": -1,
+     "enter": -1,
+     "doorAngle": 0,
+     "leafOpen": 0,
+     "doorLight": 0,
+     "cam": {
+      "pos": [
+       -0.4947988186823278,
+       3.6538824030139696,
+       124.88818065551719
+      ],
+      "fov": 30,
+      "dTanHalf": null
+     },
+     "exposure": 1,
+     "moss": [],
+     "dust": 0,
+     "completed": false,
+     "flowMax": 0.0662912055850029,
+     "fps": 0.9523809523809523,
+     "calls": 1,
+     "tris": 2
+    },
+    "g03": {
+     "state": "growth",
+     "depth": 0,
+     "depthTarget": 0,
+     "dolly": -1,
+     "enter": -1,
+     "doorAngle": 0,
+     "leafOpen": 0,
+     "doorLight": 0,
+     "cam": {
+      "pos": [
+       -0.35878416826861287,
+       3.5582797643504875,
+       124.88818065551719
+      ],
+      "fov": 30,
+      "dTanHalf": null
+     },
+     "exposure": 1,
+     "moss": [
+      {
+       "x": 8.999995272668116,
+       "z": 4.50006709565703,
+       "t": 0.3,
+       "fade": 0
+      }
+     ],
+     "dust": 0,
+     "completed": false,
+     "flowMax": 0.03958195820450783,
+     "fps": 0.9523809523809523,
+     "calls": 1,
+     "tris": 2
+    },
+    "g23": {
+     "state": "idle",
+     "depth": 0,
+     "depthTarget": 0,
+     "dolly": -1,
+     "enter": -1,
+     "doorAngle": 0,
+     "leafOpen": 0,
+     "doorLight": 0,
+     "cam": {
+      "pos": [
+       0.6171983630357292,
+       3.110497213287235,
+       124.88818065551719
+      ],
+      "fov": 30,
+      "dTanHalf": null
+     },
+     "exposure": 1,
+     "moss": [
+      {
+       "x": 8.999995272668116,
+       "z": 4.50006709565703,
+       "t": 2.33333333333333,
+       "fade": 0
+      }
+     ],
+     "dust": 0,
+     "completed": false,
+     "flowMax": 0.0007705498137511313,
+     "fps": 0.9523809523809523,
+     "calls": 1,
+     "tris": 2
+    },
+    "d35": {
+     "state": "idle",
+     "depth": 34.90606972223278,
+     "depthTarget": 35,
+     "dolly": -1,
+     "enter": -1,
+     "doorAngle": 0,
+     "leafOpen": 0,
+     "doorLight": 0,
+     "cam": {
+      "pos": [
+       5.686881026046016,
+       -5.442831132675664,
+       101.2531204910602
+      ],
+      "fov": 30,
+      "dTanHalf": null
+     },
+     "exposure": 1,
+     "moss": [
+      {
+       "x": 8.999995272668116,
+       "z": 4.50006709565703,
+       "t": 2.366666666666663,
+       "fade": 0
+      }
+     ],
+     "dust": 0,
+     "completed": false,
+     "flowMax": 0.00013291930372361094,
+     "fps": 0.9523809523809523,
+     "calls": 1,
+     "tris": 2
+    },
+    "d80": {
+     "state": "idle",
+     "depth": 79.89779255019418,
+     "depthTarget": 80,
+     "dolly": -1,
+     "enter": -1,
+     "doorAngle": 0,
+     "leafOpen": 0,
+     "doorLight": 0,
+     "cam": {
+      "pos": [
+       0.23439568264540528,
+       -16.951491969447204,
+       70.78901827607672
+      ],
+      "fov": 30,
+      "dTanHalf": null
+     },
+     "exposure": 1,
+     "moss": [
+      {
+       "x": 8.999995272668116,
+       "z": 4.50006709565703,
+       "t": 2.366666666666663,
+       "fade": 0
+      }
+     ],
+     "dust": 150,
+     "completed": false,
+     "flowMax": 0.000008024532689887565,
+     "fps": 0.9523809523809523,
+     "calls": 1,
+     "tris": 2
+    },
+    "d80a": {
+     "w": 358,
+     "h": 636,
+     "top1pctRGB": [
+      213,
+      192,
+      145
+     ],
+     "whitePct": 0,
+     "sat60Pct": 0.005270369979972594,
+     "magentaPct": 0,
+     "goldPct": 3.355029689750887,
+     "p5RGB": [
+      23,
+      27,
+      27
+     ],
+     "meanRGB": [
+      71,
+      79,
+      74
+     ],
+     "gateHeightFrac": 0.36001003317673747,
+     "horizonRowFrac": 1.1685700908868388,
+     "leftRightRatio": 1.434613248214329,
+     "cloudStd": {
+      "left": 11.617426958644039,
+      "right": 11.617426958644039
+     },
+     "horizonBands": [
+      0,
+      0,
+      0,
+      0,
+      45.74515717294481
+     ]
+    },
+    "dolly": [
+     {
+      "t": 0,
+      "fov": 35.982385644697665,
+      "dTan": 10.18206931238266,
+      "gateFrac": 0.3259888944184208,
+      "leafOpen": 7.847836442802331,
+      "doorLight": 0.9809795553502914
+     },
+     {
+      "t": 0.4,
+      "fov": 45.93997647159384,
+      "dTan": 10.182069312382662,
+      "gateFrac": 0.2566681418754688,
+      "leafOpen": 7.999586951111762,
+      "doorLight": 0.9999483688889702
+     },
+     {
+      "t": 0.8,
+      "fov": 47.97408826251724,
+      "dTan": 10.182069312382662,
+      "gateFrac": 0.24370148230056757,
+      "leafOpen": 8,
+      "doorLight": 1
+     },
+     {
+      "t": 1.2,
+      "fov": 48,
+      "dTan": 10.182069312382664,
+      "gateFrac": 0.24353905909232873,
+      "leafOpen": 8,
+      "doorLight": 1
+     },
+     {
+      "t": 1.6,
+      "fov": 48,
+      "dTan": 10.182069312382664,
+      "gateFrac": 0.24353905909232873,
+      "leafOpen": 8,
+      "doorLight": 1
+     }
+    ],
+    "newRealm": {
+     "e0": {
+      "state": "newRealm",
+      "depth": 99.9999999999882,
+      "depthTarget": 100,
+      "dolly": 3.26666666666666,
+      "enter": 0.016666666666666666,
+      "doorAngle": 0,
+      "leafOpen": 8,
+      "doorLight": 1,
+      "cam": {
+       "pos": [
+        0,
+        -22.09353750735354,
+        34.40793995365382
+       ],
+       "fov": 48,
+       "dTanHalf": 10.182069312382664
+      },
+      "exposure": 1,
+      "moss": [
+       {
+        "x": 8.999995272668116,
+        "z": 4.50006709565703,
+        "t": 2.366666666666663,
+        "fade": 0
+       }
+      ],
+      "dust": 0,
+      "completed": false,
+      "flowMax": 1.8139098556524402e-10,
+      "fps": 0.9523809523809523,
+      "calls": 1,
+      "tris": 2
+     },
+     "e9": {
+      "state": "newRealm",
+      "depth": 99.99999999999996,
+      "depthTarget": 100,
+      "dolly": 4.166666666666657,
+      "enter": 0.9166666666666679,
+      "doorAngle": 0,
+      "leafOpen": 8,
+      "doorLight": 1,
+      "cam": {
+       "pos": [
+        0,
+        -22.09353750735354,
+        11.544009561208448
+       ],
+       "fov": 48,
+       "dTanHalf": 10.182069312382664
+      },
+      "exposure": 1,
+      "moss": [
+       {
+        "x": 8.999995272668116,
+        "z": 4.50006709565703,
+        "t": 2.366666666666663,
+        "fade": 0
+       }
+      ],
+      "dust": 0,
+      "completed": false,
+      "flowMax": 1.538925584188e-11,
+      "fps": 0.9523809523809523,
+      "calls": 1,
+      "tris": 2
+     },
+     "e18": {
+      "state": "newRealm",
+      "depth": 99.99999999999996,
+      "depthTarget": 100,
+      "dolly": 5.116666666666654,
+      "enter": 1.816666666666665,
+      "doorAngle": 0,
+      "leafOpen": 8,
+      "doorLight": 1,
+      "cam": {
+       "pos": [
+        0,
+        -22.09353750735354,
+        -9.028061252206061
+       ],
+       "fov": 48,
+       "dTanHalf": 10.182069312382664
+      },
+      "exposure": 5.999999999999999,
+      "moss": [
+       {
+        "x": 8.999995272668116,
+        "z": 4.50006709565703,
+        "t": 2.366666666666663,
+        "fade": 0
+       }
+      ],
+      "dust": 0,
+      "completed": true,
+      "flowMax": 1.1278371899597905e-12,
+      "fps": 0.9523809523809523,
+      "calls": 1,
+      "tris": 2
+     }
+    }
+   },
+   "console": [],
+   "box": {
+    "x": 16,
+    "y": 333,
+    "width": 358,
+    "height": 636.4375
+   }
+  }
+ }
+}
