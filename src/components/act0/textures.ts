@@ -111,12 +111,23 @@ export function jade(repeat: [number, number] = [1, 1]) {
   }, repeat);
 }
 
-/** 山岩：灰褐、横向层理 + 风化斑，roughness 0.9+。用于云台下的山体。 */
+/** 山岩：灰褐、横向层理 + 风化斑，roughness 0.9+。噪声周期=贴图跨度，四边无缝，可按米平铺（gate.ts 取 6 m/张）。 */
 export function rock(repeat: [number, number]) {
-  const { noise, fbm } = makeNoise(131), a = hex('#5A5C5A'), b = hex('#3F4546');
+  const { noise, fbm } = makeNoise(131, 8), a = hex('#5A5C5A'), b = hex('#3F4546');
   return bake(512, 512, (x, y) => {
-    const strata = 0.5 + 0.5 * Math.sin(y / 512 * 60 + fbm(x / 80, y / 30, 3) * 6), n = fbm(x / 36, y / 36, 5), k = 0.65 + 0.7 * n * (0.8 + 0.3 * strata);
-    const m = fbm(x / 120 + 3, y / 90, 3), t = Math.min(1, Math.max(0, (m - 0.4) * 2.5));
-    return { c: [0, 1, 2].map((i) => (a[i] * (1 - t) + b[i] * t) * k), h: 0.4 + 0.5 * n + 0.2 * strata, r: 0.9 + 0.08 * noise(x / 7, y / 7) };
+    const strata = 0.5 + 0.5 * Math.sin(y / 512 * Math.PI * 20 + fbm(x / 64, y / 64, 3) * 6 * 2), n = fbm(x / 32, y / 32, 5), k = 0.65 + 0.7 * n * (0.8 + 0.3 * strata);
+    const m = fbm(x / 64 + 3, y / 64, 3), t = Math.min(1, Math.max(0, (m - 0.4) * 2.5));
+    return { c: [0, 1, 2].map((i) => (a[i] * (1 - t) + b[i] * t) * k), h: 0.4 + 0.5 * n + 0.2 * strata, r: 0.9 + 0.08 * noise(x / 8, y / 8) };
+  }, repeat);
+}
+
+/** 柱身木纹：竖纹、无拼缝，噪声周期=贴图跨度，绕柱一周与沿高度均无缝（256×512 px ≈ 圆周 3 m × 3.5 m）。 */
+export function woodColumn(base = '#52402F', repeat: [number, number] = [1, 1]) {
+  const { fbm } = makeNoise(29, 8), b = hex(base);
+  return bake(256, 512, (x, y) => {
+    const warp = fbm(x / 32, y / 64, 3) * 5;
+    const grain = 0.5 + 0.5 * Math.sin(x / 256 * Math.PI * 2 * 10 + warp * 3);
+    const k = 0.72 + 0.3 * fbm(x / 32, y / 64 + 2, 3) + 0.08 * grain;
+    return { c: [b[0] * k, b[1] * k, b[2] * k], h: 0.5 + 0.3 * grain, r: 0.66 + 0.14 * (fbm(x / 16, y / 16, 2) - 0.5) };
   }, repeat);
 }
