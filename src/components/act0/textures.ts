@@ -131,3 +131,16 @@ export function woodColumn(base = '#52402F', repeat: [number, number] = [1, 1]) 
     return { c: [b[0] * k, b[1] * k, b[2] * k], h: 0.5 + 0.3 * grain, r: 0.66 + 0.14 * (fbm(x / 16, y / 16, 2) - 0.5) };
   }, repeat);
 }
+
+/** CC0 摄影 PBR（public/act0/tex，来源见 LICENSE-textures.md）：加载成功后覆盖程序化贴图，失败则保留替身。 */
+export function photo(m: THREE.MeshStandardMaterial, name: string, repeat: [number, number], tint?: number) {
+  const base = `${import.meta.env.BASE_URL}act0/tex/${name}`, L = new THREE.TextureLoader();
+  const load = (suffix: string, srgb: boolean) => new Promise<THREE.Texture>((ok, no) => L.load(`${base}_${suffix}.jpg`, (t) => {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); t.anisotropy = 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace; ok(t);
+  }, undefined, no));
+  Promise.all([load('diff', true), load('nor_gl', false), load('rough', false)]).then(([map, normalMap, roughnessMap]) => {
+    m.map = map; m.normalMap = normalMap; m.roughnessMap = roughnessMap; m.bumpMap = null;
+    if (tint !== undefined) m.color.setHex(tint);
+    m.needsUpdate = true;
+  }).catch(() => { /* 保留程序化替身 */ });
+}

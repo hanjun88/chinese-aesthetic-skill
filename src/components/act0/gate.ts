@@ -103,6 +103,13 @@ export function buildGate() {
   apply(mats.tileUp, TX.roofTiles([9, 2]));
   apply(mats.plaster, TX.plaster([6, 3]));
   apply(mats.jade, TX.jade([2, 1]));
+  // 摄影 PBR 覆盖（门板、玉栏杆无合格真实素材，保持程序化）
+  TX.photo(mats.stone, 'medieval_blocks_03', [1, 1], 0xb4bcc8); // UV 已按米制（SLAB_TILE），repeat 1 = 一张 4.8 m
+  TX.photo(mats.stone2, 'medieval_blocks_03', [14, 1]);
+  TX.photo(mats.cliff, 'rock_face_03', [1.6, 1.6], 0x7488a2); // ROCK_TILE 6 m / 1.6 ≈ 3.7 m 每张
+  TX.photo(mats.tile, 'grey_roof_tiles', [4, 4], 0xa8b4c4);
+  TX.photo(mats.tileUp, 'grey_roof_tiles', [6, 2], 0xa8b4c4);
+  TX.photo(mats.wood, 'rough_wood', [1, 3], 0x8a96a8);
 
   const add = (g: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, parent: THREE.Object3D = root) => {
     const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
@@ -111,9 +118,12 @@ export function buildGate() {
   // ── 云台：青石地面（顶面单独铺满石板）+ 悬崖式基座
   const topMap = TX.stoneSlabs([44 / SLAB_TILE, 21 / SLAB_TILE]); // 每块石板 1.2 m 见方，台面 44×21 m
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(44, 21), Object.assign(mats.stone.clone(), { map: topMap.map, bumpMap: topMap.bump, roughnessMap: topMap.rough, bumpScale: 2.2 }));
+  TX.photo(ground.material as THREE.MeshStandardMaterial, 'large_grey_tiles', [15, 7], 0xa8b4c4);
   ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, -3.5); ground.receiveShadow = true; root.add(ground); root.userData.ground = ground;
   const cm = TX.stoneSlabs([1, 1], 512, 1); // 压沿石：一张 = 4.8 m 长整石，经 UV 按米铺
-  add(sbox(44.6, 1.1, 21.6), Object.assign(mats.stone.clone(), { map: cm.map, bumpMap: cm.bump, roughnessMap: cm.rough, bumpScale: 2.2, color: new THREE.Color(0xc4c4c4) }), 0, -0.62, -3.5);
+  const cmMat = Object.assign(mats.stone.clone(), { map: cm.map, bumpMap: cm.bump, roughnessMap: cm.rough, bumpScale: 2.2, color: new THREE.Color(0xc4c4c4) });
+  TX.photo(cmMat, 'medieval_blocks_03', [1, 1], 0xaab4c4);
+  add(sbox(44.6, 1.1, 21.6), cmMat, 0, -0.62, -3.5);
   root.add(rockPlinth(mats.cliff));
 
   // ── 台基（须弥座式两层 + 白玉腰线）
