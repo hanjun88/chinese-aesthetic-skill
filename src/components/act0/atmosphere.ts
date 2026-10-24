@@ -175,6 +175,13 @@ void main(){
   gl_FragColor = vec4(col*at.a + at.rgb, 1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
+  { // 目标对标（docs 10）：暗角收视线 + 加深中暗部 + 暗部偏青/亮部偏暖的互补分级；穿门时随 uFade 退场
+    vec3 g = gl_FragColor.rgb; float l = dot(g, vec3(0.2126, 0.7152, 0.0722)); vec2 q = (vUv - 0.5) * vec2(1.0, 0.8);
+    g = mix(g, g*g, 0.3);
+    g *= mix(vec3(0.90, 1.0, 1.04), vec3(1.0), smoothstep(0.15, 0.75, l));
+    g *= 1.0 - 0.38*smoothstep(0.18, 0.62, length(q));
+    gl_FragColor.rgb = mix(g, gl_FragColor.rgb, uFade);
+  }
   gl_FragColor.rgb = mix(gl_FragColor.rgb * uWhite, uWhite, uFade);   // 白点：最亮不超过 #EDE7D1；穿门末帧收敛到 #EFE6D2
 }`;
 
