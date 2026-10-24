@@ -105,7 +105,6 @@ export function buildGate() {
   apply(mats.tileUp, TX.roofTiles([9, 2]));
   apply(mats.plaster, TX.plaster([6, 3]));
   apply(mats.jade, TX.jade([2, 1]));
-
   const add = (g: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, parent: THREE.Object3D = root) => {
     const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
   };
