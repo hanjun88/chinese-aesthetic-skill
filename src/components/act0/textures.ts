@@ -132,14 +132,14 @@ export function woodColumn(base = '#52402F', repeat: [number, number] = [1, 1]) 
   }, repeat);
 }
 
-/** CC0 摄影 PBR（public/act0/tex，来源见 LICENSE-textures.md）：加载成功后覆盖程序化贴图，失败则保留替身。 */
-export function photo(m: THREE.MeshStandardMaterial, name: string, repeat: [number, number], tint?: number) {
-  const base = `${import.meta.env.BASE_URL}act0/tex/${name}`, L = new THREE.TextureLoader();
-  const load = (suffix: string, srgb: boolean) => new Promise<THREE.Texture>((ok, no) => L.load(`${base}_${suffix}.jpg`, (t) => {
-    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); t.anisotropy = 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace; ok(t);
+/** 摄影 PBR（public/act0/photo，来源见 LICENSE-photo.md）：加载成功后覆盖程序化替身，失败则保留替身。repeat 按 UV 铺：metricUV 的盒子/柱身填「tile 米 / 照片米」，台面平面填「边长 / 照片米」。 */
+export function photo(m: THREE.MeshStandardMaterial, name: string, repeat: [number, number], tint?: number, normalScale = 1) {
+  const L = new THREE.TextureLoader(), url = (s: string) => `${import.meta.env.BASE_URL}act0/photo/${name}_${s}.jpg`;
+  const load = (s: string, srgb: boolean) => new Promise<THREE.Texture>((ok, no) => L.load(url(s), (t) => {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; ok(t);
   }, undefined, no));
-  Promise.all([load('diff', true), load('nor_gl', false), load('rough', false)]).then(([map, normalMap, roughnessMap]) => {
-    m.map = map; m.normalMap = normalMap; m.roughnessMap = roughnessMap; m.bumpMap = null;
+  Promise.all([load('diff', true), load('nor', false), load('rough', false)]).then(([map, normalMap, roughnessMap]) => {
+    m.map = map; m.normalMap = normalMap; m.roughnessMap = roughnessMap; m.bumpMap = null; m.normalScale.set(normalScale, normalScale);
     if (tint !== undefined) m.color.setHex(tint);
     m.needsUpdate = true;
   }).catch(() => { /* 保留程序化替身 */ });
