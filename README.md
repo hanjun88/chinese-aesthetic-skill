@@ -2,6 +2,8 @@
 
 > 为 HEARTMIRROR Act 0 提供中式传统建筑与美学的可执行约束。不是"贴中国元素"，是从结构层面回答"这个设计为什么是中国的"。
 
+> **English summary.** An MIT-licensed, dependency-free decision engine for Chinese (East Asian) spatial aesthetics in design pipelines. Ten deterministic engines judge and generate composition — void/solid ratio, five-direction colour with 70:20:10 weighting, √2 and three-part proportion, PBR material, light and shadow, motion, interaction semantics, AI-image artifact detection, and a cliché detector for the "国潮/AI 国风" look. Rules, thresholds and their sources live in a machine-readable registry (`rules/`) that the engines read directly, and `node scripts/emit-sheet.mjs` emits an `AestheticConstraintSheet` — a provenance-carrying hand-off artifact for design tools and compilers. It pairs with [`design-compiler`](https://github.com/hanjun88/design-compiler), a deterministic compiler that turns such constraints into WebGL execution plans.
+
 ## 定位
 
 本 Skill 嵌入设计管线：
@@ -317,4 +319,4 @@ npm test
 
 ## License
 
-MIT
+[MIT](LICENSE) © HEARTMIRROR Team / Jun Han (hanjun88). Free to use, modify and redistribute with attribution; the license text is the authoritative statement.
